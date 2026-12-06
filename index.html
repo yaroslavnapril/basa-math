@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ЕГЭ База Заданий</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #121417;
+      --surface-2: #1c1f24;
+      --border: #2a2e35;
+      --text: #f5f7fa;
+      --text-muted: #8b949e;
+      --accent: #1B594E;
+      --accent-bright: #288574;
+      --danger: #d9534f;
+      --radius: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(84px + var(--safe-bottom));
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .badge-count {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Поиск и фильтры */
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--accent-bright);
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
+
+    /* Карточка задачи */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .tag-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-topic {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag-diff {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 360px;
+      object-fit: contain;
+    }
+
+    .card-note {
+      font-size: 14px;
+      color: #d0d7de;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .card-answer {
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-selected {
+      background: var(--accent-bright);
+      color: #fff;
+    }
+    .btn-danger {
+      background: rgba(217, 83, 79, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(217, 83, 79, 0.3);
+    }
+    .btn-sm {
+      padding: 9px 10px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Формы */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .upload-area {
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .upload-area.has-img {
+      padding: 10px;
+      border-style: solid;
+      border-color: var(--accent-bright);
+    }
+    .upload-area img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 10px;
+    }
+
+    /* Нижняя навигация */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 20, 23, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + var(--safe-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn.active {
+      color: #fff;
+    }
+    .nav-btn.active .nav-icon {
+      background: var(--accent);
+      color: #fff;
+    }
+    .nav-icon {
+      font-size: 18px;
+      width: 36px;
+      height: 28px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 22%;
+      background: var(--accent-bright);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
+
+    /* Уведомления и состояния */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-2);
+      border: 1px solid var(--accent-bright);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      display: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      margin-right: 6px;
+    }
+    .status-dot.ok {
+      background: #2ea043;
+    }
+
+    /* Печать / PDF лист */
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, nav, .no-print { display: none !important; }
+      .view { display: none !important; }
+      #view-sheet { display: block !important; }
+      .sheet-item { break-inside: avoid; border-bottom: 1px solid #ddd; padding: 14px 0; }
+      .sheet-item img { max-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ЕГЭ Математика</h1>
+  <span class="badge-count" id="totalCount">0 задач</span>
+</header>
+
+<div id="toast" class="toast">Сохранено</div>
+
+<div class="container">
+  <!-- ВКЛАДКА 1: БАЗА ЗАДАЧ -->
+  <div id="view-list" class="view active">
+    <input type="text" id="searchInput" class="search-box" placeholder="Поиск по теме, заметке или ответу..." oninput="renderTasks()" />
+    
+    <div class="chips-scroll" id="numberFilters"></div>
+
+    <div id="tasksContainer"></div>
+  </div>
+
+  <!-- ВКЛАДКА 2: ДОБАВИТЬ ЗАДАЧУ -->
+  <div id="view-add" class="view">
+    <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+      <div id="uploadPlaceholder">
+        <div style="font-size: 28px; margin-bottom: 6px;">📸</div>
+        <div style="font-weight: 600; margin-bottom: 4px;">Выбрать скриншот из галереи</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Фото автоматически сожмётся для быстрой загрузки</div>
+      </div>
+      <img id="previewImg" style="display:none;" />
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
+
+    <div class="form-group">
+      <label>Номер задания ЕГЭ</label>
+      <select id="taskNum"></select>
+    </div>
+
+    <div class="form-group">
+      <label>Тема / Подтема</label>
+      <input type="text" id="taskTopic" placeholder="Например: Логарифмические неравенства" />
+    </div>
+
+    <div class="form-group">
+      <label>Сложность</label>
+      <select id="taskDiff">
+        <option value="База">База (стандарт)</option>
+        <option value="Средняя" selected>Средняя (уровень ЕГЭ)</option>
+        <option value="Сложная">Сложная (гроб / олимпиада)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Ответ (необязательно)</label>
+      <input type="text" id="taskAnswer" placeholder="Например: -2,5 или (0; 1]" />
+    </div>
+
+    <div class="form-group">
+      <label>Заметка или подсказка к решению</label>
+      <textarea id="taskNote" placeholder="ОДЗ, метод рационализации, типичная ошибка..."></textarea>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;" id="saveBtn" onclick="saveTask()">Сохранить в GitHub</button>
+  </div>
+
+  <!-- ВКЛАДКА 3: ЛИСТ ДЛЯ УРОКА -->
+  <div id="view-sheet" class="view">
+    <div class="no-print" style="margin-bottom: 16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+        <h2 style="font-size: 18px;">Подборка для урока</h2>
+        <button class="btn btn-danger btn-sm" onclick="clearSheet()">Очистить</button>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+        <button class="btn btn-primary" onclick="window.print()">📄 Сохранить в PDF</button>
+        <button class="btn btn-secondary" onclick="toggleSheetAnswers()" id="toggleAnsBtn">👁 Показать ответы</button>
+      </div>
+    </div>
+    <div id="sheetContainer"></div>
+  </div>
+
+  <!-- ВКЛАДКА 4: НАСТРОЙКИ GITHUB -->
+  <div id="view-settings" class="view">
+    <div class="card">
+      <div style="font-weight: 700; margin-bottom: 8px;">
+        <span class="status-dot" id="connDot"></span>
+        <span id="connStatus">Не подключено к GitHub</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">
+        Данные хранятся локально в телефоне и синхронизируются с вашим приватным репозиторием GitHub.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label>Ваш ник на GitHub (Username)</label>
+      <input type="text" id="ghOwner" placeholder="например: ivanov-math" />
+    </div>
+
+    <div class="form-group">
+      <label>Название репозитория</label>
+      <input type="text" id="ghRepo" placeholder="например: ege-math-base" />
+    </div>
+
+    <div class="form-group">
+      <label>Personal Access Token (ghp_...)</label>
+      <input type="password" id="ghToken" placeholder="Вставьте ваш токен GitHub" />
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; margin-bottom: 10px;" onclick="saveSettings()">Сохранить и синхронизировать</button>
+    <button class="btn btn-secondary" style="width:100%;" onclick="syncFromGitHub(true)">🔄 Загрузить базу из GitHub</button>
+  </div>
+</div>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ -->
+<nav>
+  <button class="nav-btn active" onclick="switchTab('list', this)">
+    <div class="nav-icon">📚</div>
+    <span>База</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('add', this)">
+    <div class="nav-icon">➕</div>
+    <span>Добавить</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('sheet', this)">
+    <div class="nav-icon">📝</div>
+    <span class="nav-badge" id="sheetBadge" style="display:none;">0</span>
+    <span>Урок</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('settings', this)">
+    <div class="nav-icon">⚙️</div>
+    <span>GitHub</span>
+  </button>
+</nav>
+
+<script>
+  const EGE_TOPICS = {
+    1: "Планиметрия (1 ч.)",
+    2: "Векторы",
+    3: "Стереометрия (1 ч.)",
+    4: "Начала теории вероятностей",
+    5: "Вероятности сложных событий",
+    6: "Простейшие уравнения",
+    7: "Вычисления и преобразования",
+    8: "Производная и первообразная",
+    9: "Задачи с прикладным содержанием",
+    10: "Текстовые задачи",
+    11: "Графики функций",
+    12: "Исследование функций",
+    13: "Уравнения (2 ч.)",
+    14: "Стереометрия (2 ч.)",
+    15: "Неравенства (2 ч.)",
+    16: "Экономическая задача",
+    17: "Планиметрия (2 ч.)",
+    18: "Задача с параметром",
+    19: "Числа и их свойства"
+  };
+
+  let tasks = JSON.parse(localStorage.getItem('ege_tasks') || '[]');
+  let selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]');
+  let activeFilterNum = 'all';
+  let compressedBase64 = null;
+  let showAnswersInSheet = false;
+
+  // Инициализация
+  function init() {
+    // Заполняем селект номеров ЕГЭ
+    const select = document.getElementById('taskNum');
+    const filterBox = document.getElementById('numberFilters');
+    
+    filterBox.innerHTML = `<div class="chip active" onclick="setFilter('all', this)">Все</div>`;
+
+    for (let i = 1; i <= 19; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `№${i} — ${EGE_TOPICS[i]}`;
+      select.appendChild(opt);
+
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.textContent = `№${i}`;
+      chip.onclick = () => setFilter(i, chip);
+      filterBox.appendChild(chip);
+    }
+
+    // Загружаем настройки
+    const cfg = getConfig();
+    if (cfg.owner) document.getElementById('ghOwner').value = cfg.owner;
+    if (cfg.repo) document.getElementById('ghRepo').value = cfg.repo;
+    if (cfg.token) document.getElementById('ghToken').value = cfg.token;
+
+    updateConnStatus();
+    updateSheetBadge();
+    renderTasks();
+
+    if (cfg.owner && cfg.repo && cfg.token) {
+      syncFromGitHub(false);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2600);
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + tabId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (tabId === 'sheet') renderSheet();
+  }
+
+  function setFilter(num, el) {
+    activeFilterNum = num;
+    document.querySelectorAll('#numberFilters .chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    renderTasks();
+  }
+
+  // Сжатие изображения перед загрузкой
+  function handleImageSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 1200;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > MAX_WIDTH) {
+          height *= MAX_WIDTH / width;
+          width = MAX_WIDTH;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        compressedBase64 = dataUrl.split(',')[1];
+
+        const preview = document.getElementById('previewImg');
+        preview.src = dataUrl;
+        preview.style.display = 'block';
+        document.getElementById('uploadPlaceholder').style.display = 'none';
+        document.getElementById('uploadArea').classList.add('has-img');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // GitHub API Helpers
+  function getConfig() {
+    return {
+      owner: localStorage.getItem('gh_owner') || '',
+      repo: localStorage.getItem('gh_repo') || '',
+      token: localStorage.getItem('gh_token') || ''
+    };
+  }
+
+  function updateConnStatus() {
+    const cfg = getConfig();
+    const dot = document.getElementById('connDot');
+    const st = document.getElementById('connStatus');
+    if (cfg.owner && cfg.repo && cfg.token) {
+      dot.classList.add('ok');
+      st.textContent = `Подключено: ${cfg.owner}/${cfg.repo}`;
+    } else {
+      dot.classList.remove('ok');
+      st.textContent = 'Не подключено (заполните поля ниже)';
+    }
+  }
+
+  function saveSettings() {
+    const owner = document.getElementById('ghOwner').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+
+    localStorage.setItem('gh_owner', owner);
+    localStorage.setItem('gh_repo', repo);
+    localStorage.setItem('gh_token', token);
+    updateConnStatus();
+    syncFromGitHub(true);
+  }
+
+  async function githubRequest(path, method = 'GET', body = null) {
+    const cfg = getConfig();
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+    const opts = {
+      method,
+      headers: {
+        'Authorization': `token ${cfg.token}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      }
+    };
+    if (body) opts.body = JSON.stringify(body);
+    return fetch(url, opts);
+  }
+
+  function utf8ToBase64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function base64ToUtf8(str) {
+    return decodeURIComponent(escape(atob(str)));
+  }
+
+  async function syncFromGitHub(notify = false) {
+    const cfg = getConfig();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      if (notify) showToast('Заполните настройки GitHub');
+      return;
+    }
+
+    try {
+      const res = await githubRequest('db.json');
+      if (res.status === 404) {
+        if (notify) showToast('База пока пуста — добавьте 1-ю задачу');
+        return;
+      }
+      if (!res.ok) throw new Error('Ошибка доступа к GitHub');
+
+      const data = await res.json();
+      const parsed = JSON.parse(base64ToUtf8(data.content.replace(/\n/g, '')));
+      tasks = parsed;
+      localStorage.setItem('ege_tasks', JSON.stringify(tasks));
+      renderTasks();
+      if (notify) showToast('База синхронизирована!');
+    } catch (err) {
+      if (notify) showToast('Ошибка: проверьте токен и имя репозитория');
+    }
+  }
+
+  async function saveTask() {
+    const cfg = getConfig();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      showToast('Сначала настройте GitHub во вкладке ⚙️');
+      switchTab('settings', document.querySelectorAll('.nav-btn')[3]);
+      return;
+    }
+
+    const num = Number(document.getElementById('taskNum').value);
+    const topic = document.getElementById('taskTopic').value.trim() || EGE_TOPICS[num];
+    const diff = document.getElementById('taskDiff').value;
+    const answer = document.getElementById('taskAnswer').value.trim();
+    const note = document.getElementById('taskNote').value.trim();
+
+    if (!compressedBase64 && !note) {
+      showToast('Добавьте скриншот или текст задачи');
+      return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Сохранение в GitHub...';
+
+    try {
+      const id = Date.now();
+      let imagePath = '';
+
+      // 1. Загружаем картинку, если выбрана
+      if (compressedBase64) {
+        imagePath = `images/task_${id}.jpg`;
+        const imgRes = await githubRequest(imagePath, 'PUT', {
+          message: `Add image ${id}`,
+          content: compressedBase64
+        });
+        if (!imgRes.ok) throw new Error('Не удалось загрузить картинку');
+      }
+
+      // 2. Получаем актуальный db.json
+      let sha = null;
+      let currentTasks = [];
+      const dbRes = await githubRequest('db.json');
+      if (dbRes.ok) {
+        const dbData = await dbRes.json();
+        sha = dbData.sha;
+        currentTasks = JSON.parse(base64ToUtf8(dbData.content.replace(/\n/g, '')));
+      }
+
+      const newTask = {
+        id,
+        num,
+        topic,
+        diff,
+        answer,
+        note,
+        imagePath,
+        createdAt: new Date().toISOString()
+      };
+
+      currentTasks.unshift(newTask);
+
+      // 3. Обновляем db.json
+      const putBody = {
+        message: `Add task #${num} (${id})`,
+        content: utf8ToBase64(JSON.stringify(currentTasks, null, 2))
+      };
+      if (sha) putBody.sha = sha;
+
+      const saveRes = await githubRequest('db.json', 'PUT', putBody);
+      if (!saveRes.ok) throw new Error('Ошибка сохранения базы');
+
+      tasks = currentTasks;
+      localStorage.setItem('ege_tasks', JSON.stringify(tasks));
+
+      // Сброс формы
+      compressedBase64 = null;
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('uploadPlaceholder').style.display = 'block';
+      document.getElementById('uploadArea').classList.remove('has-img');
+      document.getElementById('taskTopic').value = '';
+      document.getElementById('taskAnswer').value = '';
+      document.getElementById('taskNote').value = '';
+      document.getElementById('fileInput').value = '';
+
+      showToast('Задача сохранена!');
+      renderTasks();
+      switchTab('list', document.querySelectorAll('.nav-btn')[0]);
+    } catch (e) {
+      showToast('Ошибка сохранения: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Сохранить в GitHub';
+    }
+  }
+
+  async function deleteTask(id) {
+    if (!confirm('Удалить эту задачу из базы?')) return;
+    const cfg = getConfig();
+    try {
+      const dbRes = await githubRequest('db.json');
+      if (!dbRes.ok) return;
+      const dbData = await dbRes.json();
+      const updated = tasks.filter(t => t.id !== id);
+
+      await githubRequest('db.json', 'PUT', {
+        message: `Delete task ${id}`,
+        content: utf8ToBase64(JSON.stringify(updated, null, 2)),
+        sha: dbData.sha
+      });
+
+      tasks = updated;
+      localStorage.setItem('ege_tasks', JSON.stringify(tasks));
+      selectedIds = selectedIds.filter(sid => sid !== id);
+      localStorage.setItem('ege_sheet', JSON.stringify(selectedIds));
+      updateSheetBadge();
+      renderTasks();
+      showToast('Удалено');
+    } catch (e) {
+      showToast('Ошибка при удалении');
+    }
+  }
+
+  // Загрузка приватных картинок через API с кэшированием
+  const imgCache = {};
+  async function loadPrivateImage(path, imgElement) {
+    if (!path) return;
+    if (imgCache[path]) {
+      imgElement.src = imgCache[path];
+      return;
+    }
+    try {
+      const res = await githubRequest(path);
+      if (!res.ok) return;
+      const data = await res.json();
+      const src = `data:image/jpeg;base64,${data.content.replace(/\n/g, '')}`;
+      imgCache[path] = src;
+      imgElement.src = src;
+    } catch (e) {}
+  }
+
+  function renderTasks() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const container = document.getElementById('tasksContainer');
+    
+    const filtered = tasks.filter(t => {
+      const matchNum = activeFilterNum === 'all' || t.num === activeFilterNum;
+      const matchText = !query || 
+        (t.topic && t.topic.toLowerCase().includes(query)) ||
+        (t.note && t.note.toLowerCase().includes(query)) ||
+        (t.answer && t.answer.toLowerCase().includes(query));
+      return matchNum && matchText;
+    });
+
+    document.getElementById('totalCount').textContent = `${filtered.length} задач`;
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:32px; margin-bottom:8px;">🗂</div>
+          <div>Задач пока нет. Нажмите «Добавить» снизу, чтобы загрузить первый скриншот.</div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = '';
+    filtered.forEach(t => {
+      const inSheet = selectedIds.includes(t.id);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-header">
+          <span class="tag-num">№${t.num}</span>
+          <span class="tag-topic">${escapeHtml(t.topic)}</span>
+          <span class="tag-diff">${escapeHtml(t.diff)}</span>
+        </div>
+        ${t.imagePath ? `<div class="card-img-wrap"><img id="img_${t.id}" alt="Задача №${t.num}" /></div>` : ''}
+        ${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}
+        ${t.answer ? `<div class="card-answer"><span style="color:var(--text-muted)">Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}
+        <div class="card-actions">
+          <button class="btn btn-sm ${inSheet ? 'btn-selected' : 'btn-secondary'}" onclick="toggleSelect(${t.id})">
+            ${inSheet ? '✓ В уроке' : '+ В урок'}
+          </button>
+          <button class="btn btn-sm btn-secondary" onclick="shareTask(${t.id})">📤 Отправить</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteTask(${t.id})">🗑</button>
+        </div>
+      `;
+      container.appendChild(card);
+
+      if (t.imagePath) {
+        const imgEl = document.getElementById(`img_${t.id}`);
+        loadPrivateImage(t.imagePath, imgEl);
+      }
+    });
+  }
+
+  // Отправка картинки/задачи в Telegram через системное меню "Поделиться"
+  async function shareTask(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t) return;
+
+    const text = `ЕГЭ №${t.num} (${t.topic})${t.note ? '\n' + t.note : ''}`;
+
+    if (t.imagePath && imgCache[t.imagePath] && navigator.canShare) {
+      try {
+        const res = await fetch(imgCache[t.imagePath]);
+        const blob = await res.blob();
+        const file = new File([blob], `ege_${t.num}.jpg`, { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text });
+          return;
+        }
+      } catch (e) {}
+    }
+
+    if (navigator.share) {
+      navigator.share({ text }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(text);
+      showToast('Текст скопирован');
+    }
+  }
+
+  // Лист для урока
+  function toggleSelect(id) {
+    if (selectedIds.includes(id)) {
+      selectedIds = selectedIds.filter(x => x !== id);
+    } else {
+      selectedIds.push(id);
+      showToast('Добавлено в подборку урока');
+    }
+    localStorage.setItem('ege_sheet', JSON.stringify(selectedIds));
+    updateSheetBadge();
+    renderTasks();
+  }
+
+  function updateSheetBadge() {
+    const b = document.getElementById('sheetBadge');
+    if (selectedIds.length > 0) {
+      b.style.display = 'inline-block';
+      b.textContent = selectedIds.length;
+    } else {
+      b.style.display = 'none';
+    }
+  }
+
+  function clearSheet() {
+    selectedIds = [];
+    localStorage.setItem('ege_sheet', '[]');
+    updateSheetBadge();
+    renderSheet();
+    renderTasks();
+  }
+
+  function toggleSheetAnswers() {
+    showAnswersInSheet = !showAnswersInSheet;
+    document.getElementById('toggleAnsBtn').textContent = showAnswersInSheet ? '🙈 Скрыть ответы' : '👁 Показать ответы';
+    renderSheet();
+  }
+
+  function renderSheet() {
+    const container = document.getElementById('sheetContainer');
+    const selectedTasks = selectedIds.map(id => tasks.find(t => t.id === id)).filter(Boolean);
+
+    if (selectedTasks.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:32px; margin-bottom:8px;">📝</div>
+          <div>Выберите задачи кнопкой «+ В урок» в общей базе, чтобы собрать лист для занятия или PDF.</div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = '';
+    selectedTasks.forEach((t, idx) => {
+      const div = document.createElement('div');
+      div.className = 'card sheet-item';
+      div.innerHTML = `
+        <div style="font-weight:700; margin-bottom:8px;">Задача ${idx + 1} (ЕГЭ №${t.num})</div>
+        ${t.imagePath ? `<div class="card-img-wrap"><img id="sheet_img_${t.id}" /></div>` : ''}
+        ${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}
+        ${showAnswersInSheet && t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}
+      `;
+      container.appendChild(div);
+
+      if (t.imagePath) {
+        loadPrivateImage(t.imagePath, document.getElementById(`sheet_img_${t.id}`));
+      }
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  init();
+</script>
+</body>
+</html>
