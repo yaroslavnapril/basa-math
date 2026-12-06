@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>База репетитора</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #070b12;
@@ -19,10 +22,16 @@
       --danger: #f87171;
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* ================= ЭКРАН ВХОДА В СТИЛЕ PAPER-CUT РЕФЕРЕНСА ================= */
+    /* ================= ЭКРАН ВХОДА / РЕГИСТРАЦИИ ================= */
     .auth-wrapper {
       min-height: 100vh;
       width: 100%;
@@ -30,136 +39,117 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: #142B27;
+      padding: 20px 16px;
+      background: #122823;
       overflow: hidden;
     }
 
-    /* Фоновый многослойный бумажный SVG-паттерн (геометрия + волны) */
     .papercut-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
     }
 
-    /* Светлая матовая карточка как на мобильном референсе */
     .paper-card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 390px;
-      background: rgba(248, 250, 252, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid #ffffff;
-      border-radius: 32px;
-      padding: 34px 26px 26px;
-      box-shadow:
-        0 25px 50px rgba(8, 20, 18, 0.45),
-        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      max-width: 400px;
+      background: #FBFDFC;
+      border-radius: 36px;
+      padding: 44px 26px 36px;
+      box-shadow: 0 28px 60px rgba(5, 16, 14, 0.55);
       color: #162623;
     }
 
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #E6F0EE;
-      color: #1B594E;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 99px;
-      margin-bottom: 12px;
-    }
-
     .paper-title {
-      font-size: 28px;
-      font-weight: 800;
-      color: #13221F;
-      letter-spacing: -0.4px;
-      margin-bottom: 4px;
-    }
-
-    .paper-subtitle {
-      font-size: 13px;
-      color: #5C6F6B;
-      margin-bottom: 22px;
-      line-height: 1.4;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 500;
+      color: #142421;
+      letter-spacing: -0.3px;
+      margin-bottom: 38px;
     }
 
     .field-block {
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
+    /* Подписи начинаются там, где заканчивается скругление капсулы (26px) */
     .field-label {
       display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #3E524E;
-      margin-bottom: 5px;
-      padding-left: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #243632;
+      margin-bottom: 8px;
+      padding-left: 26px;
     }
 
     .input-wrap {
       position: relative;
+      display: flex;
+      align-items: center;
     }
 
-    /* Капсульные поля ввода как на 3-м референсе */
+    .input-left-icon {
+      position: absolute;
+      left: 20px;
+      width: 19px;
+      height: 19px;
+      color: #2A3B38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
     .paper-input {
       width: 100%;
+      height: 52px;
       background: #ffffff;
-      border: 1.5px solid #CBD7D4;
+      border: 1.2px solid #BCC7C4;
       border-radius: 99px;
-      padding: 13px 42px 13px 18px;
-      color: #13221F;
+      padding: 0 22px 0 48px;
+      color: #142421;
       font-size: 15px;
+      font-weight: 400;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .paper-input::placeholder {
-      color: #93A3A0;
+      color: #9AA6A3;
     }
     .paper-input:focus {
       border-color: #1B594E;
-      box-shadow: 0 0 0 3px rgba(27, 89, 78, 0.14);
-    }
-
-    .input-icon {
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      color: #5C6F6B;
-      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(27, 89, 78, 0.12);
     }
 
     .remember-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin: 4px 0 20px 6px;
+      gap: 10px;
+      margin: 22px 0 28px 6px;
       font-size: 13px;
-      color: #495E5A;
+      font-weight: 500;
+      color: #243632;
       cursor: pointer;
       user-select: none;
     }
 
     .custom-check {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 6px;
-      background: #1B594E;
+      background: #17332D;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
     }
     .custom-check.unchecked {
       background: #fff;
@@ -167,47 +157,48 @@
       color: transparent;
     }
 
-    /* Капсульная кнопка в изумрудно-графитовом цвете референса */
     .paper-btn {
       width: 100%;
+      height: 54px;
       border: none;
       border-radius: 99px;
-      padding: 15px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       color: #ffffff;
       cursor: pointer;
-      background: linear-gradient(135deg, #244740 0%, #162E29 100%);
-      box-shadow: 0 10px 20px rgba(22, 46, 41, 0.28);
-      transition: transform 0.12s;
+      background: #17332D;
+      box-shadow: 0 10px 22px rgba(23, 51, 45, 0.26);
+      transition: transform 0.12s, background 0.15s;
     }
     .paper-btn:active {
       transform: scale(0.98);
+      background: #102420;
     }
 
     .divider-line {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 18px 0 14px;
-      font-size: 12px;
-      color: #798C88;
+      gap: 12px;
+      margin: 22px 0 18px;
+      font-size: 12.5px;
+      color: #6B7B78;
     }
     .divider-line::before, .divider-line::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: #D5E0DD;
+      background: #DCE3E1;
     }
 
     .auth-switch {
       text-align: center;
-      font-size: 13.5px;
-      color: #495E5A;
+      font-size: 13px;
+      font-weight: 500;
+      color: #243632;
     }
     .auth-switch span {
-      font-weight: 700;
-      color: #1B594E;
+      font-weight: 600;
+      color: #17332D;
       text-decoration: underline;
       cursor: pointer;
     }
@@ -215,50 +206,50 @@
     /* ================= ОСНОВНОЕ ПРИЛОЖЕНИЕ ================= */
     .app-shell { min-height: 100vh; padding-bottom: calc(84px + var(--safe-bottom)); background: radial-gradient(circle at top right, rgba(27,89,78,0.28), transparent 55%), #080c14; }
     header { position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 19px; font-weight: 700; }
+    header h1 { font-size: 18px; font-weight: 700; }
     .badge-count { background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: var(--text-muted); font-size: 12px; padding: 4px 11px; border-radius: 99px; }
     .container { padding: 16px; max-width: 640px; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
-    .search-box, .app-input, select, textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; color: #fff; font-size: 16px; outline: none; }
+    .search-box, .app-input, select, textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none; }
     .search-box { margin-bottom: 16px; }
     textarea { min-height: 76px; }
     .sub-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .back-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .sub-title { font-size: 17px; font-weight: 700; }
+    .back-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sub-title { font-size: 16px; font-weight: 700; }
 
     .category-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .category-card.primary-cat { border-color: rgba(40,133,116,0.55); background: linear-gradient(135deg, rgba(27,89,78,0.38), rgba(18,24,34,0.9)); }
-    .cat-info h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-    .cat-info p { font-size: 13px; color: var(--text-muted); }
+    .cat-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .cat-info p { font-size: 12.5px; color: var(--text-muted); }
     .cat-right { display: flex; align-items: center; gap: 10px; }
-    .cat-count { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+    .cat-count { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; }
 
     .ege-row { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
     .ege-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .ege-num-badge { background: linear-gradient(135deg, var(--emerald-bright), var(--emerald)); color: #fff; font-weight: 700; font-size: 14px; min-width: 42px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ege-row-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ege-num-badge { background: linear-gradient(135deg, var(--emerald-bright), var(--emerald)); color: #fff; font-weight: 700; font-size: 13.5px; min-width: 42px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ege-row-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .tag-num { background: var(--emerald); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
-    .tag-topic { color: var(--text-muted); font-size: 13px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tag-diff { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.08); color: var(--text-muted); }
+    .tag-num { background: var(--emerald); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+    .tag-topic { color: var(--text-muted); font-size: 12.5px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag-diff { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.08); color: var(--text-muted); }
     .card-img-wrap { width: 100%; background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
     .card-img-wrap img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: contain; }
-    .card-note { font-size: 14px; margin-bottom: 10px; line-height: 1.4; }
-    .card-answer { background: rgba(255,255,255,0.07); padding: 8px 12px; border-radius: 10px; font-size: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .card-note { font-size: 13.5px; margin-bottom: 10px; line-height: 1.45; }
+    .card-answer { background: rgba(255,255,255,0.07); padding: 8px 12px; border-radius: 10px; font-size: 13.5px; margin-bottom: 12px; display: flex; justify-content: space-between; }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
 
-    .btn { border: none; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn { border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: linear-gradient(90deg, var(--emerald-bright), var(--emerald)); color: #fff; }
     .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--border); }
     .btn-selected { background: var(--emerald-bright); color: #fff; }
     .btn-danger { background: rgba(248,113,113,0.18); color: var(--danger); }
-    .btn-sm { padding: 9px 10px; font-size: 13px; border-radius: 10px; }
+    .btn-sm { padding: 9px 10px; font-size: 12.5px; border-radius: 10px; }
 
     .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     .upload-area { border: 2px dashed var(--border); background: var(--surface); border-radius: 18px; padding: 24px 16px; text-align: center; cursor: pointer; margin-bottom: 14px; }
     .upload-area.has-img { padding: 10px; border-style: solid; border-color: var(--emerald-bright); }
     .upload-area img { max-width: 100%; max-height: 260px; border-radius: 10px; }
@@ -270,8 +261,8 @@
     .nav-icon { font-size: 17px; width: 34px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; }
     .nav-badge { position: absolute; top: 0; right: 18%; background: var(--emerald-bright); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 99px; }
 
-    .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: #16202e; border: 1px solid var(--emerald-bright); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; z-index: 100; display: none; max-width: 90%; text-align: center; }
-    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); }
+    .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: #16202e; border: 1px solid var(--emerald-bright); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 13.5px; font-weight: 600; z-index: 100; display: none; max-width: 90%; text-align: center; }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 14px; }
 
     @media print {
       body, .app-shell { background: #fff !important; color: #000 !important; padding: 0 !important; }
@@ -286,82 +277,80 @@
 
 <div id="toast" class="toast">Готово</div>
 
-<!-- ЭКРАН ВХОДА / РЕГИСТРАЦИИ (PAPER-CUT + МАТЕМАТИКА) -->
+<!-- ЭКРАН ВХОДА / РЕГИСТРАЦИИ -->
 <div id="authScreen" class="auth-wrapper">
-  <!-- Многослойный бумажный фон с геометрией и формулами -->
   <svg class="papercut-bg" viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice">
     <defs>
       <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="-4" dy="8" stdDeviation="10" flood-color="#071210" flood-opacity="0.55" />
+        <feDropShadow dx="-4" dy="8" stdDeviation="10" flood-color="#05110E" flood-opacity="0.6" />
       </filter>
     </defs>
-    <!-- Глубокий хвойный слой с геометрическими фигурами -->
-    <rect width="430" height="932" fill="#16302B" />
-    <!-- Математические элементы на глубине -->
-    <g stroke="#28544B" stroke-width="2" fill="none" opacity="0.75">
-      <circle cx="340" cy="140" r="68" />
-      <polygon points="340,72 398,174 282,174" />
-      <line x1="250" y1="140" x2="420" y2="140" />
-      <line x1="340" y1="50" x2="340" y2="230" />
-      <!-- Парабола -->
-      <path d="M 40 820 Q 110 660 180 820" stroke-width="2.5" />
-      <line x1="30" y1="790" x2="200" y2="790" />
-      <line x1="110" y1="690" x2="110" y2="850" />
+    <rect width="430" height="932" fill="#122823" />
+    <!-- Математические чертежи на фоне -->
+    <g stroke="#224940" stroke-width="1.8" fill="none">
+      <circle cx="335" cy="135" r="64" />
+      <line x1="250" y1="135" x2="415" y2="135" />
+      <line x1="335" y1="50" x2="335" y2="220" />
+      <line x1="335" y1="135" x2="385" y2="90" />
+      <polygon points="315,520 405,520 405,400" />
+      <polyline points="392,520 392,507 405,507" />
+      <path d="M 270 840 Q 345 710 415 840" />
+      <line x1="255" y1="815" x2="420" y2="815" />
+      <line x1="345" y1="730" x2="345" y2="870" />
     </g>
-    <!-- Декоративные символы -->
-    <text x="275" y="235" fill="#2A5B51" font-size="38" font-weight="700" font-family="serif">∫ dx</text>
-    <text x="45" y="130" fill="#2A5B51" font-size="32" font-weight="700" font-family="serif">∑ π √x</text>
-    <text x="290" y="835" fill="#2A5B51" font-size="34" font-weight="700" font-family="serif">sin α</text>
+    <text x="362" y="122" fill="#254E45" font-size="16" font-weight="600">sin α</text>
+    <text x="355" y="545" fill="#254E45" font-size="18" font-weight="600">cos α</text>
 
-    <!-- Слой 3: Средне-изумрудная волна -->
-    <path d="M0,0 L270,0 C230,110 330,180 280,300 C230,420 350,520 290,660 C240,780 320,860 260,932 L0,932 Z" fill="#1F423B" filter="url(#paperShadow)" />
-    <!-- Слой 2: Светло-серо-мятный бумажный срез -->
-    <path d="M0,0 L215,0 C175,120 275,200 220,320 C165,440 285,540 225,680 C175,795 255,865 195,932 L0,932 Z" fill="#DDE6E4" filter="url(#paperShadow)" />
-    <!-- Слой 1: Верхний белый бумажный лист -->
-    <path d="M0,0 L165,0 C125,130 225,215 170,335 C115,455 235,555 175,695 C125,805 200,875 140,932 L0,932 Z" fill="#F4F7F6" filter="url(#paperShadow)" />
+    <!-- Многослойные бумажные волны слева -->
+    <path d="M0,0 L165,0 C120,140 215,240 160,380 C105,520 210,640 155,790 C125,860 165,900 135,932 L0,932 Z" fill="#193A33" filter="url(#paperShadow)" />
+    <path d="M0,0 L125,0 C80,140 175,240 120,380 C65,520 170,640 115,790 C85,860 125,900 95,932 L0,932 Z" fill="#C9D7D3" filter="url(#paperShadow)" />
+    <path d="M0,0 L85,0 C40,140 135,240 80,380 C25,520 130,640 75,790 C45,860 85,900 55,932 L0,932 Z" fill="#F2F6F5" filter="url(#paperShadow)" />
   </svg>
 
-  <!-- Карточка формы -->
   <div class="paper-card">
-    <div class="brand-pill">📐 База репетитора</div>
     <h1 class="paper-title" id="authHeading">Вход</h1>
-    <p class="paper-subtitle" id="authSubheading">Личный кабинет и маркетплейс материалов для преподавателей</p>
 
     <div class="field-block" id="nameFieldWrap" style="display:none;">
-      <span class="field-label">Имя и отчество / Ник</span>
+      <span class="field-label">Ваше имя (для витрины)</span>
       <div class="input-wrap">
-        <input type="text" id="authName" class="paper-input" placeholder="Например: Анна Сергеевна" />
-        <span class="input-icon">🎓</span>
+        <span class="input-left-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <input type="text" id="authName" class="paper-input" placeholder="Анна Сергеевна" />
       </div>
     </div>
 
     <div class="field-block">
       <span class="field-label">Электронная почта</span>
       <div class="input-wrap">
+        <span class="input-left-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </span>
         <input type="email" id="authEmail" class="paper-input" placeholder="tutor@mail.ru" />
-        <span class="input-icon">✉️</span>
       </div>
     </div>
 
     <div class="field-block">
       <span class="field-label">Пароль (минимум 6 символов)</span>
       <div class="input-wrap">
-        <input type="password" id="authPassword" class="paper-input" placeholder="••••••••" />
-        <span class="input-icon" onclick="togglePassVisibility()">👁</span>
+        <span class="input-left-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+        </span>
+        <input type="password" id="authPassword" class="paper-input" placeholder="•••••••••" />
       </div>
     </div>
 
-    <div class="remember-row" onclick="toggleRemember()">
+    <div class="remember-row" id="rememberRow">
       <div class="custom-check" id="rememberBox">✓</div>
       <span>Запомнить меня на этом устройстве</span>
     </div>
 
-    <button class="paper-btn" id="authSubmitBtn" onclick="submitAuth()">Войти в кабинет</button>
+    <button type="button" class="paper-btn" id="authSubmitBtn">Войти в кабинет</button>
 
     <div class="divider-line">или</div>
 
     <div class="auth-switch" id="authSwitchRow">
-      Ещё нет аккаунта? <span onclick="switchAuthMode('signup')">Создать профиль</span>
+      Ещё нет аккаунта? <span id="authSwitchLink">Создать профиль</span>
     </div>
   </div>
 </div>
@@ -377,18 +366,18 @@
     <!-- 1. БАЗА -->
     <div id="view-list" class="view active">
       <div id="level-home">
-        <input type="text" id="searchInput" class="search-box" placeholder="Быстрый поиск по моей базе..." oninput="handleGlobalSearch()" />
+        <input type="text" id="searchInput" class="search-box" placeholder="Быстрый поиск по моей базе..." />
         <div id="globalSearchResults" style="display:none;"></div>
         <div id="categoriesContainer">
-          <div class="category-card primary-cat" onclick="openEgeList()">
+          <div class="category-card primary-cat" id="btnOpenEge">
             <div class="cat-info"><h3>ЕГЭ база</h3><p>Задания №1–19 по кодификатору</p></div>
             <div class="cat-right"><span class="cat-count" id="egeTotalCount">0</span><span>›</span></div>
           </div>
-          <div class="category-card" onclick="openOtherList('oge')">
+          <div class="category-card" id="btnOpenOge">
             <div class="cat-info"><h3>ОГЭ база</h3><p>Подготовка к 9 классу</p></div>
             <div class="cat-right"><span class="cat-count" id="ogeTotalCount">0</span><span>›</span></div>
           </div>
-          <div class="category-card" onclick="openOtherList('other')">
+          <div class="category-card" id="btnOpenOther">
             <div class="cat-info"><h3>Школа и олимпиады</h3><p>Алгебра, геометрия, ДВИ</p></div>
             <div class="cat-right"><span class="cat-count" id="otherTotalCount">0</span><span>›</span></div>
           </div>
@@ -397,7 +386,7 @@
 
       <div id="level-ege-numbers" style="display:none;">
         <div class="sub-header">
-          <button class="back-btn" onclick="goHome()">← Назад</button>
+          <button type="button" class="back-btn" id="btnBackHome">← Назад</button>
           <div class="sub-title">ЕГЭ база (№1–19)</div>
         </div>
         <div id="egeNumbersList"></div>
@@ -405,7 +394,7 @@
 
       <div id="level-tasks" style="display:none;">
         <div class="sub-header">
-          <button class="back-btn" onclick="goBackFromTasks()">← Назад</button>
+          <button type="button" class="back-btn" id="btnBackTasks">← Назад</button>
           <div class="sub-title" id="tasksLevelTitle">Задачи</div>
         </div>
         <div id="tasksContainer"></div>
@@ -414,21 +403,21 @@
 
     <!-- 2. ДОБАВИТЬ -->
     <div id="view-add" class="view">
-      <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-area" id="uploadArea">
         <div id="uploadPlaceholder">
           <div style="font-size:28px;margin-bottom:6px;">📸</div>
           <div style="font-weight:600;">Выбрать скриншот из галереи</div>
         </div>
         <img id="previewImg" style="display:none;" />
       </div>
-      <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
+      <input type="file" id="fileInput" accept="image/*" style="display:none;" />
 
       <div class="form-group">
         <label>Раздел базы</label>
-        <select id="taskCategory" onchange="toggleEgeNumSelect()">
+        <select id="taskCategory">
           <option value="ege" selected>ЕГЭ база</option>
           <option value="oge">ОГЭ база</option>
-          <option value="other">Школьная программа / Олимпиады</option>
+          <option value="other">Школа / Олимпиады</option>
         </select>
       </div>
       <div class="form-group" id="egeNumGroup">
@@ -455,27 +444,27 @@
         <label>Заметка к решению</label>
         <textarea id="taskNote" placeholder="Подсказка, ОДЗ..."></textarea>
       </div>
-      <button class="btn btn-primary" style="width:100%;" id="saveBtn" onclick="saveTask()">Сохранить в базу</button>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="saveBtn">Сохранить в базу</button>
     </div>
 
     <!-- 3. МАРКЕТ -->
     <div id="view-market" class="view">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <h2 style="font-size:18px;">Маркетплейс</h2>
-        <button class="btn btn-primary btn-sm" onclick="openCreatePack()">+ Выставить пак</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnOpenCreatePack">+ Выставить пак</button>
       </div>
       <div id="marketList"></div>
 
       <div id="createPackModal" style="display:none;">
         <div class="sub-header">
-          <button class="back-btn" onclick="closeCreatePack()">← Отмена</button>
+          <button type="button" class="back-btn" id="btnCloseCreatePack">← Отмена</button>
           <div class="sub-title">Новый пак</div>
         </div>
         <div class="form-group"><label>Название</label><input type="text" id="packTitle" class="app-input" /></div>
         <div class="form-group"><label>Описание</label><textarea id="packDesc"></textarea></div>
         <div class="form-group"><label>Цена в ₽ (0 — бесплатно)</label><input type="number" id="packPrice" class="app-input" value="290" /></div>
         <div class="form-group"><label>Выберите задачи:</label><div id="ownTasksChecklist"></div></div>
-        <button class="btn btn-primary" style="width:100%;" onclick="publishPack()">Опубликовать</button>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="btnPublishPack">Опубликовать</button>
       </div>
     </div>
 
@@ -484,11 +473,11 @@
       <div class="no-print" style="margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h2 style="font-size:18px;">Лист для урока</h2>
-          <button class="btn btn-danger btn-sm" onclick="clearSheet()">Очистить</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnClearSheet">Очистить</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="btn btn-primary" onclick="window.print()">📄 В PDF</button>
-          <button class="btn btn-secondary" onclick="toggleSheetAnswers()" id="toggleAnsBtn">👁 Ответы</button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">📄 В PDF</button>
+          <button type="button" class="btn btn-secondary" id="toggleAnsBtn">👁 Ответы</button>
         </div>
       </div>
       <div id="sheetContainer"></div>
@@ -502,17 +491,17 @@
         <div style="display:flex;justify-content:space-between;padding:12px;background:rgba(255,255,255,0.06);border-radius:10px;margin-bottom:14px;">
           <span>Задач в базе:</span><strong id="profileTaskCount">0</strong>
         </div>
-        <button class="btn btn-danger" style="width:100%;" onclick="logout()">Выйти</button>
+        <button type="button" class="btn btn-danger" style="width:100%;" id="btnLogout">Выйти</button>
       </div>
     </div>
   </div>
 
   <nav id="bottomNav">
-    <button class="nav-btn active" onclick="switchTab('list', this)"><div class="nav-icon">📚</div><span>База</span></button>
-    <button class="nav-btn" onclick="switchTab('add', this)"><div class="nav-icon">➕</div><span>Добавить</span></button>
-    <button class="nav-btn" onclick="switchTab('market', this)"><div class="nav-icon">🛍</div><span>Маркет</span></button>
-    <button class="nav-btn" onclick="switchTab('sheet', this)"><div class="nav-icon">📝</div><span class="nav-badge" id="sheetBadge" style="display:none;">0</span><span>Урок</span></button>
-    <button class="nav-btn" onclick="switchTab('profile', this)"><div class="nav-icon">👤</div><span>Кабинет</span></button>
+    <button type="button" class="nav-btn active" data-tab="list"><div class="nav-icon">📚</div><span>База</span></button>
+    <button type="button" class="nav-btn" data-tab="add"><div class="nav-icon">➕</div><span>Добавить</span></button>
+    <button type="button" class="nav-btn" data-tab="market"><div class="nav-icon">🛍</div><span>Маркет</span></button>
+    <button type="button" class="nav-btn" data-tab="sheet"><div class="nav-icon">📝</div><span class="nav-badge" id="sheetBadge" style="display:none;">0</span><span>Урок</span></button>
+    <button type="button" class="nav-btn" data-tab="profile"><div class="nav-icon">👤</div><span>Кабинет</span></button>
   </nav>
 </div>
 
@@ -530,9 +519,11 @@
 
   let authMode = 'login';
   let rememberMe = true;
-  let sessionData = JSON.parse(localStorage.getItem('sb_session') || 'null');
+  let sessionData = null;
+  try { sessionData = JSON.parse(localStorage.getItem('sb_session') || 'null'); } catch(e) {}
   let tasks = [];
-  let selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]');
+  let selectedIds = [];
+  try { selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]'); } catch(e) {}
   let currentViewContext = { type: 'home', num: null };
   let compressedBlob = null;
   let showAnswersInSheet = false;
@@ -551,17 +542,6 @@
     return json;
   }
 
-  function init() {
-    const select = document.getElementById('taskNum');
-    for (let i = 1; i <= 19; i++) {
-      const opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = `№${i} — ${EGE_TOPICS[i]}`;
-      select.appendChild(opt);
-    }
-    if (sessionData && sessionData.user && sessionData.access_token) onUserLoggedIn(sessionData);
-  }
-
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -573,29 +553,16 @@
     authMode = mode;
     if (mode === 'signup') {
       document.getElementById('authHeading').textContent = 'Регистрация';
-      document.getElementById('authSubheading').textContent = 'Создайте кабинет репетитора за 10 секунд';
       document.getElementById('nameFieldWrap').style.display = 'block';
-      document.getElementById('authSubmitBtn').textContent = 'Создать аккаунт';
-      document.getElementById('authSwitchRow').innerHTML = 'Уже есть профиль? <span onclick="switchAuthMode(\'login\')">Войти</span>';
+      document.getElementById('authSubmitBtn').textContent = 'Создать профиль';
+      document.getElementById('authSwitchRow').innerHTML = 'Уже есть аккаунт? <span id="authSwitchLink">Войти в кабинет</span>';
     } else {
       document.getElementById('authHeading').textContent = 'Вход';
-      document.getElementById('authSubheading').textContent = 'Личный кабинет и маркетплейс материалов для преподавателей';
       document.getElementById('nameFieldWrap').style.display = 'none';
       document.getElementById('authSubmitBtn').textContent = 'Войти в кабинет';
-      document.getElementById('authSwitchRow').innerHTML = 'Ещё нет аккаунта? <span onclick="switchAuthMode(\'signup\')">Создать профиль</span>';
+      document.getElementById('authSwitchRow').innerHTML = 'Ещё нет аккаунта? <span id="authSwitchLink">Создать профиль</span>';
     }
-  }
-
-  function togglePassVisibility() {
-    const inp = document.getElementById('authPassword');
-    inp.type = (inp.type === 'password') ? 'text' : 'password';
-  }
-
-  function toggleRemember() {
-    rememberMe = !rememberMe;
-    const box = document.getElementById('rememberBox');
-    box.textContent = rememberMe ? '✓' : '';
-    box.classList.toggle('unchecked', !rememberMe);
+    document.getElementById('authSwitchLink').onclick = () => switchAuthMode(authMode === 'login' ? 'signup' : 'login');
   }
 
   async function submitAuth() {
@@ -627,7 +594,7 @@
           body: JSON.stringify({ email, password })
         });
       }
-      if (!data.access_token) {
+      if (!data || !data.access_token) {
         showToast('Отключите Confirm Email в Supabase -> Auth -> Email');
         return;
       }
@@ -638,11 +605,9 @@
       showToast(err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = authMode === 'signup' ? 'Создать аккаунт' : 'Войти в кабинет';
+      btn.textContent = authMode === 'signup' ? 'Создать профиль' : 'Войти в кабинет';
     }
   }
-
-  function logout() { localStorage.removeItem('sb_session'); location.reload(); }
 
   async function onUserLoggedIn(session) {
     document.getElementById('authScreen').style.display = 'none';
@@ -653,11 +618,12 @@
     await loadUserTasks();
   }
 
-  function switchTab(tabId, btn) {
+  function switchTab(tabId) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + tabId).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tabId);
+    });
     if (tabId === 'list') refreshCounts();
     if (tabId === 'market') loadMarket();
     if (tabId === 'sheet') renderSheet();
@@ -677,10 +643,6 @@
     document.getElementById('egeTotalCount').textContent = tasks.filter(t => t.category === 'ege').length;
     document.getElementById('ogeTotalCount').textContent = tasks.filter(t => t.category === 'oge').length;
     document.getElementById('otherTotalCount').textContent = tasks.filter(t => t.category === 'other').length;
-  }
-
-  function toggleEgeNumSelect() {
-    document.getElementById('egeNumGroup').style.display = (document.getElementById('taskCategory').value === 'ege') ? 'block' : 'none';
   }
 
   function goHome() {
@@ -726,8 +688,6 @@
     renderTaskCards(tasks.filter(t => t.category === cat), document.getElementById('tasksContainer'));
   }
 
-  function goBackFromTasks() { currentViewContext.type === 'ege-tasks' ? openEgeList() : goHome(); }
-
   function handleGlobalSearch() {
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     const resBox = document.getElementById('globalSearchResults');
@@ -751,9 +711,9 @@
         ${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}
         ${t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}
         <div class="card-actions">
-          <button class="btn btn-sm ${inSheet ? 'btn-selected' : 'btn-secondary'}" onclick="toggleSelect('${t.id}')">${inSheet ? '✓ В уроке' : '+ В урок'}</button>
-          <button class="btn btn-sm btn-secondary" onclick="shareTask('${t.id}')">📤 Отправить</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">🗑</button>
+          <button type="button" class="btn btn-sm ${inSheet ? 'btn-selected' : 'btn-secondary'}" onclick="toggleSelect('${t.id}')">${inSheet ? '✓ В уроке' : '+ В урок'}</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="shareTask('${t.id}')">📤 Отправить</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">🗑</button>
         </div>`;
       container.appendChild(card);
     });
@@ -795,4 +755,192 @@
   async function saveTask() {
     const category = document.getElementById('taskCategory').value;
     const exam_number = category === 'ege' ? Number(document.getElementById('taskNum').value) : null;
-    const topic = document.getElementById('taskTopic').value.trim() ||
+    const topic = document.getElementById('taskTopic').value.trim() || (category === 'ege' ? EGE_TOPICS[exam_number] : 'Без темы');
+    const difficulty = document.getElementById('taskDiff').value;
+    const answer = document.getElementById('taskAnswer').value.trim();
+    const note = document.getElementById('taskNote').value.trim();
+    if (!compressedBlob && !note) { showToast('Добавьте скриншот или текст'); return; }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true; btn.textContent = 'Загрузка...';
+    try {
+      const uid = sessionData.user.id;
+      let image_url = null;
+      if (compressedBlob) {
+        const fileName = `${uid}/${Date.now()}.jpg`;
+        const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${fileName}`, {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${sessionData.access_token}`, 'Content-Type': 'image/jpeg' },
+          body: compressedBlob
+        });
+        if (!upRes.ok) throw new Error('Ошибка загрузки фото');
+        image_url = `${SUPABASE_URL}/storage/v1/object/public/task-images/${fileName}`;
+      }
+      await sbFetch('/rest/v1/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ owner_id: uid, origin_author_id: uid, category, exam_number, topic, difficulty, answer, note, image_url })
+      });
+      compressedBlob = null;
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('uploadPlaceholder').style.display = 'block';
+      document.getElementById('uploadArea').classList.remove('has-img');
+      document.getElementById('taskTopic').value = '';
+      document.getElementById('taskAnswer').value = '';
+      document.getElementById('taskNote').value = '';
+      showToast('Сохранено!');
+      await loadUserTasks();
+      switchTab('list');
+      category === 'ege' ? openEgeNumberTasks(exam_number) : openOtherList(category);
+    } catch (e) { showToast('Ошибка: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = 'Сохранить в базу'; }
+  }
+
+  async function deleteTask(id) {
+    if (!confirm('Удалить задачу?')) return;
+    await sbFetch(`/rest/v1/tasks?id=eq.${id}`, { method: 'DELETE' });
+    tasks = tasks.filter(t => t.id !== id);
+    rerenderCurrentView();
+    showToast('Удалено');
+  }
+
+  async function loadMarket() {
+    document.getElementById('createPackModal').style.display = 'none';
+    const listEl = document.getElementById('marketList');
+    listEl.style.display = 'block';
+    listEl.innerHTML = '<div class="empty-state">Загрузка...</div>';
+    try {
+      const packs = await sbFetch('/rest/v1/packs?is_published=eq.true&order=created_at.desc');
+      if (!packs || packs.length === 0) { listEl.innerHTML = '<div class="empty-state">🛍 Пока нет подборок. Выложите свою первой!</div>'; return; }
+      listEl.innerHTML = '';
+      packs.forEach(p => {
+        listEl.innerHTML += `<div class="card"><div style="display:flex;justify-content:space-between;"><h3>${escapeHtml(p.title)}</h3><strong style="color:#4ade80;">${p.price === 0 ? 'Бесплатно' : p.price + ' ₽'}</strong></div><p style="font-size:12px;color:var(--text-muted);margin:6px 0 12px;">Автор: ${escapeHtml(p.author_name)} • Задач: ${p.tasks_count}</p><button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="clonePackToMyBase('${p.id}')">+ Добавить в мою базу</button></div>`;
+      });
+    } catch (e) { listEl.innerHTML = '<div class="empty-state">Ошибка загрузки</div>'; }
+  }
+
+  function openCreatePack() {
+    const ownTasks = tasks.filter(t => t.origin_author_id === sessionData.user.id);
+    if (ownTasks.length === 0) { showToast('Сначала добавьте свои задачи'); return; }
+    document.getElementById('marketList').style.display = 'none';
+    document.getElementById('createPackModal').style.display = 'block';
+    const cl = document.getElementById('ownTasksChecklist');
+    cl.innerHTML = '';
+    ownTasks.forEach(t => {
+      cl.innerHTML += `<label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface);border-radius:10px;margin-bottom:8px;color:#fff;"><input type="checkbox" class="pack-task-cb" value="${t.id}" /><span>${t.category === 'ege' ? '№' + t.exam_number : 'Тема'} — ${escapeHtml(t.topic)}</span></label>`;
+    });
+  }
+
+  async function publishPack() {
+    const title = document.getElementById('packTitle').value.trim();
+    const description = document.getElementById('packDesc').value.trim();
+    const price = Number(document.getElementById('packPrice').value) || 0;
+    const checked = Array.from(document.querySelectorAll('.pack-task-cb:checked')).map(cb => cb.value);
+    if (!title || checked.length === 0) { showToast('Заполните название и выберите задачи'); return; }
+    const created = await sbFetch('/rest/v1/packs', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify({ author_id: sessionData.user.id, author_name: sessionData.user.user_metadata?.name || 'Репетитор', title, description, price, tasks_count: checked.length })
+    });
+    await sbFetch('/rest/v1/pack_items', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(checked.map((tid, idx) => ({ pack_id: created[0].id, task_id: tid, is_free_sample: idx < 2 })))
+    });
+    showToast('Опубликовано!'); loadMarket();
+  }
+
+  async function clonePackToMyBase(packId) {
+    const items = await sbFetch(`/rest/v1/pack_items?pack_id=eq.${packId}&select=task_id`);
+    if (!items?.length) return;
+    const sourceTasks = await sbFetch(`/rest/v1/tasks?id=in.(${items.map(i => i.task_id).join(',')})`);
+    await sbFetch('/rest/v1/tasks', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(sourceTasks.map(t => ({ owner_id: sessionData.user.id, origin_author_id: t.origin_author_id, category: t.category, exam_number: t.exam_number, topic: t.topic, difficulty: t.difficulty, answer: t.answer, note: t.note, image_url: t.image_url })))
+    });
+    await loadUserTasks(); showToast('Добавлено в вашу базу!');
+  }
+
+  function shareTask(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t) return;
+    const text = `${t.category === 'ege' ? 'ЕГЭ №' + t.exam_number : t.topic}\n${t.note || ''}\n${t.image_url || ''}`;
+    navigator.share ? navigator.share({ text }).catch(() => {}) : (navigator.clipboard.writeText(text), showToast('Скопировано'));
+  }
+
+  function toggleSelect(id) {
+    selectedIds = selectedIds.includes(id) ? selectedIds.filter(x => x !== id) : [...selectedIds, id];
+    localStorage.setItem('ege_sheet', JSON.stringify(selectedIds));
+    updateSheetBadge(); rerenderCurrentView();
+  }
+
+  function updateSheetBadge() {
+    const b = document.getElementById('sheetBadge');
+    b.style.display = selectedIds.length ? 'inline-block' : 'none';
+    b.textContent = selectedIds.length;
+  }
+
+  function renderSheet() {
+    const c = document.getElementById('sheetContainer');
+    const list = selectedIds.map(id => tasks.find(t => t.id === id)).filter(Boolean);
+    if (!list.length) { c.innerHTML = `<div class="empty-state">📝 Выберите задачи кнопкой «+ В урок».</div>`; return; }
+    c.innerHTML = list.map((t, i) => `<div class="card sheet-item"><div style="font-weight:700;margin-bottom:8px;">Задача ${i+1}</div>${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" /></div>` : ''}${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}${showAnswersInSheet && t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}</div>`).join('');
+  }
+
+  function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  // Привязка всех обработчиков событий после загрузки DOM
+  document.addEventListener('DOMContentLoaded', () => {
+    const select = document.getElementById('taskNum');
+    for (let i = 1; i <= 19; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `№${i} — ${EGE_TOPICS[i]}`;
+      select.appendChild(opt);
+    }
+
+    document.getElementById('rememberRow').onclick = () => {
+      rememberMe = !rememberMe;
+      const box = document.getElementById('rememberBox');
+      box.textContent = rememberMe ? '✓' : '';
+      box.classList.toggle('unchecked', !rememberMe);
+    };
+
+    document.getElementById('authSubmitBtn').onclick = submitAuth;
+    document.getElementById('authSwitchLink').onclick = () => switchAuthMode(authMode === 'login' ? 'signup' : 'login');
+    document.getElementById('btnOpenEge').onclick = openEgeList;
+    document.getElementById('btnOpenOge').onclick = () => openOtherList('oge');
+    document.getElementById('btnOpenOther').onclick = () => openOtherList('other');
+    document.getElementById('btnBackHome').onclick = goHome;
+    document.getElementById('btnBackTasks').onclick = () => currentViewContext.type === 'ege-tasks' ? openEgeList() : goHome();
+    document.getElementById('searchInput').oninput = handleGlobalSearch;
+    document.getElementById('uploadArea').onclick = () => document.getElementById('fileInput').click();
+    document.getElementById('fileInput').onchange = handleImageSelect;
+    document.getElementById('taskCategory').onchange = () => {
+      document.getElementById('egeNumGroup').style.display = (document.getElementById('taskCategory').value === 'ege') ? 'block' : 'none';
+    };
+    document.getElementById('saveBtn').onclick = saveTask;
+    document.getElementById('btnOpenCreatePack').onclick = openCreatePack;
+    document.getElementById('btnCloseCreatePack').onclick = () => {
+      document.getElementById('createPackModal').style.display = 'none';
+      document.getElementById('marketList').style.display = 'block';
+    };
+    document.getElementById('btnPublishPack').onclick = publishPack;
+    document.getElementById('btnClearSheet').onclick = () => {
+      selectedIds = []; localStorage.setItem('ege_sheet', '[]'); updateSheetBadge(); renderSheet(); rerenderCurrentView();
+    };
+    document.getElementById('toggleAnsBtn').onclick = () => {
+      showAnswersInSheet = !showAnswersInSheet; renderSheet();
+    };
+    document.getElementById('btnLogout').onclick = () => {
+      localStorage.removeItem('sb_session'); location.reload();
+    };
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    if (sessionData && sessionData.user && sessionData.access_token) {
+      onUserLoggedIn(sessionData);
+    }
+  });
+</script>
+</body>
+</html>
