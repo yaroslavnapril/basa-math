@@ -13,14 +13,14 @@
       --bg: #070b12;
       --surface: rgba(18, 24, 34, 0.85);
       --surface-2: rgba(28, 37, 52, 0.9);
-      --border: rgba(255, 255, 255, 0.18);
+      --border: rgba(255, 255, 255, 0.16);
       --text: #ffffff;
       --text-muted: rgba(255, 255, 255, 0.72);
       --emerald-dark: #16302B;
       --emerald: #1B594E;
       --emerald-bright: #288574;
       --danger: #f87171;
-      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
     }
     * {
       box-sizing: border-box;
@@ -74,11 +74,8 @@
       margin-bottom: 38px;
     }
 
-    .field-block {
-      margin-bottom: 20px;
-    }
+    .field-block { margin-bottom: 20px; }
 
-    /* Подписи начинаются там, где заканчивается скругление капсулы (26px) */
     .field-label {
       display: block;
       font-size: 13px;
@@ -119,9 +116,7 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .paper-input::placeholder {
-      color: #9AA6A3;
-    }
+    .paper-input::placeholder { color: #9AA6A3; }
     .paper-input:focus {
       border-color: #1B594E;
       box-shadow: 0 0 0 3px rgba(27, 89, 78, 0.12);
@@ -170,10 +165,7 @@
       box-shadow: 0 10px 22px rgba(23, 51, 45, 0.26);
       transition: transform 0.12s, background 0.15s;
     }
-    .paper-btn:active {
-      transform: scale(0.98);
-      background: #102420;
-    }
+    .paper-btn:active { transform: scale(0.98); background: #102420; }
 
     .divider-line {
       display: flex;
@@ -204,33 +196,123 @@
     }
 
     /* ================= ОСНОВНОЕ ПРИЛОЖЕНИЕ ================= */
-    .app-shell { min-height: 100vh; padding-bottom: calc(84px + var(--safe-bottom)); background: radial-gradient(circle at top right, rgba(27,89,78,0.28), transparent 55%), #080c14; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .app-shell {
+      min-height: 100vh;
+      padding-bottom: calc(98px + var(--safe-bottom));
+      background: radial-gradient(circle at top right, rgba(27,89,78,0.28), transparent 55%), #080c14;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8,12,20,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     header h1 { font-size: 18px; font-weight: 700; }
-    .badge-count { background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: var(--text-muted); font-size: 12px; padding: 4px 11px; border-radius: 99px; }
+    .badge-count {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
     .container { padding: 16px; max-width: 640px; margin: 0 auto; }
     .view { display: none; }
-    .view.active { display: block; }
-    .search-box, .app-input, select, textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none; }
+    .view.active { display: block; animation: viewFade 0.2s ease; }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-box, .app-input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
     .search-box { margin-bottom: 16px; }
     textarea { min-height: 76px; }
     .sub-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .back-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .back-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .sub-title { font-size: 16px; font-weight: 700; }
 
-    .category-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .category-card.primary-cat { border-color: rgba(40,133,116,0.55); background: linear-gradient(135deg, rgba(27,89,78,0.38), rgba(18,24,34,0.9)); }
+    .category-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .category-card.primary-cat {
+      border-color: rgba(40,133,116,0.55);
+      background: linear-gradient(135deg, rgba(27,89,78,0.38), rgba(18,24,34,0.9));
+    }
     .cat-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
     .cat-info p { font-size: 12.5px; color: var(--text-muted); }
     .cat-right { display: flex; align-items: center; gap: 10px; }
     .cat-count { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; }
 
-    .ege-row { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .ege-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
     .ege-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .ege-num-badge { background: linear-gradient(135deg, var(--emerald-bright), var(--emerald)); color: #fff; font-weight: 700; font-size: 13.5px; min-width: 42px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ege-num-badge {
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      min-width: 42px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .ege-row-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .tag-num { background: var(--emerald); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
     .tag-topic { color: var(--text-muted); font-size: 12.5px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -238,10 +320,29 @@
     .card-img-wrap { width: 100%; background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
     .card-img-wrap img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: contain; }
     .card-note { font-size: 13.5px; margin-bottom: 10px; line-height: 1.45; }
-    .card-answer { background: rgba(255,255,255,0.07); padding: 8px 12px; border-radius: 10px; font-size: 13.5px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .card-answer {
+      background: rgba(255,255,255,0.07);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
 
-    .btn { border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
     .btn-primary { background: linear-gradient(90deg, var(--emerald-bright), var(--emerald)); color: #fff; }
     .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--border); }
     .btn-selected { background: var(--emerald-bright); color: #fff; }
@@ -250,23 +351,154 @@
 
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-    .upload-area { border: 2px dashed var(--border); background: var(--surface); border-radius: 18px; padding: 24px 16px; text-align: center; cursor: pointer; margin-bottom: 14px; }
+    .upload-area {
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
     .upload-area.has-img { padding: 10px; border-style: solid; border-color: var(--emerald-bright); }
     .upload-area img { max-width: 100%; max-height: 260px; border-radius: 10px; }
 
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12,17,26,0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px calc(8px + var(--safe-bottom)); z-index: 30; }
-    .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; cursor: pointer; position: relative; }
-    .nav-btn.active { color: #fff; }
-    .nav-btn.active .nav-icon { background: var(--emerald); color: #fff; }
-    .nav-icon { font-size: 17px; width: 34px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; }
-    .nav-badge { position: absolute; top: 0; right: 18%; background: var(--emerald-bright); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 99px; }
+    /* ================= LIQUID MORPHING PILL NAVIGATION ================= */
+    .liquid-dock-wrap {
+      position: fixed;
+      bottom: calc(10px + var(--safe-bottom));
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+    }
 
-    .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: #16202e; border: 1px solid var(--emerald-bright); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 13.5px; font-weight: 600; z-index: 100; display: none; max-width: 90%; text-align: center; }
+    .liquid-dock {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 28, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .liquid-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: #8CA09C;
+      height: 44px;
+      min-width: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0px;
+      cursor: pointer;
+      transition:
+        padding 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        margin 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.3s ease,
+        color 0.25s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .liquid-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .liquid-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      margin-left: 0;
+      transition:
+        max-width 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.28s ease,
+        margin-left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Активная "оторвавшаяся" изумрудная капсула */
+    .liquid-btn.active {
+      background: linear-gradient(135deg, #2B8D7B 0%, #1B594E 100%);
+      color: #ffffff;
+      padding: 0 16px;
+      margin: 0 5px;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        0 8px 20px rgba(27, 89, 78, 0.55),
+        0 0 0 1.5px rgba(73, 182, 162, 0.45);
+    }
+
+    .liquid-btn.active svg {
+      transform: scale(1.06);
+    }
+
+    .liquid-btn.active .liquid-label {
+      max-width: 90px;
+      opacity: 1;
+      margin-left: 8px;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #34D399;
+      color: #071915;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16202e;
+      border: 1px solid var(--emerald-bright);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
     .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 14px; }
 
     @media print {
       body, .app-shell { background: #fff !important; color: #000 !important; padding: 0 !important; }
-      header, nav, .no-print { display: none !important; }
+      header, .liquid-dock-wrap, .no-print { display: none !important; }
       .view { display: none !important; }
       #view-sheet { display: block !important; }
       .sheet-item { break-inside: avoid; border-bottom: 1px solid #ddd; padding: 14px 0; }
@@ -286,7 +518,6 @@
       </filter>
     </defs>
     <rect width="430" height="932" fill="#122823" />
-    <!-- Математические чертежи на фоне -->
     <g stroke="#224940" stroke-width="1.8" fill="none">
       <circle cx="335" cy="135" r="64" />
       <line x1="250" y1="135" x2="415" y2="135" />
@@ -300,8 +531,6 @@
     </g>
     <text x="362" y="122" fill="#254E45" font-size="16" font-weight="600">sin α</text>
     <text x="355" y="545" fill="#254E45" font-size="18" font-weight="600">cos α</text>
-
-    <!-- Многослойные бумажные волны слева -->
     <path d="M0,0 L165,0 C120,140 215,240 160,380 C105,520 210,640 155,790 C125,860 165,900 135,932 L0,932 Z" fill="#193A33" filter="url(#paperShadow)" />
     <path d="M0,0 L125,0 C80,140 175,240 120,380 C65,520 170,640 115,790 C85,860 125,900 95,932 L0,932 Z" fill="#C9D7D3" filter="url(#paperShadow)" />
     <path d="M0,0 L85,0 C40,140 135,240 80,380 C25,520 130,640 75,790 C45,860 85,900 55,932 L0,932 Z" fill="#F2F6F5" filter="url(#paperShadow)" />
@@ -311,7 +540,7 @@
     <h1 class="paper-title" id="authHeading">Вход</h1>
 
     <div class="field-block" id="nameFieldWrap" style="display:none;">
-      <span class="field-label">Ваше имя</span>
+      <span class="field-label">Ваше имя (для витрины)</span>
       <div class="input-wrap">
         <span class="input-left-icon">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -401,7 +630,22 @@
       </div>
     </div>
 
-    <!-- 2. ДОБАВИТЬ -->
+    <!-- 2. УРОК -->
+    <div id="view-sheet" class="view">
+      <div class="no-print" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="font-size:18px;">Лист для урока</h2>
+          <button type="button" class="btn btn-danger btn-sm" id="btnClearSheet">Очистить</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">📄 В PDF</button>
+          <button type="button" class="btn btn-secondary" id="toggleAnsBtn">👁 Ответы</button>
+        </div>
+      </div>
+      <div id="sheetContainer"></div>
+    </div>
+
+    <!-- 3. ДОБАВИТЬ -->
     <div id="view-add" class="view">
       <div class="upload-area" id="uploadArea">
         <div id="uploadPlaceholder">
@@ -447,7 +691,7 @@
       <button type="button" class="btn btn-primary" style="width:100%;" id="saveBtn">Сохранить в базу</button>
     </div>
 
-    <!-- 3. МАРКЕТ -->
+    <!-- 4. МАРКЕТ -->
     <div id="view-market" class="view">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <h2 style="font-size:18px;">Маркетплейс</h2>
@@ -468,21 +712,6 @@
       </div>
     </div>
 
-    <!-- 4. УРОК -->
-    <div id="view-sheet" class="view">
-      <div class="no-print" style="margin-bottom:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2 style="font-size:18px;">Лист для урока</h2>
-          <button type="button" class="btn btn-danger btn-sm" id="btnClearSheet">Очистить</button>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="btn btn-primary" onclick="window.print()">📄 В PDF</button>
-          <button type="button" class="btn btn-secondary" id="toggleAnsBtn">👁 Ответы</button>
-        </div>
-      </div>
-      <div id="sheetContainer"></div>
-    </div>
-
     <!-- 5. КАБИНЕТ -->
     <div id="view-profile" class="view">
       <div class="card">
@@ -496,13 +725,36 @@
     </div>
   </div>
 
-  <nav id="bottomNav">
-    <button type="button" class="nav-btn active" data-tab="list"><div class="nav-icon">📚</div><span>База</span></button>
-    <button type="button" class="nav-btn" data-tab="add"><div class="nav-icon">➕</div><span>Добавить</span></button>
-    <button type="button" class="nav-btn" data-tab="market"><div class="nav-icon">🛍</div><span>Маркет</span></button>
-    <button type="button" class="nav-btn" data-tab="sheet"><div class="nav-icon">📝</div><span class="nav-badge" id="sheetBadge" style="display:none;">0</span><span>Урок</span></button>
-    <button type="button" class="nav-btn" data-tab="profile"><div class="nav-icon">👤</div><span>Кабинет</span></button>
-  </nav>
+  <!-- НИЖНЯЯ ПАНЕЛЬ С ЭФФЕКТОМ ОТРЫВАЮЩЕЙСЯ КАПСУЛЫ -->
+  <div class="liquid-dock-wrap" id="bottomNav">
+    <nav class="liquid-dock">
+      <button type="button" class="liquid-btn active" data-tab="list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span class="liquid-label">База</span>
+      </button>
+
+      <button type="button" class="liquid-btn" data-tab="sheet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="liquid-label">Урок</span>
+        <span class="nav-badge" id="sheetBadge" style="display:none;">0</span>
+      </button>
+
+      <button type="button" class="liquid-btn" data-tab="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span class="liquid-label">Добавить</span>
+      </button>
+
+      <button type="button" class="liquid-btn" data-tab="market">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="liquid-label">Маркет</span>
+      </button>
+
+      <button type="button" class="liquid-btn" data-tab="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="liquid-label">Кабинет</span>
+      </button>
+    </nav>
+  </div>
 </div>
 
 <script>
@@ -621,7 +873,7 @@
   function switchTab(tabId) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + tabId).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => {
+    document.querySelectorAll('.liquid-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tabId);
     });
     if (tabId === 'list') refreshCounts();
@@ -874,7 +1126,7 @@
 
   function updateSheetBadge() {
     const b = document.getElementById('sheetBadge');
-    b.style.display = selectedIds.length ? 'inline-block' : 'none';
+    b.style.display = selectedIds.length ? 'flex' : 'none';
     b.textContent = selectedIds.length;
   }
 
@@ -887,7 +1139,6 @@
 
   function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  // Привязка всех обработчиков событий после загрузки DOM
   document.addEventListener('DOMContentLoaded', () => {
     const select = document.getElementById('taskNum');
     for (let i = 1; i <= 19; i++) {
@@ -933,7 +1184,7 @@
     document.getElementById('btnLogout').onclick = () => {
       localStorage.removeItem('sb_session'); location.reload();
     };
-    document.querySelectorAll('.nav-btn').forEach(btn => {
+    document.querySelectorAll('.liquid-btn').forEach(btn => {
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
 
