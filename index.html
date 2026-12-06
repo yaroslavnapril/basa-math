@@ -11,15 +11,15 @@
   <style>
     :root {
       --bg: #070b12;
-      --surface: rgba(18, 24, 34, 0.85);
-      --surface-2: rgba(28, 37, 52, 0.9);
-      --border: rgba(255, 255, 255, 0.16);
+      --surface: rgba(18, 24, 34, 0.88);
+      --surface-2: rgba(28, 37, 52, 0.92);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.72);
+      --text-muted: rgba(255, 255, 255, 0.68);
       --emerald-dark: #16302B;
       --emerald: #1B594E;
       --emerald-bright: #288574;
-      --danger: #f87171;
+      --danger: #ef4444;
       --safe-bottom: env(safe-area-inset-bottom, 14px);
     }
     * {
@@ -43,7 +43,6 @@
       background: #122823;
       overflow: hidden;
     }
-
     .papercut-bg {
       position: absolute;
       inset: 0;
@@ -52,7 +51,6 @@
       z-index: 0;
       pointer-events: none;
     }
-
     .paper-card {
       position: relative;
       z-index: 2;
@@ -64,7 +62,6 @@
       box-shadow: 0 28px 60px rgba(5, 16, 14, 0.55);
       color: #162623;
     }
-
     .paper-title {
       text-align: center;
       font-size: 30px;
@@ -73,9 +70,7 @@
       letter-spacing: -0.3px;
       margin-bottom: 38px;
     }
-
     .field-block { margin-bottom: 20px; }
-
     .field-label {
       display: block;
       font-size: 13px;
@@ -84,13 +79,7 @@
       margin-bottom: 8px;
       padding-left: 26px;
     }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
+    .input-wrap { position: relative; display: flex; align-items: center; }
     .input-left-icon {
       position: absolute;
       left: 20px;
@@ -102,7 +91,6 @@
       justify-content: center;
       pointer-events: none;
     }
-
     .paper-input {
       width: 100%;
       height: 52px;
@@ -112,16 +100,10 @@
       padding: 0 22px 0 48px;
       color: #142421;
       font-size: 15px;
-      font-weight: 400;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
     .paper-input::placeholder { color: #9AA6A3; }
-    .paper-input:focus {
-      border-color: #1B594E;
-      box-shadow: 0 0 0 3px rgba(27, 89, 78, 0.12);
-    }
-
+    .paper-input:focus { border-color: #1B594E; box-shadow: 0 0 0 3px rgba(27, 89, 78, 0.12); }
     .remember-row {
       display: flex;
       align-items: center;
@@ -133,7 +115,6 @@
       cursor: pointer;
       user-select: none;
     }
-
     .custom-check {
       width: 20px;
       height: 20px;
@@ -146,12 +127,7 @@
       font-size: 12px;
       flex-shrink: 0;
     }
-    .custom-check.unchecked {
-      background: #fff;
-      border: 1.5px solid #B6C6C2;
-      color: transparent;
-    }
-
+    .custom-check.unchecked { background: #fff; border: 1.5px solid #B6C6C2; color: transparent; }
     .paper-btn {
       width: 100%;
       height: 54px;
@@ -163,10 +139,7 @@
       cursor: pointer;
       background: #17332D;
       box-shadow: 0 10px 22px rgba(23, 51, 45, 0.26);
-      transition: transform 0.12s, background 0.15s;
     }
-    .paper-btn:active { transform: scale(0.98); background: #102420; }
-
     .divider-line {
       display: flex;
       align-items: center;
@@ -175,25 +148,9 @@
       font-size: 12.5px;
       color: #6B7B78;
     }
-    .divider-line::before, .divider-line::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #DCE3E1;
-    }
-
-    .auth-switch {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 500;
-      color: #243632;
-    }
-    .auth-switch span {
-      font-weight: 600;
-      color: #17332D;
-      text-decoration: underline;
-      cursor: pointer;
-    }
+    .divider-line::before, .divider-line::after { content: ""; flex: 1; height: 1px; background: #DCE3E1; }
+    .auth-switch { text-align: center; font-size: 13px; font-weight: 500; color: #243632; }
+    .auth-switch span { font-weight: 600; color: #17332D; text-decoration: underline; cursor: pointer; }
 
     /* ================= ОСНОВНОЕ ПРИЛОЖЕНИЕ ================= */
     .app-shell {
@@ -209,21 +166,12 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 15px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
     }
-    header h1 { font-size: 18px; font-weight: 700; }
-    .badge-count {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 12px;
-      padding: 4px 11px;
-      border-radius: 99px;
-      font-weight: 600;
-    }
+    header h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+
     .container { padding: 16px; max-width: 640px; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; animation: viewFade 0.2s ease; }
@@ -233,18 +181,129 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .search-box, .app-input, select, textarea {
-      width: 100%;
+    /* Поиск + квадратная кнопка "+" */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      height: 46px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 0 14px;
       color: #fff;
-      font-size: 15px;
+      font-size: 14.5px;
       outline: none;
     }
-    .search-box { margin-bottom: 16px; }
-    textarea { min-height: 76px; }
+    .search-box:focus { border-color: var(--emerald-bright); }
+
+    .add-folder-sq-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .add-folder-sq-btn:active {
+      transform: scale(0.95);
+      border-color: var(--emerald-bright);
+      background: rgba(27, 89, 78, 0.35);
+    }
+
+    /* Свайпаемые папки (отвод вправо -> корзина слева) */
+    .swipe-wrapper {
+      position: relative;
+      margin-bottom: 12px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+    .swipe-delete-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 20px;
+      z-index: 1;
+    }
+    .swipe-trash-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: #ef4444;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+    .category-card {
+      position: relative;
+      z-index: 2;
+      background: #111722;
+      border-radius: 17px;
+      padding: 18px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      touch-action: pan-y;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .category-card.primary-cat {
+      background: linear-gradient(135deg, #16332D 0%, #111722 100%);
+    }
+    .cat-info { min-width: 0; padding-right: 10px; }
+    .cat-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .cat-info p { font-size: 12.5px; color: var(--text-muted); }
+    .cat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .cat-count {
+      background: rgba(255,255,255,0.1);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Модалка создания папки */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 14, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: #131A26;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      padding: 22px 20px;
+    }
+    .modal-box h3 { font-size: 17px; margin-bottom: 14px; }
+
+    /* Список номеров ЕГЭ / ОГЭ */
     .sub-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .back-btn {
       background: var(--surface-2);
@@ -257,26 +316,6 @@
       cursor: pointer;
     }
     .sub-title { font-size: 16px; font-weight: 700; }
-
-    .category-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .category-card.primary-cat {
-      border-color: rgba(40,133,116,0.55);
-      background: linear-gradient(135deg, rgba(27,89,78,0.38), rgba(18,24,34,0.9));
-    }
-    .cat-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .cat-info p { font-size: 12.5px; color: var(--text-muted); }
-    .cat-right { display: flex; align-items: center; gap: 10px; }
-    .cat-count { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; }
 
     .ege-row {
       background: var(--surface);
@@ -305,6 +344,18 @@
       flex-shrink: 0;
     }
     .ege-row-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .app-input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    textarea { min-height: 76px; }
 
     .card {
       background: var(--surface);
@@ -346,7 +397,7 @@
     .btn-primary { background: linear-gradient(90deg, var(--emerald-bright), var(--emerald)); color: #fff; }
     .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--border); }
     .btn-selected { background: var(--emerald-bright); color: #fff; }
-    .btn-danger { background: rgba(248,113,113,0.18); color: var(--danger); }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #f87171; }
     .btn-sm { padding: 9px 10px; font-size: 12.5px; border-radius: 10px; }
 
     .form-group { margin-bottom: 14px; }
@@ -363,10 +414,10 @@
     .upload-area.has-img { padding: 10px; border-style: solid; border-color: var(--emerald-bright); }
     .upload-area img { max-width: 100%; max-height: 260px; border-radius: 10px; }
 
-    /* ================= LIQUID MORPHING PILL NAVIGATION ================= */
+    /* ================= РОВНАЯ LIQUID PILL NAVIGATION ================= */
     .liquid-dock-wrap {
       position: fixed;
-      bottom: calc(10px + var(--safe-bottom));
+      bottom: calc(12px + var(--safe-bottom));
       left: 0;
       right: 0;
       z-index: 40;
@@ -383,13 +434,11 @@
       gap: 4px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(15, 23, 28, 0.88);
+      background: rgba(14, 21, 27, 0.92);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 16px 36px rgba(0, 0, 0, 0.55),
-        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     }
 
     .liquid-btn {
@@ -404,22 +453,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0px;
       cursor: pointer;
       transition:
-        padding 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-        margin 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-        background 0.3s ease,
-        color 0.25s ease,
-        box-shadow 0.35s ease;
+        padding 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+        background 0.25s ease,
+        color 0.25s ease;
     }
 
     .liquid-btn svg {
       width: 20px;
       height: 20px;
       flex-shrink: 0;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .liquid-label {
@@ -429,32 +473,23 @@
       white-space: nowrap;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: -0.1px;
       margin-left: 0;
       transition:
-        max-width 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.28s ease,
-        margin-left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        max-width 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+        opacity 0.25s ease,
+        margin-left 0.3s ease;
     }
 
-    /* Активная "оторвавшаяся" изумрудная капсула */
+    /* Строго симметричная активная капсула без смещения по оси Y */
     .liquid-btn.active {
-      background: linear-gradient(135deg, #2B8D7B 0%, #1B594E 100%);
+      background: linear-gradient(135deg, #288574 0%, #1B594E 100%);
       color: #ffffff;
       padding: 0 16px;
-      margin: 0 5px;
-      transform: translateY(-3px) scale(1.03);
-      box-shadow:
-        0 8px 20px rgba(27, 89, 78, 0.55),
-        0 0 0 1.5px rgba(73, 182, 162, 0.45);
-    }
-
-    .liquid-btn.active svg {
-      transform: scale(1.06);
+      box-shadow: 0 4px 14px rgba(27, 89, 78, 0.45);
     }
 
     .liquid-btn.active .liquid-label {
-      max-width: 90px;
+      max-width: 92px;
       opacity: 1;
       margin-left: 8px;
     }
@@ -474,7 +509,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
     .toast {
@@ -588,39 +622,33 @@
 <div id="appShell" class="app-shell" style="display:none;">
   <header>
     <h1>База репетитора</h1>
-    <span class="badge-count" id="totalCount">0 задач</span>
   </header>
 
   <div class="container">
     <!-- 1. БАЗА -->
     <div id="view-list" class="view active">
       <div id="level-home">
-        <input type="text" id="searchInput" class="search-box" placeholder="Быстрый поиск по моей базе..." />
-        <div id="globalSearchResults" style="display:none;"></div>
-        <div id="categoriesContainer">
-          <div class="category-card primary-cat" id="btnOpenEge">
-            <div class="cat-info"><h3>ЕГЭ база</h3><p>Задания №1–19 по кодификатору</p></div>
-            <div class="cat-right"><span class="cat-count" id="egeTotalCount">0</span><span>›</span></div>
-          </div>
-          <div class="category-card" id="btnOpenOge">
-            <div class="cat-info"><h3>ОГЭ база</h3><p>Подготовка к 9 классу</p></div>
-            <div class="cat-right"><span class="cat-count" id="ogeTotalCount">0</span><span>›</span></div>
-          </div>
-          <div class="category-card" id="btnOpenOther">
-            <div class="cat-info"><h3>Школа и олимпиады</h3><p>Алгебра, геометрия, ДВИ</p></div>
-            <div class="cat-right"><span class="cat-count" id="otherTotalCount">0</span><span>›</span></div>
-          </div>
+        <div class="search-row">
+          <input type="text" id="searchInput" class="search-box" placeholder="Быстрый поиск по моей базе..." />
+          <button type="button" class="add-folder-sq-btn" id="btnOpenNewFolder" title="Создать папку">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
         </div>
+
+        <div id="globalSearchResults" style="display:none;"></div>
+        <div id="foldersContainer"></div>
       </div>
 
-      <div id="level-ege-numbers" style="display:none;">
+      <!-- Уровень 2: Номера ЕГЭ / ОГЭ -->
+      <div id="level-exam-numbers" style="display:none;">
         <div class="sub-header">
           <button type="button" class="back-btn" id="btnBackHome">← Назад</button>
-          <div class="sub-title">ЕГЭ база (№1–19)</div>
+          <div class="sub-title" id="examNumbersTitle">Задания</div>
         </div>
-        <div id="egeNumbersList"></div>
+        <div id="examNumbersList"></div>
       </div>
 
+      <!-- Уровень 3: Карточки задач -->
       <div id="level-tasks" style="display:none;">
         <div class="sub-header">
           <button type="button" class="back-btn" id="btnBackTasks">← Назад</button>
@@ -645,7 +673,7 @@
       <div id="sheetContainer"></div>
     </div>
 
-    <!-- 3. ДОБАВИТЬ -->
+    <!-- 3. ДОБАВИТЬ ЗАДАЧУ -->
     <div id="view-add" class="view">
       <div class="upload-area" id="uploadArea">
         <div id="uploadPlaceholder">
@@ -657,15 +685,11 @@
       <input type="file" id="fileInput" accept="image/*" style="display:none;" />
 
       <div class="form-group">
-        <label>Раздел базы</label>
-        <select id="taskCategory">
-          <option value="ege" selected>ЕГЭ база</option>
-          <option value="oge">ОГЭ база</option>
-          <option value="other">Школа / Олимпиады</option>
-        </select>
+        <label>Папка базы</label>
+        <select id="taskCategory"></select>
       </div>
-      <div class="form-group" id="egeNumGroup">
-        <label>Номер задания ЕГЭ</label>
+      <div class="form-group" id="examNumGroup">
+        <label id="examNumLabel">Номер задания</label>
         <select id="taskNum"></select>
       </div>
       <div class="form-group">
@@ -718,14 +742,33 @@
         <div style="font-size:17px;font-weight:700;margin-bottom:4px;" id="profileName">Репетитор</div>
         <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;" id="profileEmail"></div>
         <div style="display:flex;justify-content:space-between;padding:12px;background:rgba(255,255,255,0.06);border-radius:10px;margin-bottom:14px;">
-          <span>Задач в базе:</span><strong id="profileTaskCount">0</strong>
+          <span>Всего задач в базе:</span><strong id="profileTaskCount">0</strong>
         </div>
         <button type="button" class="btn btn-danger" style="width:100%;" id="btnLogout">Выйти</button>
       </div>
     </div>
   </div>
 
-  <!-- НИЖНЯЯ ПАНЕЛЬ С ЭФФЕКТОМ ОТРЫВАЮЩЕЙСЯ КАПСУЛЫ -->
+  <!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ ПАПКИ -->
+  <div class="modal-overlay" id="newFolderModal">
+    <div class="modal-box">
+      <h3>Новая папка</h3>
+      <div class="form-group">
+        <label>Название папки</label>
+        <input type="text" id="newFolderTitle" class="app-input" placeholder="Например: Интенсив 11 класс" />
+      </div>
+      <div class="form-group">
+        <label>Описание (подзаголовок)</label>
+        <input type="text" id="newFolderSub" class="app-input" placeholder="Например: Сложные задачи второй части" />
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary" id="btnCancelFolder">Отмена</button>
+        <button type="button" class="btn btn-primary" id="btnCreateFolder">Создать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- НИЖНЯЯ ПАНЕЛЬ -->
   <div class="liquid-dock-wrap" id="bottomNav">
     <nav class="liquid-dock">
       <button type="button" class="liquid-btn active" data-tab="list">
@@ -761,13 +804,51 @@
   const SUPABASE_URL = 'https://clvqgpnuurdlnrxgnhca.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_YA163G3KP_IrqxkET1pj8Q_bXGiSgon';
 
-  const EGE_TOPICS = {
-    1: "Планиметрия (1 ч.)", 2: "Векторы", 3: "Стереометрия (1 ч.)", 4: "Теория вероятностей",
-    5: "Сложные вероятности", 6: "Простейшие уравнения", 7: "Вычисления", 8: "Производная",
-    9: "Прикладные задачи", 10: "Текстовые задачи", 11: "Графики функций", 12: "Исследование функций",
-    13: "Уравнения (2 ч.)", 14: "Стереометрия (2 ч.)", 15: "Неравенства (2 ч.)",
-    16: "Экономическая задача", 17: "Планиметрия (2 ч.)", 18: "Параметр", 19: "Числа и свойства"
+  // Кодификаторы экзаменов
+  const EXAM_TOPICS = {
+    ege_base: {
+      1: "Простейшие текстовые задачи", 2: "Размеры и единицы измерения", 3: "Чтение графиков и диаграмм",
+      4: "Преобразования выражений", 5: "Начала теории вероятностей", 6: "Выбор оптимального варианта",
+      7: "Анализ графиков и диаграмм", 8: "Анализ утверждений", 9: "Задачи на квадратной решётке",
+      10: "Прикладная геометрия", 11: "Прикладная стереометрия", 12: "Планиметрия",
+      13: "Задачи по стереометрии", 14: "Вычисления и преобразования", 15: "Простейшие текстовые задачи",
+      16: "Вычисления и преобразования", 17: "Простейшие уравнения", 18: "Неравенства и числовая прямая",
+      19: "Числа и их свойства", 20: "Текстовые задачи", 21: "Задачи на смекалку"
+    },
+    ege: {
+      1: "Планиметрия (1 ч.)", 2: "Векторы", 3: "Стереометрия (1 ч.)", 4: "Теория вероятностей",
+      5: "Сложные вероятности", 6: "Простейшие уравнения", 7: "Вычисления", 8: "Производная",
+      9: "Прикладные задачи", 10: "Текстовые задачи", 11: "Графики функций", 12: "Исследование функций",
+      13: "Уравнения (2 ч.)", 14: "Стереометрия (2 ч.)", 15: "Неравенства (2 ч.)",
+      16: "Экономическая задача", 17: "Планиметрия (2 ч.)", 18: "Параметр", 19: "Числа и свойства"
+    },
+    oge: {
+      1: "Практико-ориентированные (1)", 2: "Практико-ориентированные (2)", 3: "Практико-ориентированные (3)",
+      4: "Практико-ориентированные (4)", 5: "Практико-ориентированные (5)", 6: "Числа и вычисления",
+      7: "Числовые неравенства", 8: "Алгебраические выражения", 9: "Уравнения и системы",
+      10: "Вероятность и статистика", 11: "Графики функций", 12: "Расчёты по формулам",
+      13: "Неравенства и системы", 14: "Прогрессии", 15: "Треугольники",
+      16: "Окружность и круг", 17: "Четырёхугольники", 18: "Фигуры на квадратной решётке",
+      19: "Анализ геометрических высказываний", 20: "Уравнения и неравенства (2 ч.)",
+      21: "Текстовые задачи (2 ч.)", 22: "Функции и их свойства (2 ч.)",
+      23: "Геометрия на вычисление (2 ч.)", 24: "Геометрия на доказательство (2 ч.)",
+      25: "Геометрия повышенной сложности (2 ч.)"
+    }
   };
+
+  // 4 стартовые папки
+  const DEFAULT_FOLDERS = [
+    { id: 'ege_base', title: 'ЕГЭ база', subtitle: 'Задания №1–21 по кодификатору', primary: true, hasNumbers: true },
+    { id: 'ege', title: 'ЕГЭ профиль', subtitle: 'Задания №1–19 по кодификатору', primary: false, hasNumbers: true },
+    { id: 'oge', title: 'ОГЭ', subtitle: 'Задания №1–25 по кодификатору', primary: false, hasNumbers: true },
+    { id: 'other', title: 'Школьная программа и олимпиады', subtitle: 'Алгебра, геометрия, ДВИ', primary: false, hasNumbers: false }
+  ];
+
+  let folders = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('tutor_folders') || 'null');
+    folders = (Array.isArray(saved) && saved.length > 0) ? saved : DEFAULT_FOLDERS;
+  } catch (e) { folders = DEFAULT_FOLDERS; }
 
   let authMode = 'login';
   let rememberMe = true;
@@ -776,7 +857,7 @@
   let tasks = [];
   let selectedIds = [];
   try { selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]'); } catch(e) {}
-  let currentViewContext = { type: 'home', num: null };
+  let currentViewContext = { type: 'home', folderId: null, num: null };
   let compressedBlob = null;
   let showAnswersInSheet = false;
 
@@ -799,6 +880,12 @@
     t.textContent = msg;
     t.style.display = 'block';
     setTimeout(() => { t.style.display = 'none'; }, 3000);
+  }
+
+  function saveFoldersState() {
+    localStorage.setItem('tutor_folders', JSON.stringify(folders));
+    renderFolders();
+    populateFolderSelect();
   }
 
   function switchAuthMode(mode) {
@@ -867,6 +954,8 @@
     document.getElementById('profileName').textContent = session.user.user_metadata?.name || 'Репетитор';
     document.getElementById('profileEmail').textContent = session.user.email;
     updateSheetBadge();
+    populateFolderSelect();
+    renderFolders();
     await loadUserTasks();
   }
 
@@ -876,7 +965,7 @@
     document.querySelectorAll('.liquid-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tabId);
     });
-    if (tabId === 'list') refreshCounts();
+    if (tabId === 'list') renderFolders();
     if (tabId === 'market') loadMarket();
     if (tabId === 'sheet') renderSheet();
     if (tabId === 'profile') document.getElementById('profileTaskCount').textContent = tasks.length;
@@ -890,60 +979,151 @@
     } catch (e) {}
   }
 
-  function refreshCounts() {
-    document.getElementById('totalCount').textContent = `${tasks.length} задач`;
-    document.getElementById('egeTotalCount').textContent = tasks.filter(t => t.category === 'ege').length;
-    document.getElementById('ogeTotalCount').textContent = tasks.filter(t => t.category === 'oge').length;
-    document.getElementById('otherTotalCount').textContent = tasks.filter(t => t.category === 'other').length;
+  /* Отрисовка папок с поддержкой свайпа вправо */
+  function renderFolders() {
+    const container = document.getElementById('foldersContainer');
+    container.innerHTML = '';
+
+    folders.forEach(folder => {
+      const count = tasks.filter(t => t.category === folder.id).length;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'swipe-wrapper';
+
+      wrapper.innerHTML = `
+        <div class="swipe-delete-bg">
+          <button type="button" class="swipe-trash-btn" title="Удалить папку">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+        <div class="category-card ${folder.primary ? 'primary-cat' : ''}">
+          <div class="cat-info">
+            <h3>${escapeHtml(folder.title)}</h3>
+            <p>${escapeHtml(folder.subtitle)}</p>
+          </div>
+          <div class="cat-right">
+            <span class="cat-count">${count}</span>
+            <span>›</span>
+          </div>
+        </div>
+      `;
+
+      const card = wrapper.querySelector('.category-card');
+      const trashBtn = wrapper.querySelector('.swipe-trash-btn');
+
+      // Жест свайпа вправо
+      let startX = 0;
+      let currentX = 0;
+      let isSwiped = false;
+
+      card.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        card.style.transition = 'none';
+      }, { passive: true });
+
+      card.addEventListener('touchmove', (e) => {
+        const diff = e.touches[0].clientX - startX;
+        if (diff > 0) {
+          currentX = Math.min(diff, 90);
+          card.style.transform = `translateX(${currentX}px)`;
+        } else if (isSwiped) {
+          currentX = Math.max(0, 76 + diff);
+          card.style.transform = `translateX(${currentX}px)`;
+        }
+      }, { passive: true });
+
+      card.addEventListener('touchend', () => {
+        card.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (currentX > 45) {
+          card.style.transform = 'translateX(76px)';
+          isSwiped = true;
+        } else {
+          card.style.transform = 'translateX(0px)';
+          isSwiped = false;
+        }
+        currentX = 0;
+      });
+
+      card.addEventListener('click', () => {
+        if (isSwiped) {
+          card.style.transform = 'translateX(0px)';
+          isSwiped = false;
+          return;
+        }
+        if (folder.hasNumbers && EXAM_TOPICS[folder.id]) {
+          openExamNumbers(folder);
+        } else {
+          openFolderTasks(folder);
+        }
+      });
+
+      trashBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (confirm(`Удалить папку «${folder.title}»?`)) {
+          folders = folders.filter(f => f.id !== folder.id);
+          saveFoldersState();
+          showToast('Папка удалена');
+        } else {
+          card.style.transform = 'translateX(0px)';
+          isSwiped = false;
+        }
+      });
+
+      container.appendChild(wrapper);
+    });
   }
 
   function goHome() {
-    currentViewContext = { type: 'home', num: null };
+    currentViewContext = { type: 'home', folderId: null, num: null };
     document.getElementById('level-home').style.display = 'block';
-    document.getElementById('level-ege-numbers').style.display = 'none';
+    document.getElementById('level-exam-numbers').style.display = 'none';
     document.getElementById('level-tasks').style.display = 'none';
-    refreshCounts();
+    renderFolders();
   }
 
-  function openEgeList() {
-    currentViewContext = { type: 'ege-list', num: null };
+  function openExamNumbers(folder) {
+    currentViewContext = { type: 'exam-list', folderId: folder.id, num: null };
     document.getElementById('level-home').style.display = 'none';
-    document.getElementById('level-ege-numbers').style.display = 'block';
+    document.getElementById('level-exam-numbers').style.display = 'block';
     document.getElementById('level-tasks').style.display = 'none';
-    const listEl = document.getElementById('egeNumbersList');
+    document.getElementById('examNumbersTitle').textContent = folder.title;
+
+    const topicsMap = EXAM_TOPICS[folder.id];
+    const listEl = document.getElementById('examNumbersList');
     listEl.innerHTML = '';
-    for (let i = 1; i <= 19; i++) {
-      const count = tasks.filter(t => t.category === 'ege' && Number(t.exam_number) === i).length;
+
+    Object.keys(topicsMap).forEach(numKey => {
+      const num = Number(numKey);
+      const count = tasks.filter(t => t.category === folder.id && Number(t.exam_number) === num).length;
       const row = document.createElement('div');
       row.className = 'ege-row';
-      row.onclick = () => openEgeNumberTasks(i);
-      row.innerHTML = `<div class="ege-row-left"><div class="ege-num-badge">№${i}</div><div class="ege-row-title">${EGE_TOPICS[i]}</div></div><div class="cat-right"><span class="cat-count">${count}</span><span>›</span></div>`;
+      row.onclick = () => openExamNumberTasks(folder, num);
+      row.innerHTML = `<div class="ege-row-left"><div class="ege-num-badge">№${num}</div><div class="ege-row-title">${topicsMap[num]}</div></div><div class="cat-right"><span class="cat-count">${count}</span><span>›</span></div>`;
       listEl.appendChild(row);
-    }
+    });
   }
 
-  function openEgeNumberTasks(num) {
-    currentViewContext = { type: 'ege-tasks', num };
+  function openExamNumberTasks(folder, num) {
+    currentViewContext = { type: 'exam-tasks', folderId: folder.id, num };
     document.getElementById('level-home').style.display = 'none';
-    document.getElementById('level-ege-numbers').style.display = 'none';
+    document.getElementById('level-exam-numbers').style.display = 'none';
     document.getElementById('level-tasks').style.display = 'block';
-    document.getElementById('tasksLevelTitle').textContent = `№${num} — ${EGE_TOPICS[num]}`;
-    renderTaskCards(tasks.filter(t => t.category === 'ege' && Number(t.exam_number) === num), document.getElementById('tasksContainer'));
+    document.getElementById('tasksLevelTitle').textContent = `№${num} — ${EXAM_TOPICS[folder.id][num]}`;
+    renderTaskCards(tasks.filter(t => t.category === folder.id && Number(t.exam_number) === num), document.getElementById('tasksContainer'));
   }
 
-  function openOtherList(cat) {
-    currentViewContext = { type: cat, num: null };
+  function openFolderTasks(folder) {
+    currentViewContext = { type: 'folder-tasks', folderId: folder.id, num: null };
     document.getElementById('level-home').style.display = 'none';
-    document.getElementById('level-ege-numbers').style.display = 'none';
+    document.getElementById('level-exam-numbers').style.display = 'none';
     document.getElementById('level-tasks').style.display = 'block';
-    document.getElementById('tasksLevelTitle').textContent = cat === 'oge' ? 'ОГЭ база' : 'Школа и олимпиады';
-    renderTaskCards(tasks.filter(t => t.category === cat), document.getElementById('tasksContainer'));
+    document.getElementById('tasksLevelTitle').textContent = folder.title;
+    renderTaskCards(tasks.filter(t => t.category === folder.id), document.getElementById('tasksContainer'));
   }
 
   function handleGlobalSearch() {
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     const resBox = document.getElementById('globalSearchResults');
-    const catBox = document.getElementById('categoriesContainer');
+    const catBox = document.getElementById('foldersContainer');
     if (!query) { resBox.style.display = 'none'; catBox.style.display = 'block'; return; }
     catBox.style.display = 'none'; resBox.style.display = 'block';
     renderTaskCards(tasks.filter(t => (t.topic && t.topic.toLowerCase().includes(query)) || (t.note && t.note.toLowerCase().includes(query)) || (t.answer && t.answer.toLowerCase().includes(query))), resBox);
@@ -954,11 +1134,12 @@
     container.innerHTML = '';
     list.forEach(t => {
       const inSheet = selectedIds.includes(t.id);
-      const badgeLabel = t.category === 'ege' ? `№${t.exam_number}` : (t.category === 'oge' ? 'ОГЭ' : 'Тема');
+      const folder = folders.find(f => f.id === t.category);
+      const badgeLabel = t.exam_number ? `№${t.exam_number}` : (folder ? folder.title : 'Задача');
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
-        <div class="card-header"><span class="tag-num">${badgeLabel}</span><span class="tag-topic">${escapeHtml(t.topic)}</span><span class="tag-diff">${escapeHtml(t.difficulty)}</span></div>
+        <div class="card-header"><span class="tag-num">${escapeHtml(badgeLabel)}</span><span class="tag-topic">${escapeHtml(t.topic)}</span><span class="tag-diff">${escapeHtml(t.difficulty)}</span></div>
         ${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" loading="lazy" /></div>` : ''}
         ${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}
         ${t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}
@@ -972,11 +1153,46 @@
   }
 
   function rerenderCurrentView() {
-    refreshCounts();
-    if (currentViewContext.type === 'ege-list') openEgeList();
-    else if (currentViewContext.type === 'ege-tasks') openEgeNumberTasks(currentViewContext.num);
-    else if (currentViewContext.type === 'oge' || currentViewContext.type === 'other') openOtherList(currentViewContext.type);
-    else handleGlobalSearch();
+    const f = folders.find(x => x.id === currentViewContext.folderId);
+    if (currentViewContext.type === 'exam-list' && f) openExamNumbers(f);
+    else if (currentViewContext.type === 'exam-tasks' && f) openExamNumberTasks(f, currentViewContext.num);
+    else if (currentViewContext.type === 'folder-tasks' && f) openFolderTasks(f);
+    else handleGlobalSearch(), renderFolders();
+  }
+
+  /* Заполнение селектов во вкладке "Добавить" */
+  function populateFolderSelect() {
+    const catSelect = document.getElementById('taskCategory');
+    const prev = catSelect.value;
+    catSelect.innerHTML = '';
+    folders.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.id;
+      opt.textContent = f.title;
+      catSelect.appendChild(opt);
+    });
+    if (folders.some(f => f.id === prev)) catSelect.value = prev;
+    updateExamNumSelect();
+  }
+
+  function updateExamNumSelect() {
+    const catId = document.getElementById('taskCategory').value;
+    const group = document.getElementById('examNumGroup');
+    const numSelect = document.getElementById('taskNum');
+    const topicsMap = EXAM_TOPICS[catId];
+
+    if (!topicsMap) {
+      group.style.display = 'none';
+      return;
+    }
+    group.style.display = 'block';
+    numSelect.innerHTML = '';
+    Object.keys(topicsMap).forEach(num => {
+      const opt = document.createElement('option');
+      opt.value = num;
+      opt.textContent = `№${num} — ${topicsMap[num]}`;
+      numSelect.appendChild(opt);
+    });
   }
 
   function handleImageSelect(event) {
@@ -1006,8 +1222,9 @@
 
   async function saveTask() {
     const category = document.getElementById('taskCategory').value;
-    const exam_number = category === 'ege' ? Number(document.getElementById('taskNum').value) : null;
-    const topic = document.getElementById('taskTopic').value.trim() || (category === 'ege' ? EGE_TOPICS[exam_number] : 'Без темы');
+    const topicsMap = EXAM_TOPICS[category];
+    const exam_number = topicsMap ? Number(document.getElementById('taskNum').value) : null;
+    const topic = document.getElementById('taskTopic').value.trim() || (topicsMap ? topicsMap[exam_number] : 'Без темы');
     const difficulty = document.getElementById('taskDiff').value;
     const answer = document.getElementById('taskAnswer').value.trim();
     const note = document.getElementById('taskNote').value.trim();
@@ -1043,7 +1260,9 @@
       showToast('Сохранено!');
       await loadUserTasks();
       switchTab('list');
-      category === 'ege' ? openEgeNumberTasks(exam_number) : openOtherList(category);
+      const folder = folders.find(f => f.id === category);
+      if (folder && topicsMap) openExamNumberTasks(folder, exam_number);
+      else if (folder) openFolderTasks(folder);
     } catch (e) { showToast('Ошибка: ' + e.message); }
     finally { btn.disabled = false; btn.textContent = 'Сохранить в базу'; }
   }
@@ -1079,7 +1298,7 @@
     const cl = document.getElementById('ownTasksChecklist');
     cl.innerHTML = '';
     ownTasks.forEach(t => {
-      cl.innerHTML += `<label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface);border-radius:10px;margin-bottom:8px;color:#fff;"><input type="checkbox" class="pack-task-cb" value="${t.id}" /><span>${t.category === 'ege' ? '№' + t.exam_number : 'Тема'} — ${escapeHtml(t.topic)}</span></label>`;
+      cl.innerHTML += `<label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface);border-radius:10px;margin-bottom:8px;color:#fff;"><input type="checkbox" class="pack-task-cb" value="${t.id}" /><span>${t.exam_number ? '№' + t.exam_number : 'Задача'} — ${escapeHtml(t.topic)}</span></label>`;
     });
   }
 
@@ -1114,7 +1333,7 @@
   function shareTask(id) {
     const t = tasks.find(x => x.id === id);
     if (!t) return;
-    const text = `${t.category === 'ege' ? 'ЕГЭ №' + t.exam_number : t.topic}\n${t.note || ''}\n${t.image_url || ''}`;
+    const text = `${t.exam_number ? '№' + t.exam_number : t.topic}\n${t.note || ''}\n${t.image_url || ''}`;
     navigator.share ? navigator.share({ text }).catch(() => {}) : (navigator.clipboard.writeText(text), showToast('Скопировано'));
   }
 
@@ -1140,14 +1359,6 @@
   function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const select = document.getElementById('taskNum');
-    for (let i = 1; i <= 19; i++) {
-      const opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = `№${i} — ${EGE_TOPICS[i]}`;
-      select.appendChild(opt);
-    }
-
     document.getElementById('rememberRow').onclick = () => {
       rememberMe = !rememberMe;
       const box = document.getElementById('rememberBox');
@@ -1157,17 +1368,35 @@
 
     document.getElementById('authSubmitBtn').onclick = submitAuth;
     document.getElementById('authSwitchLink').onclick = () => switchAuthMode(authMode === 'login' ? 'signup' : 'login');
-    document.getElementById('btnOpenEge').onclick = openEgeList;
-    document.getElementById('btnOpenOge').onclick = () => openOtherList('oge');
-    document.getElementById('btnOpenOther').onclick = () => openOtherList('other');
+
+    // Модалка новой папки
+    const modal = document.getElementById('newFolderModal');
+    document.getElementById('btnOpenNewFolder').onclick = () => {
+      document.getElementById('newFolderTitle').value = '';
+      document.getElementById('newFolderSub').value = '';
+      modal.classList.add('open');
+    };
+    document.getElementById('btnCancelFolder').onclick = () => modal.classList.remove('open');
+    document.getElementById('btnCreateFolder').onclick = () => {
+      const title = document.getElementById('newFolderTitle').value.trim();
+      const subtitle = document.getElementById('newFolderSub').value.trim() || 'Пользовательская папка';
+      if (!title) { showToast('Введите название папки'); return; }
+      folders.push({ id: 'custom_' + Date.now(), title, subtitle, primary: false, hasNumbers: false });
+      saveFoldersState();
+      modal.classList.remove('open');
+      showToast('Папка создана');
+    };
+
     document.getElementById('btnBackHome').onclick = goHome;
-    document.getElementById('btnBackTasks').onclick = () => currentViewContext.type === 'ege-tasks' ? openEgeList() : goHome();
+    document.getElementById('btnBackTasks').onclick = () => {
+      const f = folders.find(x => x.id === currentViewContext.folderId);
+      if (currentViewContext.type === 'exam-tasks' && f) openExamNumbers(f);
+      else goHome();
+    };
     document.getElementById('searchInput').oninput = handleGlobalSearch;
     document.getElementById('uploadArea').onclick = () => document.getElementById('fileInput').click();
     document.getElementById('fileInput').onchange = handleImageSelect;
-    document.getElementById('taskCategory').onchange = () => {
-      document.getElementById('egeNumGroup').style.display = (document.getElementById('taskCategory').value === 'ege') ? 'block' : 'none';
-    };
+    document.getElementById('taskCategory').onchange = updateExamNumSelect;
     document.getElementById('saveBtn').onclick = saveTask;
     document.getElementById('btnOpenCreatePack').onclick = openCreatePack;
     document.getElementById('btnCloseCreatePack').onclick = () => {
