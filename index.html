@@ -31,382 +31,144 @@
     }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* ================= ЭКРАН ВХОДА / РЕГИСТРАЦИИ ================= */
+    /* ЭКРАН ВХОДА */
     .auth-wrapper {
-      min-height: 100vh;
-      width: 100%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      background: #122823;
-      overflow: hidden;
+      min-height: 100vh; width: 100%; position: relative; display: flex;
+      align-items: center; justify-content: center; padding: 20px 16px;
+      background: #122823; overflow: hidden;
     }
-    .papercut-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+    .papercut-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .paper-card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 400px;
-      background: #FBFDFC;
-      border-radius: 36px;
-      padding: 44px 26px 36px;
-      box-shadow: 0 28px 60px rgba(5, 16, 14, 0.55);
-      color: #162623;
+      position: relative; z-index: 2; width: 100%; max-width: 400px;
+      background: #FBFDFC; border-radius: 36px; padding: 44px 26px 36px;
+      box-shadow: 0 28px 60px rgba(5, 16, 14, 0.55); color: #162623;
     }
-    .paper-title {
-      text-align: center;
-      font-size: 30px;
-      font-weight: 500;
-      color: #142421;
-      letter-spacing: -0.3px;
-      margin-bottom: 38px;
-    }
+    .paper-title { text-align: center; font-size: 30px; font-weight: 500; color: #142421; margin-bottom: 38px; }
     .field-block { margin-bottom: 20px; }
-    .field-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: #243632;
-      margin-bottom: 8px;
-      padding-left: 26px;
-    }
+    .field-label { display: block; font-size: 13px; font-weight: 500; color: #243632; margin-bottom: 8px; padding-left: 26px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-left-icon {
-      position: absolute;
-      left: 20px;
-      width: 19px;
-      height: 19px;
-      color: #2A3B38;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
+    .input-left-icon { position: absolute; left: 20px; width: 19px; height: 19px; color: #2A3B38; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .paper-input {
-      width: 100%;
-      height: 52px;
-      background: #ffffff;
-      border: 1.2px solid #BCC7C4;
-      border-radius: 99px;
-      padding: 0 22px 0 48px;
-      color: #142421;
-      font-size: 15px;
-      outline: none;
+      width: 100%; height: 52px; background: #ffffff; border: 1.2px solid #BCC7C4;
+      border-radius: 99px; padding: 0 22px 0 48px; color: #142421; font-size: 15px; outline: none;
     }
     .paper-input::placeholder { color: #9AA6A3; }
     .paper-input:focus { border-color: #1B594E; box-shadow: 0 0 0 3px rgba(27, 89, 78, 0.12); }
-    .remember-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 22px 0 28px 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #243632;
-      cursor: pointer;
-      user-select: none;
-    }
-    .custom-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      background: #17332D;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      flex-shrink: 0;
-    }
+    .remember-row { display: flex; align-items: center; gap: 10px; margin: 22px 0 28px 6px; font-size: 13px; font-weight: 500; color: #243632; cursor: pointer; user-select: none; }
+    .custom-check { width: 20px; height: 20px; border-radius: 6px; background: #17332D; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
     .custom-check.unchecked { background: #fff; border: 1.5px solid #B6C6C2; color: transparent; }
     .paper-btn {
-      width: 100%;
-      height: 54px;
-      border: none;
-      border-radius: 99px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #ffffff;
-      cursor: pointer;
-      background: #17332D;
-      box-shadow: 0 10px 22px rgba(23, 51, 45, 0.26);
+      width: 100%; height: 54px; border: none; border-radius: 99px; font-size: 16px; font-weight: 600;
+      color: #ffffff; cursor: pointer; background: #17332D; box-shadow: 0 10px 22px rgba(23, 51, 45, 0.26);
     }
-    .divider-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 22px 0 18px;
-      font-size: 12.5px;
-      color: #6B7B78;
-    }
+    .divider-line { display: flex; align-items: center; gap: 12px; margin: 22px 0 18px; font-size: 12.5px; color: #6B7B78; }
     .divider-line::before, .divider-line::after { content: ""; flex: 1; height: 1px; background: #DCE3E1; }
     .auth-switch { text-align: center; font-size: 13px; font-weight: 500; color: #243632; }
     .auth-switch span { font-weight: 600; color: #17332D; text-decoration: underline; cursor: pointer; }
 
-    /* ================= ОСНОВНОЕ ПРИЛОЖЕНИЕ ================= */
+    /* ПРИЛОЖЕНИЕ */
     .app-shell {
-      min-height: 100vh;
-      padding-bottom: calc(98px + var(--safe-bottom));
+      min-height: 100vh; padding-bottom: calc(98px + var(--safe-bottom));
       background: radial-gradient(circle at top right, rgba(27,89,78,0.28), transparent 55%), #080c14;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(8,12,20,0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
+      position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,0.85);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border); padding: 15px 16px; display: flex; align-items: center;
     }
     header h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
-
     .container { padding: 16px; max-width: 640px; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; animation: viewFade 0.2s ease; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes viewFade {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .search-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      align-items: center;
-    }
+    .search-row { display: flex; gap: 10px; margin-bottom: 16px; align-items: center; }
     .search-box {
-      flex: 1;
-      height: 46px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0 14px;
-      color: #fff;
-      font-size: 14.5px;
-      outline: none;
+      flex: 1; height: 46px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0 14px; color: #fff; font-size: 14.5px; outline: none;
     }
     .search-box:focus { border-color: var(--emerald-bright); }
-
     .add-folder-sq-btn {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .add-folder-sq-btn:active {
-      border-color: var(--emerald-bright);
-      background: rgba(27, 89, 78, 0.35);
+      width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px; background: var(--surface);
+      border: 1px solid var(--border); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
     /* Свайпаемые папки */
     .swipe-wrapper {
-      position: relative;
-      margin-bottom: 12px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.28);
+      position: relative; margin-bottom: 12px; border-radius: 18px; overflow: hidden;
+      background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.28);
     }
-    .swipe-delete-bg {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding-left: 20px;
-      z-index: 1;
-    }
+    .swipe-delete-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; padding-left: 20px; z-index: 1; }
     .swipe-trash-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: none;
-      background: #ef4444;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 44px; height: 44px; border-radius: 12px; border: none; background: #ef4444;
+      color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .category-card {
-      position: relative;
-      z-index: 2;
-      background: #111722;
-      border-radius: 17px;
-      padding: 18px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      touch-action: pan-y;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative; z-index: 2; background: #111722; border-radius: 17px; padding: 18px 16px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      touch-action: pan-y; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .category-card.primary-cat {
-      background: linear-gradient(135deg, #16332D 0%, #111722 100%);
-    }
+    .category-card.primary-cat { background: linear-gradient(135deg, #16332D 0%, #111722 100%); }
     .cat-info { min-width: 0; padding-right: 10px; }
     .cat-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
     .cat-info p { font-size: 12.5px; color: var(--text-muted); }
     .cat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .cat-count {
-      background: rgba(255,255,255,0.1);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .cat-count { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; }
 
-    /* Модальные окна */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 8, 14, 0.78);
-      backdrop-filter: blur(8px);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(4, 8, 14, 0.78); backdrop-filter: blur(8px);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-overlay.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 390px;
-      background: #131A26;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 22px;
-      padding: 22px 20px;
-    }
+    .modal-box { width: 100%; max-width: 390px; background: #131A26; border: 1px solid rgba(255,255,255,0.16); border-radius: 22px; padding: 22px 20px; }
     .modal-box h3 { font-size: 17px; margin-bottom: 14px; }
 
-    /* Навигация уровней */
     .sub-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .back-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--surface-2); border: 1px solid var(--border); color: #fff;
+      padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0;
     }
     .sub-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
 
     .ege-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-    }
-    .ege-row.highlight-row {
-      border-color: rgba(40,133,116,0.5);
-      background: linear-gradient(135deg, rgba(27,89,78,0.28), rgba(18,24,34,0.9));
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
     }
     .ege-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .ege-num-badge {
-      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
-      color: #fff;
-      font-weight: 700;
-      font-size: 13.5px;
-      min-width: 42px;
-      height: 36px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .subtopic-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(40,133,116,0.22);
-      color: #34D399;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald)); color: #fff; font-weight: 700;
+      font-size: 13.5px; min-width: 42px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .ege-row-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
 
     .app-input, select, textarea {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      color: #fff;
-      font-size: 15px;
-      outline: none;
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none;
     }
     textarea { min-height: 76px; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .tag-num { background: var(--emerald); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
     .tag-topic { color: var(--text-muted); font-size: 12.5px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tag-diff { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.08); color: var(--text-muted); }
     .card-img-wrap { width: 100%; background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
     .card-img-wrap img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: contain; }
     .card-note { font-size: 13.5px; margin-bottom: 10px; line-height: 1.45; }
     .card-answer {
-      background: rgba(255,255,255,0.07);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
+      background: rgba(255,255,255,0.07); padding: 8px 12px; border-radius: 10px;
+      font-size: 13.5px; margin-bottom: 10px; display: flex; justify-content: space-between;
+    }
+    .solution-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; margin-bottom: 12px;
+      background: rgba(40,133,116,0.18); border: 1px solid rgba(40,133,116,0.4); border-radius: 10px;
+      color: #5eead4; font-size: 13px; font-weight: 600; text-decoration: none;
     }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary { background: linear-gradient(90deg, var(--emerald-bright), var(--emerald)); color: #fff; }
     .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--border); }
@@ -416,109 +178,67 @@
 
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+
     .upload-area {
-      border: 2px dashed var(--border);
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 24px 16px;
-      text-align: center;
-      cursor: pointer;
-      margin-bottom: 14px;
+      border: 1.5px dashed rgba(255,255,255,0.22); background: var(--surface); border-radius: 18px;
+      padding: 24px 16px; text-align: center; cursor: pointer; margin-bottom: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .upload-area.has-img { padding: 10px; border-style: solid; border-color: var(--emerald-bright); }
     .upload-area img { max-width: 100%; max-height: 260px; border-radius: 10px; }
+    .upload-icon-circle {
+      width: 46px; height: 46px; border-radius: 14px; background: rgba(40,133,116,0.18);
+      color: #34D399; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
 
-    /* ================= LIQUID PILL NAVIGATION ================= */
+    .attach-btn {
+      width: 100%; margin-top: 8px; padding: 11px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.22);
+      color: #cbd5e1; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .attach-btn.attached {
+      border-style: solid; border-color: var(--emerald-bright); background: rgba(27,89,78,0.25); color: #5eead4;
+    }
+
+    /* LIQUID PILL NAVIGATION */
     .liquid-dock-wrap {
-      position: fixed;
-      bottom: calc(12px + var(--safe-bottom));
-      left: 0;
-      right: 0;
-      z-index: 40;
-      display: flex;
-      justify-content: center;
-      padding: 0 12px;
-      pointer-events: none;
+      position: fixed; bottom: calc(12px + var(--safe-bottom)); left: 0; right: 0; z-index: 40;
+      display: flex; justify-content: center; padding: 0 12px; pointer-events: none;
     }
     .liquid-dock {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(14, 21, 27, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px;
+      border-radius: 999px; background: rgba(14, 21, 27, 0.92); backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     }
     .liquid-btn {
-      position: relative;
-      border: none;
-      background: transparent;
-      color: #8CA09C;
-      height: 44px;
-      min-width: 44px;
-      padding: 0 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      position: relative; border: none; background: transparent; color: #8CA09C;
+      height: 44px; min-width: 44px; padding: 0 11px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
       transition: padding 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.25s ease, color 0.25s ease;
     }
     .liquid-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
     .liquid-label {
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      font-size: 13px;
-      font-weight: 600;
-      margin-left: 0;
+      max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 600; margin-left: 0;
       transition: max-width 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.25s ease, margin-left 0.3s ease;
     }
     .liquid-btn.active {
-      background: linear-gradient(135deg, #288574 0%, #1B594E 100%);
-      color: #ffffff;
-      padding: 0 16px;
-      box-shadow: 0 4px 14px rgba(27, 89, 78, 0.45);
+      background: linear-gradient(135deg, #288574 0%, #1B594E 100%); color: #ffffff;
+      padding: 0 16px; box-shadow: 0 4px 14px rgba(27, 89, 78, 0.45);
     }
     .liquid-btn.active .liquid-label { max-width: 92px; opacity: 1; margin-left: 8px; }
     .nav-badge {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      background: #34D399;
-      color: #071915;
-      font-size: 10px;
-      font-weight: 800;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 4px; right: 4px; background: #34D399; color: #071915;
+      font-size: 10px; font-weight: 800; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 99px; display: flex; align-items: center; justify-content: center;
     }
 
     .toast {
-      position: fixed;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #16202e;
-      border: 1px solid var(--emerald-bright);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 13.5px;
-      font-weight: 600;
-      z-index: 100;
-      display: none;
-      max-width: 90%;
-      text-align: center;
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      background: #16202e; border: 1px solid var(--emerald-bright); color: #fff;
+      padding: 10px 18px; border-radius: 99px; font-size: 13.5px; font-weight: 600;
+      z-index: 100; display: none; max-width: 90%; text-align: center;
     }
     .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 14px; }
 
@@ -617,9 +337,8 @@
   </header>
 
   <div class="container">
-    <!-- 1. БАЗА (4 уровня) -->
+    <!-- 1. БАЗА (3 уровня: Папки -> Номера -> Задачи) -->
     <div id="view-list" class="view active">
-      <!-- Уровень 1: Папки -->
       <div id="level-home">
         <div class="search-row">
           <input type="text" id="searchInput" class="search-box" placeholder="Быстрый поиск по моей базе..." />
@@ -641,16 +360,7 @@
         <div id="examNumbersList"></div>
       </div>
 
-      <!-- Уровень 3: Подразделы задания (как на Решу ЕГЭ) -->
-      <div id="level-subtopics" style="display:none;">
-        <div class="sub-header">
-          <button type="button" class="back-btn" id="btnBackNumbers">← Назад</button>
-          <div class="sub-title" id="subtopicsTitle">Подразделы</div>
-        </div>
-        <div id="subtopicsList"></div>
-      </div>
-
-      <!-- Уровень 4: Карточки задач -->
+      <!-- Уровень 3: Карточки задач -->
       <div id="level-tasks" style="display:none;">
         <div class="sub-header">
           <button type="button" class="back-btn" id="btnBackTasks">← Назад</button>
@@ -678,9 +388,12 @@
     <!-- 3. ДОБАВИТЬ ЗАДАЧУ -->
     <div id="view-add" class="view">
       <div class="upload-area" id="uploadArea">
-        <div id="uploadPlaceholder">
-          <div style="font-size:28px;margin-bottom:6px;">📸</div>
-          <div style="font-weight:600;">Выбрать скриншот из галереи</div>
+        <div id="uploadPlaceholder" style="display:flex; flex-direction:column; align-items:center;">
+          <div class="upload-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div style="font-weight:600; font-size:14.5px; margin-bottom:4px;">Выбрать скриншот задания</div>
+          <div style="font-size:12px; color:var(--text-muted);">Нажмите, чтобы загрузить из галереи</div>
         </div>
         <img id="previewImg" style="display:none;" />
       </div>
@@ -694,30 +407,24 @@
         <label>Номер задания</label>
         <select id="taskNum"></select>
       </div>
-      <div class="form-group" id="subtopicSelectGroup">
-        <label>Подраздел (как на Решу ЕГЭ)</label>
-        <select id="taskSubtopicSelect"></select>
-      </div>
-      <div class="form-group" id="customTopicGroup" style="display:none;">
-        <label>Своё название подраздела / темы</label>
-        <input type="text" id="taskTopic" class="app-input" placeholder="Например: Логарифмы с переменным основанием" />
+      <div class="form-group">
+        <label>Подраздел / Тема (необязательно)</label>
+        <input type="text" id="taskTopic" class="app-input" placeholder="Например: Округление с недостатком" />
       </div>
       <div class="form-group">
-        <label>Сложность</label>
-        <select id="taskDiff">
-          <option value="База">База</option>
-          <option value="Средняя" selected>Средняя</option>
-          <option value="Сложная">Сложная</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Ответ</label>
+        <label>Ответ (необязательно)</label>
         <input type="text" id="taskAnswer" class="app-input" placeholder="Например: -2,5" />
       </div>
       <div class="form-group">
-        <label>Заметка к решению</label>
-        <textarea id="taskNote" placeholder="Подсказка, ОДЗ..."></textarea>
+        <label>Заметка или файл с решением</label>
+        <textarea id="taskNote" placeholder="Текст решения, подсказка, ОДЗ..."></textarea>
+        <button type="button" class="attach-btn" id="btnAttachSolution">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span id="solutionAttachLabel">Прикрепить фото или файл решения</span>
+        </button>
+        <input type="file" id="solutionFileInput" accept="image/*,.pdf,.doc,.docx" style="display:none;" />
       </div>
+
       <button type="button" class="btn btn-primary" style="width:100%;" id="saveBtn">Сохранить в базу</button>
     </div>
 
@@ -810,78 +517,35 @@
   const SUPABASE_URL = 'https://clvqgpnuurdlnrxgnhca.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_YA163G3KP_IrqxkET1pj8Q_bXGiSgon';
 
-  // Полный каталог Решу ЕГЭ (Номера + Подразделы)
-  const RESHU_EGE_CATALOG = {
+  const EXAM_TOPICS = {
     ege_base: {
-      1: { title: "Простейшие текстовые задачи", subs: ["Округление с недостатком", "Округление с избытком", "Разные задачи"] },
-      2: { title: "Размеры и единицы измерения", subs: ["Единицы длины, площади, объёма", "Единицы массы и времени", "Соответствие величин и значений"] },
-      3: { title: "Чтение графиков и диаграмм", subs: ["Определение величины по графику", "Определение величины по диаграмме", "Вычисление величин по графику/диаграмме"] },
-      4: { title: "Преобразования выражений", subs: ["Вычисления по формулам", "Линейные и квадратные формулы", "Формулы со степенями и корнями"] },
-      5: { title: "Начала теории вероятностей", subs: ["Классическое определение вероятности", "Теоремы о вероятностях событий"] },
-      6: { title: "Выбор оптимального варианта", subs: ["Выбор из двух вариантов", "Выбор из трёх и более вариантов"] },
-      7: { title: "Анализ графиков и диаграмм", subs: ["Скорость изменения величин", "Соответствие графиков и характеристик"] },
-      8: { title: "Анализ утверждений", subs: ["Логические задачи и утверждения", "Анализ таблиц и условий"] },
-      9: { title: "Задачи на квадратной решётке", subs: ["Площадь треугольника и многоугольника", "Площадь круга и сектора", "План местности"] },
-      10: { title: "Прикладная геометрия", subs: ["Треугольники и четырёхугольники", "Окружность", "Прямоугольный треугольник (теорема Пифагора)"] },
-      11: { title: "Прикладная стереометрия", subs: ["Куб и параллелепипед", "Призма и пирамида", "Цилиндр, конус и шар", "Составные многогранники"] },
-      12: { title: "Планиметрия", subs: ["Треугольники общего вида", "Прямоугольный и равнобедренный треугольник", "Параллелограмм, ромб, трапеция", "Центральные и вписанные углы"] },
-      13: { title: "Задачи по стереометрии", subs: ["Объёмы многогранников", "Площадь поверхности", "Тела вращения"] },
-      14: { title: "Вычисления и преобразования", subs: ["Действия с дробями", "Действия со степенями", "Числовые рациональные выражения"] },
-      15: { title: "Простейшие текстовые задачи", subs: ["Проценты и округление", "Задачи на части и доли"] },
-      16: { title: "Вычисления и преобразования", subs: ["Преобразование алгебраических выражений", "Иррациональные выражения", "Тригонометрические и логарифмические выражения"] },
-      17: { title: "Простейшие уравнения", subs: ["Линейные и квадратные уравнения", "Иррациональные уравнения", "Показательные и логарифмические уравнения"] },
-      18: { title: "Неравенства и числовая прямая", subs: ["Числовые неравенства и координатная прямая", "Решение неравенств", "Соответствие неравенств и решений"] },
-      19: { title: "Числа и их свойства", subs: ["Цифровая запись числа", "Признаки делимости", "Числовые наборы и остатки"] },
-      20: { title: "Текстовые задачи", subs: ["Движение по прямой и по воде", "Совместная работа", "Проценты, сплавы и смеси", "Прогрессии"] },
-      21: { title: "Задачи на смекалку", subs: ["Таблицы и перестановки", "Принцип Дирихле и чётность", "Разные логические задачи"] }
+      1: "Простейшие текстовые задачи", 2: "Размеры и единицы измерения", 3: "Чтение графиков и диаграмм",
+      4: "Преобразования выражений", 5: "Начала теории вероятностей", 6: "Выбор оптимального варианта",
+      7: "Анализ графиков и диаграмм", 8: "Анализ утверждений", 9: "Задачи на квадратной решётке",
+      10: "Прикладная геометрия", 11: "Прикладная стереометрия", 12: "Планиметрия",
+      13: "Задачи по стереометрии", 14: "Вычисления и преобразования", 15: "Простейшие текстовые задачи",
+      16: "Вычисления и преобразования", 17: "Простейшие уравнения", 18: "Неравенства и числовая прямая",
+      19: "Числа и их свойства", 20: "Текстовые задачи", 21: "Задачи на смекалку"
     },
     ege: {
-      1: { title: "Планиметрия (1 ч.)", subs: ["Решение прямоугольного треугольника", "Треугольники общего вида", "Четырёхугольники", "Центральные и вписанные углы", "Касательная, хорда, секущая", "Вписанные и описанные окружности"] },
-      2: { title: "Векторы", subs: ["Координаты вектора", "Длина вектора и сложение", "Скалярное произведение векторов"] },
-      3: { title: "Стереометрия (1 ч.)", subs: ["Куб и параллелепипед", "Призма", "Пирамида", "Цилиндр", "Конус", "Шар и комбинации тел"] },
-      4: { title: "Начала теории вероятностей", subs: ["Классическое определение вероятности", "Подсчёт благоприятных исходов"] },
-      5: { title: "Вероятности сложных событий", subs: ["Несовместные и независимые события", "Условная вероятность и формула Бернулли", "Дерево вероятностей"] },
-      6: { title: "Простейшие уравнения", subs: ["Линейные, квадратные, кубические", "Рациональные уравнения", "Иррациональные уравнения", "Показательные уравнения", "Логарифмические уравнения", "Тригонометрические уравнения"] },
-      7: { title: "Вычисления и преобразования", subs: ["Числовые рациональные выражения", "Преобразование алгебраических выражений", "Степени и корни", "Логарифмические выражения", "Тригонометрические выражения"] },
-      8: { title: "Производная и первообразная", subs: ["Физический смысл производной", "Геометрический смысл производной (касательная)", "Исследование функций по графику f'(x)", "Первообразная и площадь криволинейной трапеции"] },
-      9: { title: "Задачи с прикладным содержанием", subs: ["Линейные и квадратные уравнения/неравенства", "Рациональные и иррациональные модели", "Показательные и логарифмические модели", "Тригонометрические модели"] },
-      10: { title: "Текстовые задачи", subs: ["Движение по прямой", "Движение по окружности", "Движение по воде", "Совместная работа", "Проценты, сплавы и смеси", "Прогрессии"] },
-      11: { title: "Графики функций", subs: ["Линейная функция", "Парабола", "Гипербола", "Корень и модуль", "Показательная и логарифмическая функции", "Тригонометрические функции", "Комбинированные задачи"] },
-      12: { title: "Исследование функций", subs: ["Исследование степенных и иррациональных функций", "Исследование произведений и частных", "Показательные и логарифмические функции", "Тригонометрические функции", "Исследование без производной"] },
-      13: { title: "Уравнения (2 ч.)", subs: ["Тригонометрические уравнения", "Смешанные уравнения (тригонометрия + логарифмы/корни)", "Показательные и логарифмические уравнения", "Отбор корней на окружности и по двойному неравенству"] },
-      14: { title: "Стереометрия (2 ч.)", subs: ["Угол между прямыми и плоскостями", "Расстояние от точки до прямой и плоскости", "Сечения многогранников", "Объёмы многогранников и тел вращения", "Метод координат в пространстве"] },
-      15: { title: "Неравенства (2 ч.)", subs: ["Рациональные неравенства", "Показательные неравенства", "Логарифмические неравенства", "Метод рационализации", "Смешанные неравенства и неравенства с модулем"] },
-      16: { title: "Экономическая задача", subs: ["Вклады и накопительные счета", "Кредиты (аннуитетные платежи)", "Кредиты (дифференцированные платежи)", "Таблицы и смешанные схемы выплат", "Оптимизация производства и ресурсов"] },
-      17: { title: "Планиметрия (2 ч.)", subs: ["Треугольники и их свойства", "Четырёхугольники и трапеции", "Окружности и системы окружностей", "Доказательство и вычисление площадей"] },
-      18: { title: "Задача с параметром", subs: ["Аналитический метод (квадратный трёхчлен, симметрия)", "Графический метод в плоскости (x; y)", "Координатно-параметрический метод (x; a)", "Использование монотонности и ограниченности функций"] },
-      19: { title: "Числа и их свойства", subs: ["Делимость и остатки", "Последовательности и прогрессии", "Оценка + пример", "Сюжетные задачи на целые числа"] }
+      1: "Планиметрия (1 ч.)", 2: "Векторы", 3: "Стереометрия (1 ч.)", 4: "Начала теории вероятностей",
+      5: "Вероятности сложных событий", 6: "Простейшие уравнения", 7: "Вычисления и преобразования",
+      8: "Производная и первообразная", 9: "Задачи с прикладным содержанием", 10: "Текстовые задачи",
+      11: "Графики функций", 12: "Исследование функций", 13: "Уравнения (2 ч.)",
+      14: "Стереометрия (2 ч.)", 15: "Неравенства (2 ч.)", 16: "Экономическая задача",
+      17: "Планиметрия (2 ч.)", 18: "Задача с параметром", 19: "Числа и их свойства"
     },
     oge: {
-      1: { title: "Практико-ориентированные (1)", subs: ["Участок / Квартира", "Листы бумаги", "Шины / Печь / Тарифы"] },
-      2: { title: "Практико-ориентированные (2)", subs: ["Подсчёт количества и площадей", "Расстояния и маршруты"] },
-      3: { title: "Практико-ориентированные (3)", subs: ["Вычисление площади объекта", "Процентные отношения"] },
-      4: { title: "Практико-ориентированные (4)", subs: ["Расстояние между точками", "Расчёт стоимости и времени"] },
-      5: { title: "Практико-ориентированные (5)", subs: ["Выбор оптимального тарифа/варианта", "Окупаемость и выгода"] },
-      6: { title: "Числа и вычисления", subs: ["Обыкновенные дроби", "Десятичные дроби", "Степени"] },
-      7: { title: "Числовые неравенства", subs: ["Числа на координатной прямой", "Сравнение иррациональных чисел"] },
-      8: { title: "Алгебраические выражения", subs: ["Целые и рациональные выражения", "Степени и квадратные корни"] },
-      9: { title: "Уравнения и системы", subs: ["Линейные уравнения", "Квадратные уравнения", "Системы уравнений"] },
-      10: { title: "Вероятность и статистика", subs: ["Классическая вероятность", "Теоремы о вероятностях"] },
-      11: { title: "Графики функций", subs: ["Линейная функция", "Парабола", "Гипербола"] },
-      12: { title: "Расчёты по формулам", subs: ["Выражение переменной из формулы", "Подстановка значений"] },
-      13: { title: "Неравенства и системы", subs: ["Линейные неравенства", "Квадратные неравенства", "Системы неравенств"] },
-      14: { title: "Прогрессии", subs: ["Арифметическая прогрессия", "Геометрическая прогрессия"] },
-      15: { title: "Треугольники", subs: ["Углы и стороны треугольника", "Прямоугольный треугольник", "Подобие и площадь треугольника"] },
-      16: { title: "Окружность и круг", subs: ["Центральные и вписанные углы", "Касательная, хорда, секущая", "Вписанная и описанная окружности"] },
-      17: { title: "Четырёхугольники", subs: ["Параллелограмм и ромб", "Трапеция", "Площади четырёхугольников"] },
-      18: { title: "Фигуры на квадратной решётке", subs: ["Площади фигур на клетках", "Тангенс угла и расстояния"] },
-      19: { title: "Анализ геометрических высказываний", subs: ["Верные и неверные утверждения"] },
-      20: { title: "Уравнения и неравенства (2 ч.)", subs: ["Алгебраические выражения", "Уравнения высших степеней", "Неравенства и системы"] },
-      21: { title: "Текстовые задачи (2 ч.)", subs: ["Движение по прямой и воде", "Совместная работа", "Сплавы и смеси"] },
-      22: { title: "Функции и их свойства (2 ч.)", subs: ["Кусочно-непрерывные функции", "Графики с модулем и выколотыми точками"] },
-      23: { title: "Геометрия на вычисление (2 ч.)", subs: ["Треугольники", "Четырёхугольники", "Окружности"] },
-      24: { title: "Геометрия на доказательство (2 ч.)", subs: ["Доказательство равенства и подобия", "Свойства окружностей и четырёхугольников"] },
-      25: { title: "Геометрия повышенной сложности (2 ч.)", subs: ["Комбинации многоугольников и окружностей"] }
+      1: "Практико-ориентированные (1)", 2: "Практико-ориентированные (2)", 3: "Практико-ориентированные (3)",
+      4: "Практико-ориентированные (4)", 5: "Практико-ориентированные (5)", 6: "Числа и вычисления",
+      7: "Числовые неравенства", 8: "Алгебраические выражения", 9: "Уравнения и системы",
+      10: "Вероятность и статистика", 11: "Графики функций", 12: "Расчёты по формулам",
+      13: "Неравенства и системы", 14: "Прогрессии", 15: "Треугольники",
+      16: "Окружность и круг", 17: "Четырёхугольники", 18: "Фигуры на квадратной решётке",
+      19: "Анализ геометрических высказываний", 20: "Уравнения и неравенства (2 ч.)",
+      21: "Текстовые задачи (2 ч.)", 22: "Функции и их свойства (2 ч.)",
+      23: "Геометрия на вычисление (2 ч.)", 24: "Геометрия на доказательство (2 ч.)",
+      25: "Геометрия повышенной сложности (2 ч.)"
     }
   };
 
@@ -898,10 +562,6 @@
     folders = (Array.isArray(saved) && saved.length > 0) ? saved : DEFAULT_FOLDERS;
   } catch (e) { folders = DEFAULT_FOLDERS; }
 
-  // Пользовательские подразделы (если репетитор добавит свои)
-  let customSubtopics = {};
-  try { customSubtopics = JSON.parse(localStorage.getItem('tutor_custom_subs') || '{}'); } catch (e) {}
-
   let authMode = 'login';
   let rememberMe = true;
   let sessionData = null;
@@ -909,8 +569,9 @@
   let tasks = [];
   let selectedIds = [];
   try { selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]'); } catch(e) {}
-  let currentViewContext = { type: 'home', folderId: null, num: null, subtopic: null };
+  let currentViewContext = { type: 'home', folderId: null, num: null };
   let compressedBlob = null;
+  let solutionFileObj = null;
   let showAnswersInSheet = false;
 
   async function sbFetch(path, options = {}) {
@@ -932,13 +593,6 @@
     t.textContent = msg;
     t.style.display = 'block';
     setTimeout(() => { t.style.display = 'none'; }, 3000);
-  }
-
-  function getSubtopicsFor(catId, num) {
-    const base = RESHU_EGE_CATALOG[catId]?.[num]?.subs || [];
-    const key = `${catId}_${num}`;
-    const extra = customSubtopics[key] || [];
-    return [...base, ...extra];
   }
 
   function saveFoldersState() {
@@ -1038,7 +692,6 @@
     } catch (e) {}
   }
 
-  /* Уровень 1: Папки с поддержкой свайпа вправо */
   function renderFolders() {
     const container = document.getElementById('foldersContainer');
     container.innerHTML = '';
@@ -1085,7 +738,7 @@
 
       card.addEventListener('click', () => {
         if (isSwiped) { card.style.transform = 'translateX(0px)'; isSwiped = false; return; }
-        if (folder.hasNumbers && RESHU_EGE_CATALOG[folder.id]) openExamNumbers(folder);
+        if (folder.hasNumbers && EXAM_TOPICS[folder.id]) openExamNumbers(folder);
         else openFolderTasks(folder);
       });
 
@@ -1105,96 +758,46 @@
   }
 
   function showLevel(levelId) {
-    ['level-home', 'level-exam-numbers', 'level-subtopics', 'level-tasks'].forEach(id => {
+    ['level-home', 'level-exam-numbers', 'level-tasks'].forEach(id => {
       document.getElementById(id).style.display = (id === levelId) ? 'block' : 'none';
     });
   }
 
   function goHome() {
-    currentViewContext = { type: 'home', folderId: null, num: null, subtopic: null };
+    currentViewContext = { type: 'home', folderId: null, num: null };
     showLevel('level-home');
     renderFolders();
   }
 
-  /* Уровень 2: Номера заданий экзамена */
   function openExamNumbers(folder) {
-    currentViewContext = { type: 'exam-list', folderId: folder.id, num: null, subtopic: null };
+    currentViewContext = { type: 'exam-list', folderId: folder.id, num: null };
     showLevel('level-exam-numbers');
     document.getElementById('examNumbersTitle').textContent = folder.title;
 
-    const catalog = RESHU_EGE_CATALOG[folder.id];
+    const topicsMap = EXAM_TOPICS[folder.id];
     const listEl = document.getElementById('examNumbersList');
     listEl.innerHTML = '';
 
-    Object.keys(catalog).forEach(numKey => {
+    Object.keys(topicsMap).forEach(numKey => {
       const num = Number(numKey);
       const count = tasks.filter(t => t.category === folder.id && Number(t.exam_number) === num).length;
       const row = document.createElement('div');
       row.className = 'ege-row';
-      row.onclick = () => openSubtopics(folder, num);
-      row.innerHTML = `<div class="ege-row-left"><div class="ege-num-badge">№${num}</div><div class="ege-row-title">${catalog[num].title}</div></div><div class="cat-right"><span class="cat-count">${count}</span><span>›</span></div>`;
+      row.onclick = () => openExamNumberTasks(folder, num);
+      row.innerHTML = `<div class="ege-row-left"><div class="ege-num-badge">№${num}</div><div class="ege-row-title">${topicsMap[num]}</div></div><div class="cat-right"><span class="cat-count">${count}</span><span>›</span></div>`;
       listEl.appendChild(row);
     });
   }
 
-  /* Уровень 3: Подразделы конкретного номера (по каталогу Решу ЕГЭ) */
-  function openSubtopics(folder, num) {
-    currentViewContext = { type: 'subtopics-list', folderId: folder.id, num, subtopic: null };
-    showLevel('level-subtopics');
-    const examTitle = RESHU_EGE_CATALOG[folder.id][num].title;
-    document.getElementById('subtopicsTitle').textContent = `№${num}. ${examTitle}`;
-
-    const listEl = document.getElementById('subtopicsList');
-    listEl.innerHTML = '';
-
-    const allInNum = tasks.filter(t => t.category === folder.id && Number(t.exam_number) === num);
-
-    // Плашка "Все задачи номера"
-    const allRow = document.createElement('div');
-    allRow.className = 'ege-row highlight-row';
-    allRow.onclick = () => openSubtopicTasks(folder, num, null);
-    allRow.innerHTML = `
-      <div class="ege-row-left">
-        <div class="subtopic-dot">∑</div>
-        <div class="ege-row-title">Все задачи задания №${num}</div>
-      </div>
-      <div class="cat-right"><span class="cat-count">${allInNum.length}</span><span>›</span></div>
-    `;
-    listEl.appendChild(allRow);
-
-    // Список подразделов Решу ЕГЭ
-    const subs = getSubtopicsFor(folder.id, num);
-    subs.forEach(subName => {
-      const subCount = allInNum.filter(t => t.topic === subName).length;
-      const row = document.createElement('div');
-      row.className = 'ege-row';
-      row.onclick = () => openSubtopicTasks(folder, num, subName);
-      row.innerHTML = `
-        <div class="ege-row-left">
-          <div class="subtopic-dot">✓</div>
-          <div class="ege-row-title">${escapeHtml(subName)}</div>
-        </div>
-        <div class="cat-right"><span class="cat-count">${subCount}</span><span>›</span></div>
-      `;
-      listEl.appendChild(row);
-    });
-  }
-
-  /* Уровень 4: Задачи внутри подраздела (или всего номера) */
-  function openSubtopicTasks(folder, num, subtopic) {
-    currentViewContext = { type: 'subtopic-tasks', folderId: folder.id, num, subtopic };
+  function openExamNumberTasks(folder, num) {
+    currentViewContext = { type: 'exam-tasks', folderId: folder.id, num };
     showLevel('level-tasks');
-    document.getElementById('tasksLevelTitle').textContent = subtopic ? `№${num} • ${subtopic}` : `№${num} — Все задачи`;
-
-    let filtered = tasks.filter(t => t.category === folder.id && Number(t.exam_number) === num);
-    if (subtopic) {
-      filtered = filtered.filter(t => t.topic === subtopic);
-    }
-    renderTaskCards(filtered, document.getElementById('tasksContainer'));
+    document.getElementById('tasksLevelTitle').textContent = `№${num} — ${EXAM_TOPICS[folder.id][num]}`;
+    renderTaskCards(tasks.filter(t => t.category === folder.id && Number(t.exam_number) === num), document.getElementById('tasksContainer'));
   }
 
   function openFolderTasks(folder) {
-    currentViewContext = { type: 'folder-tasks', folderId: folder.id, num: null, subtopic: null };
+    currentViewContext = { type: 'folder-tasks', folderId: folder.id, num: null };
     showLevel('level-tasks');
     document.getElementById('tasksLevelTitle').textContent = folder.title;
     renderTaskCards(tasks.filter(t => t.category === folder.id), document.getElementById('tasksContainer'));
@@ -1210,18 +813,29 @@
   }
 
   function renderTaskCards(list, container) {
-    if (list.length === 0) { container.innerHTML = `<div class="empty-state">🗂 В этом подразделе пока нет задач.</div>`; return; }
+    if (list.length === 0) { container.innerHTML = `<div class="empty-state">🗂 В этом разделе пока нет задач.</div>`; return; }
     container.innerHTML = '';
     list.forEach(t => {
       const inSheet = selectedIds.includes(t.id);
       const folder = folders.find(f => f.id === t.category);
       const badgeLabel = t.exam_number ? `№${t.exam_number}` : (folder ? folder.title : 'Задача');
+
+      let cleanNote = t.note || '';
+      let solUrl = '';
+      const marker = '\n[Файл решения]: ';
+      if (cleanNote.includes(marker)) {
+        const parts = cleanNote.split(marker);
+        cleanNote = parts[0];
+        solUrl = parts[1].trim();
+      }
+
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
-        <div class="card-header"><span class="tag-num">${escapeHtml(badgeLabel)}</span><span class="tag-topic">${escapeHtml(t.topic)}</span><span class="tag-diff">${escapeHtml(t.difficulty)}</span></div>
+        <div class="card-header"><span class="tag-num">${escapeHtml(badgeLabel)}</span><span class="tag-topic">${escapeHtml(t.topic)}</span></div>
         ${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" loading="lazy" /></div>` : ''}
-        ${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}
+        ${cleanNote ? `<div class="card-note">${escapeHtml(cleanNote)}</div>` : ''}
+        ${solUrl ? `<a href="${escapeHtml(solUrl)}" target="_blank" class="solution-link">📎 Открыть файл решения</a>` : ''}
         ${t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}
         <div class="card-actions">
           <button type="button" class="btn btn-sm ${inSheet ? 'btn-selected' : 'btn-secondary'}" onclick="toggleSelect('${t.id}')">${inSheet ? '✓ В уроке' : '+ В урок'}</button>
@@ -1235,13 +849,11 @@
   function rerenderCurrentView() {
     const f = folders.find(x => x.id === currentViewContext.folderId);
     if (currentViewContext.type === 'exam-list' && f) openExamNumbers(f);
-    else if (currentViewContext.type === 'subtopics-list' && f) openSubtopics(f, currentViewContext.num);
-    else if (currentViewContext.type === 'subtopic-tasks' && f) openSubtopicTasks(f, currentViewContext.num, currentViewContext.subtopic);
+    else if (currentViewContext.type === 'exam-tasks' && f) openExamNumberTasks(f, currentViewContext.num);
     else if (currentViewContext.type === 'folder-tasks' && f) openFolderTasks(f);
     else { handleGlobalSearch(); renderFolders(); }
   }
 
-  /* Каскадные списки во вкладке "Добавить задачу" */
   function populateFolderSelect() {
     const catSelect = document.getElementById('taskCategory');
     const prev = catSelect.value;
@@ -1259,55 +871,21 @@
   function updateExamNumSelect() {
     const catId = document.getElementById('taskCategory').value;
     const group = document.getElementById('examNumGroup');
-    const subGroup = document.getElementById('subtopicSelectGroup');
-    const customGroup = document.getElementById('customTopicGroup');
     const numSelect = document.getElementById('taskNum');
-    const catalog = RESHU_EGE_CATALOG[catId];
+    const topicsMap = EXAM_TOPICS[catId];
 
-    if (!catalog) {
+    if (!topicsMap) {
       group.style.display = 'none';
-      subGroup.style.display = 'none';
-      customGroup.style.display = 'block';
       return;
     }
-
     group.style.display = 'block';
-    subGroup.style.display = 'block';
     numSelect.innerHTML = '';
-    Object.keys(catalog).forEach(num => {
+    Object.keys(topicsMap).forEach(num => {
       const opt = document.createElement('option');
       opt.value = num;
-      opt.textContent = `№${num} — ${catalog[num].title}`;
+      opt.textContent = `№${num} — ${topicsMap[num]}`;
       numSelect.appendChild(opt);
     });
-    updateSubtopicSelect();
-  }
-
-  function updateSubtopicSelect() {
-    const catId = document.getElementById('taskCategory').value;
-    const num = Number(document.getElementById('taskNum').value);
-    const subSelect = document.getElementById('taskSubtopicSelect');
-    const subs = getSubtopicsFor(catId, num);
-
-    subSelect.innerHTML = '';
-    subs.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s;
-      opt.textContent = s;
-      subSelect.appendChild(opt);
-    });
-
-    const customOpt = document.createElement('option');
-    customOpt.value = '__custom__';
-    customOpt.textContent = '+ Вписать свой подраздел...';
-    subSelect.appendChild(customOpt);
-
-    toggleCustomTopicInput();
-  }
-
-  function toggleCustomTopicInput() {
-    const val = document.getElementById('taskSubtopicSelect').value;
-    document.getElementById('customTopicGroup').style.display = (val === '__custom__') ? 'block' : 'none';
   }
 
   function handleImageSelect(event) {
@@ -1335,40 +913,34 @@
     reader.readAsDataURL(file);
   }
 
+  function handleSolutionFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    solutionFileObj = file;
+    const btn = document.getElementById('btnAttachSolution');
+    btn.classList.add('attached');
+    document.getElementById('solutionAttachLabel').textContent = `Прикреплён: ${file.name}`;
+  }
+
   async function saveTask() {
     const category = document.getElementById('taskCategory').value;
-    const catalog = RESHU_EGE_CATALOG[category];
-    const exam_number = catalog ? Number(document.getElementById('taskNum').value) : null;
-
-    let topic = 'Без темы';
-    if (catalog) {
-      const chosenSub = document.getElementById('taskSubtopicSelect').value;
-      if (chosenSub === '__custom__') {
-        topic = document.getElementById('taskTopic').value.trim() || catalog[exam_number].title;
-        // Сохраняем новый подраздел в список этого задания
-        const key = `${category}_${exam_number}`;
-        if (!customSubtopics[key]) customSubtopics[key] = [];
-        if (!getSubtopicsFor(category, exam_number).includes(topic)) {
-          customSubtopics[key].push(topic);
-          localStorage.setItem('tutor_custom_subs', JSON.stringify(customSubtopics));
-        }
-      } else {
-        topic = chosenSub;
-      }
-    } else {
-      topic = document.getElementById('taskTopic').value.trim() || 'Общая тема';
-    }
-
-    const difficulty = document.getElementById('taskDiff').value;
+    const topicsMap = EXAM_TOPICS[category];
+    const exam_number = topicsMap ? Number(document.getElementById('taskNum').value) : null;
+    const topic = document.getElementById('taskTopic').value.trim() || (topicsMap ? topicsMap[exam_number] : 'Без темы');
     const answer = document.getElementById('taskAnswer').value.trim();
-    const note = document.getElementById('taskNote').value.trim();
-    if (!compressedBlob && !note) { showToast('Добавьте скриншот или текст'); return; }
+    let note = document.getElementById('taskNote').value.trim();
+
+    if (!compressedBlob && !note && !solutionFileObj) {
+      showToast('Добавьте скриншот, текст или файл решения');
+      return;
+    }
 
     const btn = document.getElementById('saveBtn');
     btn.disabled = true; btn.textContent = 'Загрузка...';
     try {
       const uid = sessionData.user.id;
       let image_url = null;
+
       if (compressedBlob) {
         const fileName = `${uid}/${Date.now()}.jpg`;
         const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${fileName}`, {
@@ -1376,28 +948,51 @@
           headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${sessionData.access_token}`, 'Content-Type': 'image/jpeg' },
           body: compressedBlob
         });
-        if (!upRes.ok) throw new Error('Ошибка загрузки фото');
+        if (!upRes.ok) throw new Error('Ошибка загрузки скриншота');
         image_url = `${SUPABASE_URL}/storage/v1/object/public/task-images/${fileName}`;
       }
+
+      if (solutionFileObj) {
+        const ext = solutionFileObj.name.split('.').pop() || 'bin';
+        const solName = `${uid}/sol_${Date.now()}.${ext}`;
+        const solRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${solName}`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${sessionData.access_token}`,
+            'Content-Type': solutionFileObj.type || 'application/octet-stream'
+          },
+          body: solutionFileObj
+        });
+        if (!solRes.ok) throw new Error('Ошибка загрузки файла решения');
+        const solUrl = `${SUPABASE_URL}/storage/v1/object/public/task-images/${solName}`;
+        note = note ? `${note}\n[Файл решения]: ${solUrl}` : `[Файл решения]: ${solUrl}`;
+      }
+
       await sbFetch('/rest/v1/tasks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-        body: JSON.stringify({ owner_id: uid, origin_author_id: uid, category, exam_number, topic, difficulty, answer, note, image_url })
+        body: JSON.stringify({ owner_id: uid, origin_author_id: uid, category, exam_number, topic, difficulty: 'Стандарт', answer, note, image_url })
       });
+
       compressedBlob = null;
+      solutionFileObj = null;
       document.getElementById('previewImg').style.display = 'none';
-      document.getElementById('uploadPlaceholder').style.display = 'block';
+      document.getElementById('uploadPlaceholder').style.display = 'flex';
       document.getElementById('uploadArea').classList.remove('has-img');
       document.getElementById('taskTopic').value = '';
       document.getElementById('taskAnswer').value = '';
       document.getElementById('taskNote').value = '';
-      updateSubtopicSelect();
+      document.getElementById('fileInput').value = '';
+      document.getElementById('solutionFileInput').value = '';
+      document.getElementById('btnAttachSolution').classList.remove('attached');
+      document.getElementById('solutionAttachLabel').textContent = 'Прикрепить фото или файл решения';
 
       showToast('Сохранено!');
       await loadUserTasks();
       switchTab('list');
       const folder = folders.find(f => f.id === category);
-      if (folder && catalog) openSubtopicTasks(folder, exam_number, topic);
+      if (folder && topicsMap) openExamNumberTasks(folder, exam_number);
       else if (folder) openFolderTasks(folder);
     } catch (e) { showToast('Ошибка: ' + e.message); }
     finally { btn.disabled = false; btn.textContent = 'Сохранить в базу'; }
@@ -1489,7 +1084,10 @@
     const c = document.getElementById('sheetContainer');
     const list = selectedIds.map(id => tasks.find(t => t.id === id)).filter(Boolean);
     if (!list.length) { c.innerHTML = `<div class="empty-state">📝 Выберите задачи кнопкой «+ В урок».</div>`; return; }
-    c.innerHTML = list.map((t, i) => `<div class="card sheet-item"><div style="font-weight:700;margin-bottom:8px;">Задача ${i+1}</div>${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" /></div>` : ''}${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ''}${showAnswersInSheet && t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}</div>`).join('');
+    c.innerHTML = list.map((t, i) => {
+      const cleanNote = (t.note || '').split('\n[Файл решения]: ')[0];
+      return `<div class="card sheet-item"><div style="font-weight:700;margin-bottom:8px;">Задача ${i+1}</div>${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" /></div>` : ''}${cleanNote ? `<div class="card-note">${escapeHtml(cleanNote)}</div>` : ''}${showAnswersInSheet && t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}</div>`;
+    }).join('');
   }
 
   function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1523,22 +1121,18 @@
     };
 
     document.getElementById('btnBackHome').onclick = goHome;
-    document.getElementById('btnBackNumbers').onclick = () => {
-      const f = folders.find(x => x.id === currentViewContext.folderId);
-      if (f) openExamNumbers(f); else goHome();
-    };
     document.getElementById('btnBackTasks').onclick = () => {
       const f = folders.find(x => x.id === currentViewContext.folderId);
-      if (currentViewContext.type === 'subtopic-tasks' && f) openSubtopics(f, currentViewContext.num);
+      if (currentViewContext.type === 'exam-tasks' && f) openExamNumbers(f);
       else goHome();
     };
 
     document.getElementById('searchInput').oninput = handleGlobalSearch;
     document.getElementById('uploadArea').onclick = () => document.getElementById('fileInput').click();
     document.getElementById('fileInput').onchange = handleImageSelect;
+    document.getElementById('btnAttachSolution').onclick = () => document.getElementById('solutionFileInput').click();
+    document.getElementById('solutionFileInput').onchange = handleSolutionFileSelect;
     document.getElementById('taskCategory').onchange = updateExamNumSelect;
-    document.getElementById('taskNum').onchange = updateSubtopicSelect;
-    document.getElementById('taskSubtopicSelect').onchange = toggleCustomTopicInput;
     document.getElementById('saveBtn').onclick = saveTask;
     document.getElementById('btnOpenCreatePack').onclick = openCreatePack;
     document.getElementById('btnCloseCreatePack').onclick = () => {
