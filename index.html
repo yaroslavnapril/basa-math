@@ -6,12 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>База репетитора</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #070b12;
-      --surface: rgba(18, 24, 34, 0.78);
-      --surface-2: rgba(28, 37, 52, 0.85);
+      --surface: rgba(18, 24, 34, 0.82);
+      --surface-2: rgba(28, 37, 52, 0.88);
       --border: rgba(255, 255, 255, 0.16);
       --text: #ffffff;
       --text-muted: rgba(255, 255, 255, 0.72);
@@ -36,7 +35,7 @@
       min-height: 100vh;
     }
 
-    /* ================= ЭКРАН АВТОРИЗАЦИИ В СТИЛЕ РЕФЕРЕНСА ================= */
+    /* ЭКРАН АВТОРИЗАЦИИ */
     .auth-wrapper {
       min-height: 100vh;
       width: 100%;
@@ -45,17 +44,22 @@
       justify-content: center;
       padding: 20px;
       background:
+        linear-gradient(180deg, rgba(24, 38, 64, 0.35) 0%, rgba(12, 22, 38, 0.65) 100%),
+        radial-gradient(circle at 50% 20%, #8fb3cc 0%, #3b5978 45%, #162336 100%);
+      background-image:
         linear-gradient(180deg, rgba(16, 26, 44, 0.25) 0%, rgba(10, 18, 32, 0.55) 100%),
-        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat;
+        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85');
+      background-size: cover;
+      background-position: center;
     }
 
     .glass-card {
       width: 100%;
       max-width: 390px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       border-radius: 26px;
       padding: 34px 26px 26px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
@@ -71,7 +75,7 @@
 
     .glass-subtitle {
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       margin-bottom: 26px;
       line-height: 1.4;
     }
@@ -83,21 +87,20 @@
 
     .glass-input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       border-radius: 14px;
       padding: 14px 44px 14px 16px;
       color: #ffffff;
       font-size: 15px;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
     }
     .glass-input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.74);
     }
     .glass-input:focus {
-      border-color: rgba(255, 255, 255, 0.75);
-      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.15);
     }
 
     .input-right-icon {
@@ -105,9 +108,9 @@
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      color: rgba(255, 255, 255, 0.85);
+      width: 22px;
+      height: 22px;
+      color: rgba(255, 255, 255, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -120,7 +123,7 @@
       gap: 9px;
       margin: 6px 0 22px;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       cursor: pointer;
       user-select: none;
     }
@@ -129,6 +132,331 @@
       width: 18px;
       height: 18px;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .glass-submit-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(90deg, rgba(130, 179, 196, 0.76) 0%, rgba(45, 92, 112, 0.86) 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .glass-submit-btn:active { transform: scale(0.98); }
+
+    .auth-switch-text {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 16px;
+    }
+    .auth-switch-text span {
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .glass-footer {
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 28px;
+    }
+
+    /* ОСНОВНОЕ ПРИЛОЖЕНИЕ */
+    .app-shell {
+      min-height: 100vh;
+      padding-bottom: calc(88px + var(--safe-bottom));
+      background:
+        radial-gradient(circle at top right, rgba(44, 122, 140, 0.22), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(28, 54, 82, 0.35), transparent 55%),
+        #080c14;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 12, 20, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { font-size: 19px; font-weight: 700; }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .container { padding: 16px; max-width: 640px; margin: 0 auto; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .search-box, .app-input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+    .search-box { margin-bottom: 16px; }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .sub-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .back-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-title { font-size: 17px; font-weight: 700; }
+
+    .category-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .category-card.primary-cat {
+      border-color: rgba(73, 166, 184, 0.5);
+      background: linear-gradient(135deg, rgba(44, 122, 140, 0.32) 0%, rgba(18, 24, 34, 0.85) 100%);
+    }
+    .cat-info h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .cat-info p { font-size: 13px; color: var(--text-muted); }
+    .cat-right { display: flex; align-items: center; gap: 10px; }
+    .cat-count {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .cat-arrow { color: var(--text-muted); font-size: 18px; font-weight: 700; }
+
+    .ege-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .ege-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ege-num-badge {
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      min-width: 42px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ege-row-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .tag-num {
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .tag-topic { color: var(--text-muted); font-size: 13px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag-diff { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.08); color: var(--text-muted); }
+
+    .card-img-wrap { width: 100%; background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+    .card-img-wrap img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: contain; }
+    .card-note { font-size: 14px; color: rgba(255,255,255,0.88); margin-bottom: 10px; line-height: 1.4; }
+    .card-answer {
+      background: rgba(255,255,255,0.06);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--accent-bright) 0%, var(--accent) 100%); color: #fff; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    .btn-selected { background: var(--accent-bright); color: #fff; }
+    .btn-danger { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.3); }
+    .btn-sm { padding: 9px 10px; font-size: 13px; border-radius: 10px; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+
+    .upload-area {
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .upload-area.has-img { padding: 10px; border-style: solid; border-color: var(--accent-bright); }
+    .upload-area img { max-width: 100%; max-height: 260px; border-radius: 10px; }
+
+    .pack-price { font-size: 16px; font-weight: 700; color: #4ade80; }
+    .pack-meta { font-size: 12px; color: var(--text-muted); margin: 6px 0 12px; }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 17, 26, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px calc(8px + var(--safe-bottom));
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn.active { color: #fff; }
+    .nav-btn.active .nav-icon { background: linear-gradient(135deg, var(--accent-bright), var(--accent)); color: #fff; }
+    .nav-icon {
+      font-size: 17px;
+      width: 34px;
+      height: 26px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 18%;
+      background: var(--accent-bright);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 26, 38, 0.96);
+      border: 1px solid var(--accent-bright);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); }
+
+    @media print {
+      body, .app-shell { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      header, nav, .no-print { display: none !important; }
+      .view { display: none !important; }
+      #view-sheet { display: block !important; }
+      .sheet-item { break-inside: avoid; border-bottom: 1px solid #ddd; padding: 14px 0; }
+      .sheet-item img { max-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast">Готово</div>
+
+<!-- ЭКРАН АВТОРИЗАЦИИ (ПОКАЗЫВАЕТСЯ СРАЗУ ПО УМОЛЧАНИЮ) -->
+<div id="authScreen" class="auth-wrapper">
+  <div class="glass-card">
+    <h1 class="glass-title" id="authHeading">Вход</h1>
+    <p class="glass-subtitle" id="authSubheading">С возвращением! Войдите в личный кабинет репетитора</p>
+
+    <div class="input-icon-wrap" id="nameFieldWrap" style="display:none;">
+      <input type="text" id="authName" class="glass-input" placeholder="Ваше имя (например: Анна)" />
+      <span class="input-right-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill
