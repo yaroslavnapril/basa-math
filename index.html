@@ -211,16 +211,67 @@
     .form-group { margin-bottom: 14px; width: 100%; }
     label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
 
+    /* Зона мультизагрузки скриншотов */
     .upload-area {
       border: 1.5px dashed rgba(255,255,255,0.22); background: var(--surface); border-radius: 18px;
-      padding: 24px 16px; text-align: center; cursor: pointer; margin-bottom: 14px;
+      padding: 22px 16px; text-align: center; cursor: pointer; margin-bottom: 12px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .upload-area.has-img { padding: 10px; border-style: solid; border-color: var(--emerald-bright); }
-    .upload-area img { max-width: 100%; max-height: 260px; border-radius: 10px; }
+    .upload-area.has-img { border-style: solid; border-color: var(--emerald-bright); padding: 14px; }
     .upload-icon-circle {
       width: 46px; height: 46px; border-radius: 14px; background: rgba(40,133,116,0.18);
       color: #34D399; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+
+    /* Лента превью нескольких выбранных скриншотов */
+    .multi-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+    .preview-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-thumb-num {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      background: rgba(11, 18, 28, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .preview-remove-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      border: none;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
     .attach-btn {
@@ -431,19 +482,21 @@
       <div id="sheetContainer"></div>
     </div>
 
-    <!-- 3. ДОБАВИТЬ ЗАДАЧУ -->
+    <!-- 3. ДОБАВИТЬ ЗАДАЧИ (мультивыбор файлов) -->
     <div id="view-add" class="view">
       <div class="upload-area" id="uploadArea">
         <div id="uploadPlaceholder" style="display:flex; flex-direction:column; align-items:center;">
           <div class="upload-icon-circle">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           </div>
-          <div style="font-weight:600; font-size:14.5px; margin-bottom:4px;">Выбрать скриншот задания</div>
-          <div style="font-size:12px; color:var(--text-muted);">Нажмите, чтобы загрузить из галереи</div>
+          <div style="font-weight:600; font-size:14.5px; margin-bottom:4px;" id="uploadTitleText">Выбрать скриншоты заданий</div>
+          <div style="font-size:12px; color:var(--text-muted);" id="uploadSubText">Можно выбрать сразу несколько фото — каждое станет отдельной задачей</div>
         </div>
-        <img id="previewImg" style="display:none;" />
       </div>
-      <input type="file" id="fileInput" accept="image/*" style="display:none;" />
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
+
+      <!-- Превью выбранных скриншотов -->
+      <div id="multiPreviewGrid" class="multi-preview-grid" style="display:none;"></div>
 
       <div class="form-group">
         <label>Папка базы</label>
@@ -576,7 +629,6 @@
   const SUPABASE_URL = 'https://clvqgpnuurdlnrxgnhca.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_YA163G3KP_IrqxkET1pj8Q_bXGiSgon';
 
-  // Контурные SVG-иконки в едином стиле
   const ICONS = {
     share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`,
     trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
@@ -641,7 +693,9 @@
   let selectedIds = [];
   try { selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]'); } catch(e) {}
   let currentViewContext = { type: 'home', folderId: null, num: null };
-  let compressedBlob = null;
+
+  // Массив выбранных скриншотов для пакетной загрузки: [{ blob, previewUrl, name }]
+  let selectedTaskImages = [];
   let solutionFileObj = null;
   let showAnswersInSheet = false;
 
@@ -827,13 +881,20 @@
     await loadUserTasks();
   }
 
+  // Переключение вкладок с обязательным возвратом на начальную страницу раздела
   function switchTab(tabId) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + tabId).classList.add('active');
     document.querySelectorAll('.liquid-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tabId);
     });
-    if (tabId === 'list') renderFolders();
+
+    if (tabId === 'list') {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('globalSearchResults').style.display = 'none';
+      document.getElementById('foldersContainer').style.display = 'block';
+      goHome();
+    }
     if (tabId === 'market') loadMarket();
     if (tabId === 'sheet') renderSheet();
     if (tabId === 'profile') document.getElementById('profileTaskCount').textContent = tasks.length;
@@ -1047,29 +1108,85 @@
     });
   }
 
-  function handleImageSelect(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        const MAX_WIDTH = 1200;
-        let w = img.width, h = img.height;
-        if (w > MAX_WIDTH) { h *= MAX_WIDTH / w; w = MAX_WIDTH; }
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        canvas.toBlob(blob => { compressedBlob = blob; }, 'image/jpeg', 0.85);
-        const preview = document.getElementById('previewImg');
-        preview.src = canvas.toDataURL('image/jpeg', 0.85);
-        preview.style.display = 'block';
-        document.getElementById('uploadPlaceholder').style.display = 'none';
-        document.getElementById('uploadArea').classList.add('has-img');
+  // Сжатие одного изображения в Blob и DataURL
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1200;
+          let w = img.width, h = img.height;
+          if (w > MAX_WIDTH) { h *= MAX_WIDTH / w; w = MAX_WIDTH; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const previewUrl = canvas.toDataURL('image/jpeg', 0.85);
+          canvas.toBlob(blob => {
+            if (blob) resolve({ blob, previewUrl, name: file.name });
+            else reject(new Error('Не удалось сжать изображение'));
+          }, 'image/jpeg', 0.85);
+        };
+        img.onerror = () => reject(new Error('Ошибка чтения изображения'));
+        img.src = e.target.result;
       };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
+      reader.onerror = () => reject(new Error('Ошибка чтения файла'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleImageSelect(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+
+    for (const file of files) {
+      try {
+        const item = await compressImageFile(file);
+        selectedTaskImages.push(item);
+      } catch (e) {}
+    }
+    event.target.value = '';
+    renderMultiPreview();
+  }
+
+  function removeSelectedImage(index) {
+    selectedTaskImages.splice(index, 1);
+    renderMultiPreview();
+  }
+
+  function renderMultiPreview() {
+    const grid = document.getElementById('multiPreviewGrid');
+    const area = document.getElementById('uploadArea');
+    const titleEl = document.getElementById('uploadTitleText');
+    const subEl = document.getElementById('uploadSubText');
+    const saveBtn = document.getElementById('saveBtn');
+
+    if (selectedTaskImages.length === 0) {
+      grid.style.display = 'none';
+      grid.innerHTML = '';
+      area.classList.remove('has-img');
+      titleEl.textContent = 'Выбрать скриншоты заданий';
+      subEl.textContent = 'Можно выбрать сразу несколько фото — каждое станет отдельной задачей';
+      saveBtn.textContent = 'Сохранить в базу';
+      return;
+    }
+
+    area.classList.add('has-img');
+    titleEl.textContent = `Выбрано файлов: ${selectedTaskImages.length}`;
+    subEl.textContent = 'Нажмите сюда, чтобы добавить ещё скриншоты';
+    saveBtn.textContent = selectedTaskImages.length > 1
+      ? `Сохранить как ${selectedTaskImages.length} отдельных задач`
+      : 'Сохранить в базу';
+
+    grid.style.display = 'grid';
+    grid.innerHTML = selectedTaskImages.map((item, idx) => `
+      <div class="preview-thumb">
+        <img src="${item.previewUrl}" alt="Задача ${idx + 1}" />
+        <span class="preview-thumb-num">Задача ${idx + 1}</span>
+        <button type="button" class="preview-remove-btn" onclick="removeSelectedImage(${idx})" title="Убрать">×</button>
+      </div>
+    `).join('');
   }
 
   function handleSolutionFileSelect(event) {
@@ -1087,31 +1204,22 @@
     const exam_number = topicsMap ? Number(document.getElementById('taskNum').value) : null;
     const topic = document.getElementById('taskTopic').value.trim() || (topicsMap ? topicsMap[exam_number] : 'Без темы');
     const answer = document.getElementById('taskAnswer').value.trim();
-    let note = document.getElementById('taskNote').value.trim();
+    let baseNote = document.getElementById('taskNote').value.trim();
 
-    if (!compressedBlob && !note && !solutionFileObj) {
-      showToast('Добавьте скриншот, текст или файл решения');
+    if (selectedTaskImages.length === 0 && !baseNote && !solutionFileObj) {
+      showToast('Добавьте хотя бы один скриншот или текст задачи');
       return;
     }
 
     const btn = document.getElementById('saveBtn');
-    btn.disabled = true; btn.textContent = 'Загрузка...';
+    btn.disabled = true;
+
     try {
       const uid = sessionData.user.id;
-      let image_url = null;
 
-      if (compressedBlob) {
-        const fileName = `${uid}/${Date.now()}.jpg`;
-        const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${fileName}`, {
-          method: 'POST',
-          headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${sessionData.access_token}`, 'Content-Type': 'image/jpeg' },
-          body: compressedBlob
-        });
-        if (!upRes.ok) throw new Error('Ошибка загрузки скриншота');
-        image_url = `${SUPABASE_URL}/storage/v1/object/public/task-images/${fileName}`;
-      }
-
+      // Если прикреплён файл решения, загружаем его один раз
       if (solutionFileObj) {
+        btn.textContent = 'Загрузка файла решения...';
         const ext = solutionFileObj.name.split('.').pop() || 'bin';
         const solName = `${uid}/sol_${Date.now()}.${ext}`;
         const solRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${solName}`, {
@@ -1125,20 +1233,62 @@
         });
         if (!solRes.ok) throw new Error('Ошибка загрузки файла решения');
         const solUrl = `${SUPABASE_URL}/storage/v1/object/public/task-images/${solName}`;
-        note = note ? `${note}\n[Файл решения]: ${solUrl}` : `[Файл решения]: ${solUrl}`;
+        baseNote = baseNote ? `${baseNote}\n[Файл решения]: ${solUrl}` : `[Файл решения]: ${solUrl}`;
       }
 
-      await sbFetch('/rest/v1/tasks', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-        body: JSON.stringify({ owner_id: uid, origin_author_id: uid, category, exam_number, topic, difficulty: 'Стандарт', answer, note, image_url })
-      });
+      // Если скриншотов нет (только текстовая задача)
+      if (selectedTaskImages.length === 0) {
+        btn.textContent = 'Сохранение...';
+        await sbFetch('/rest/v1/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({
+            owner_id: uid, origin_author_id: uid, category, exam_number,
+            topic, difficulty: 'Стандарт', answer, note: baseNote, image_url: null
+          })
+        });
+      } else {
+        // Сохраняем каждый выбранный скриншот как отдельную задачу
+        const total = selectedTaskImages.length;
+        for (let i = 0; i < total; i++) {
+          btn.textContent = total > 1 ? `Сохранение ${i + 1} из ${total}...` : 'Загрузка...';
+          const item = selectedTaskImages[i];
+          const fileName = `${uid}/${Date.now()}_${i}.jpg`;
 
-      compressedBlob = null;
+          const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${fileName}`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${sessionData.access_token}`,
+              'Content-Type': 'image/jpeg'
+            },
+            body: item.blob
+          });
+          if (!upRes.ok) throw new Error(`Ошибка загрузки фото №${i + 1}`);
+          const image_url = `${SUPABASE_URL}/storage/v1/object/public/task-images/${fileName}`;
+
+          await sbFetch('/rest/v1/tasks', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify({
+              owner_id: uid,
+              origin_author_id: uid,
+              category,
+              exam_number,
+              topic,
+              difficulty: 'Стандарт',
+              answer: total === 1 ? answer : (answer ? `${answer} (${i + 1})` : ''),
+              note: baseNote,
+              image_url
+            })
+          });
+        }
+      }
+
+      const addedCount = selectedTaskImages.length || 1;
+      selectedTaskImages = [];
       solutionFileObj = null;
-      document.getElementById('previewImg').style.display = 'none';
-      document.getElementById('uploadPlaceholder').style.display = 'flex';
-      document.getElementById('uploadArea').classList.remove('has-img');
+      renderMultiPreview();
       document.getElementById('taskTopic').value = '';
       document.getElementById('taskAnswer').value = '';
       document.getElementById('taskNote').value = '';
@@ -1147,14 +1297,20 @@
       document.getElementById('btnAttachSolution').classList.remove('attached');
       document.getElementById('solutionAttachLabel').textContent = 'Прикрепить фото или файл решения';
 
-      showToast('Сохранено!');
+      showToast(addedCount > 1 ? `Добавлено задач: ${addedCount}` : 'Задача сохранена!');
       await loadUserTasks();
       switchTab('list');
       const folder = folders.find(f => f.id === category);
       if (folder && topicsMap) openExamNumberTasks(folder, exam_number);
       else if (folder) openFolderTasks(folder);
-    } catch (e) { showToast('Ошибка: ' + e.message); }
-    finally { btn.disabled = false; btn.textContent = 'Сохранить в базу'; }
+    } catch (e) {
+      showToast('Ошибка: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = selectedTaskImages.length > 1
+        ? `Сохранить как ${selectedTaskImages.length} отдельных задач`
+        : 'Сохранить в базу';
+    }
   }
 
   async function deleteTask(id) {
@@ -1285,12 +1441,10 @@
     document.getElementById('authForm').onsubmit = submitAuth;
     document.getElementById('authSwitchLink').onclick = () => switchAuthMode(authMode === 'login' ? 'signup' : 'login');
 
-    // Модалка решения
     const solModal = document.getElementById('solutionViewModal');
     document.getElementById('btnCloseSolModal').onclick = () => solModal.classList.remove('open');
     solModal.onclick = (e) => { if (e.target === solModal) solModal.classList.remove('open'); };
 
-    // Модалка новой папки
     const modal = document.getElementById('newFolderModal');
     document.getElementById('btnOpenNewFolder').onclick = () => {
       document.getElementById('newFolderTitle').value = '';
