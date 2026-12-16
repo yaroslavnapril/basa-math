@@ -130,7 +130,7 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto;
+      width: 100%; max-width: 420px; max-height: 86vh; overflow-y: auto;
       background: #131A26; border: 1px solid rgba(255,255,255,0.16);
       border-radius: 24px; padding: 20px;
     }
@@ -169,21 +169,81 @@
     }
     textarea { min-height: 76px; resize: vertical; }
 
+    /* Группы подтем и разделительные линии между блоками */
+    .topic-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 2px 10px;
+    }
+    .topic-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      letter-spacing: 0.1px;
+    }
+    .topic-group-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.07);
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .topic-divider {
+      height: 1px;
+      width: 100%;
+      margin: 20px 0 18px;
+      background: linear-gradient(90deg, rgba(40,133,116,0.12), rgba(73,182,162,0.5), rgba(40,133,116,0.12));
+      border: none;
+    }
+
     /* Карточка задачи */
     .card {
       width: 100%; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px; margin-bottom: 14px; overflow: hidden;
+      border-radius: 18px; padding: 14px; margin-bottom: 12px; overflow: hidden;
     }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .tag-num { background: var(--emerald); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; flex-shrink: 0; }
     .tag-topic { color: var(--text-muted); font-size: 12.5px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-img-wrap { width: 100%; background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
     .card-img-wrap img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: contain; }
+
+    /* Блок прикреплённого файла задания (PDF / DOC / др.) */
+    .task-file-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 11px 13px; margin-bottom: 10px; text-decoration: none; color: #fff;
+    }
+    .task-file-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .task-file-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(40,133,116,0.22);
+      color: #5eead4; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .task-file-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-file-sub { font-size: 11px; color: var(--text-muted); }
+
+    /* Блок ответа + кнопка редактирования/добавления ответа */
     .card-answer {
       background: rgba(255,255,255,0.07); padding: 9px 12px; border-radius: 10px;
-      font-size: 13.5px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px;
+      font-size: 13.5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
       word-break: break-word;
     }
+    .ans-edit-icon {
+      background: rgba(255,255,255,0.08); border: none; color: #94a3b8;
+      width: 28px; height: 28px; border-radius: 8px; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .ans-edit-icon svg { width: 14px; height: 14px; }
+
+    .add-ans-btn {
+      width: 100%; padding: 9px 12px; margin-bottom: 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: #cbd5e1; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .add-ans-btn:active { background: rgba(255, 255, 255, 0.09); }
 
     /* Кнопка "Открыть решение" */
     .open-sol-btn {
@@ -201,7 +261,7 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       min-width: 0;
     }
-    .btn svg, .open-sol-btn svg, .attach-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn svg, .open-sol-btn svg, .attach-btn svg, .add-ans-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn-primary { background: linear-gradient(90deg, var(--emerald-bright), var(--emerald)); color: #fff; }
     .btn-secondary { background: rgba(255,255,255,0.09); color: #fff; border: 1px solid var(--border); }
     .btn-selected { background: var(--emerald-bright); color: #fff; }
@@ -211,7 +271,7 @@
     .form-group { margin-bottom: 14px; width: 100%; }
     label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
 
-    /* Зона мультизагрузки скриншотов */
+    /* Зона мультизагрузки скриншотов и файлов */
     .upload-area {
       border: 1.5px dashed rgba(255,255,255,0.22); background: var(--surface); border-radius: 18px;
       padding: 22px 16px; text-align: center; cursor: pointer; margin-bottom: 12px;
@@ -223,7 +283,6 @@
       color: #34D399; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
     }
 
-    /* Лента превью нескольких выбранных скриншотов */
     .multi-preview-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -236,42 +295,50 @@
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
-      background: #fff;
+      background: #141C29;
       border: 1px solid var(--border);
-    }
-    .preview-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .preview-thumb-num {
-      position: absolute;
-      bottom: 5px;
-      left: 5px;
-      background: rgba(11, 18, 28, 0.85);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-    .preview-remove-btn {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 22px;
-      height: 22px;
-      border-radius: 99px;
-      border: none;
-      background: rgba(239, 68, 68, 0.92);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+    }
+    .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-file-tile {
+      padding: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+    .preview-file-ext {
+      background: rgba(40,133,116,0.25);
+      color: #5eead4;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .preview-file-name {
+      font-size: 10px;
+      color: #cbd5e1;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+    .preview-thumb-num {
+      position: absolute; bottom: 5px; left: 5px; background: rgba(11, 18, 28, 0.85);
+      color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+    }
+    .preview-remove-btn {
+      position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 99px;
+      border: none; background: rgba(239, 68, 68, 0.92); color: #fff; font-size: 13px;
+      font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
     .attach-btn {
@@ -482,20 +549,19 @@
       <div id="sheetContainer"></div>
     </div>
 
-    <!-- 3. ДОБАВИТЬ ЗАДАЧИ (мультивыбор файлов) -->
+    <!-- 3. ДОБАВИТЬ ЗАДАЧИ (скриншоты + любые файлы) -->
     <div id="view-add" class="view">
       <div class="upload-area" id="uploadArea">
         <div id="uploadPlaceholder" style="display:flex; flex-direction:column; align-items:center;">
           <div class="upload-icon-circle">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           </div>
-          <div style="font-weight:600; font-size:14.5px; margin-bottom:4px;" id="uploadTitleText">Выбрать скриншоты заданий</div>
-          <div style="font-size:12px; color:var(--text-muted);" id="uploadSubText">Можно выбрать сразу несколько фото — каждое станет отдельной задачей</div>
+          <div style="font-weight:600; font-size:14.5px; margin-bottom:4px;" id="uploadTitleText">Выбрать скриншоты или файлы заданий</div>
+          <div style="font-size:12px; color:var(--text-muted);" id="uploadSubText">Фото, PDF или документы — каждый файл станет отдельной задачей</div>
         </div>
       </div>
-      <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
+      <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" multiple style="display:none;" />
 
-      <!-- Превью выбранных скриншотов -->
       <div id="multiPreviewGrid" class="multi-preview-grid" style="display:none;"></div>
 
       <div class="form-group">
@@ -521,7 +587,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
           <span id="solutionAttachLabel">Прикрепить фото или файл решения</span>
         </button>
-        <input type="file" id="solutionFileInput" accept="image/*,.pdf,.doc,.docx" style="display:none;" />
+        <input type="file" id="solutionFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" style="display:none;" />
       </div>
 
       <button type="button" class="btn btn-primary" style="width:100%;" id="saveBtn">Сохранить в базу</button>
@@ -571,6 +637,35 @@
         </button>
       </div>
       <div id="solModalBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ ОТВЕТА (текст + фото/файл) -->
+  <div class="modal-overlay" id="editAnswerModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="editAnsModalTitle">Добавить ответ</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseEditAnsModal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label>Краткий ответ</label>
+        <input type="text" id="editAnswerInput" class="app-input" placeholder="Например: 14,5 или а) п/3 + 2пk" />
+      </div>
+      <div class="form-group">
+        <label>Текст решения или пояснение</label>
+        <textarea id="editNoteInput" placeholder="Ход решения, формулы, подсказка..."></textarea>
+        <button type="button" class="attach-btn" id="btnEditAttachSolution">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span id="editSolutionAttachLabel">Прикрепить фото или файл решения</span>
+        </button>
+        <input type="file" id="editSolutionFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" style="display:none;" />
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary" id="btnCancelEditAns">Отмена</button>
+        <button type="button" class="btn btn-primary" id="btnSaveEditedAns">Сохранить</button>
+      </div>
     </div>
   </div>
 
@@ -635,6 +730,7 @@
     eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
     plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
     check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
     folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
     bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
     doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
@@ -694,10 +790,27 @@
   try { selectedIds = JSON.parse(localStorage.getItem('ege_sheet') || '[]'); } catch(e) {}
   let currentViewContext = { type: 'home', folderId: null, num: null };
 
-  // Массив выбранных скриншотов для пакетной загрузки: [{ blob, previewUrl, name }]
-  let selectedTaskImages = [];
+  // Массив выбранных файлов заданий: [{ isImage, blob, previewUrl, name, ext, contentType }]
+  let selectedTaskItems = [];
   let solutionFileObj = null;
+  let editSolutionFileObj = null;
   let showAnswersInSheet = false;
+  let editingAnswerTaskId = null;
+
+  function isImageUrl(url) {
+    return /\.(jpg|jpeg|png|webp|gif|bmp|heic)(\?|$)/i.test(url || '');
+  }
+
+  function getFileNameFromUrl(url) {
+    if (!url) return 'Файл';
+    try {
+      const clean = url.split('?')[0];
+      const raw = decodeURIComponent(clean.substring(clean.lastIndexOf('/') + 1));
+      return raw.replace(/^(task_|sol_)?\d+(_\d+)?_?/, '') || raw;
+    } catch (e) {
+      return 'Прикреплённый файл';
+    }
+  }
 
   async function refreshSessionToken() {
     if (!sessionData?.refresh_token) return false;
@@ -770,11 +883,10 @@
 
     let html = '';
     if (fileUrl) {
-      const isImage = /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(fileUrl);
-      if (isImage) {
+      if (isImageUrl(fileUrl)) {
         html += `<div class="card-img-wrap" style="margin-bottom:12px;"><img src="${escapeHtml(fileUrl)}" alt="Решение" /></div>`;
       } else {
-        html += `<a href="${escapeHtml(fileUrl)}" target="_blank" class="btn btn-primary" style="width:100%; margin-bottom:12px; text-decoration:none;">${ICONS.doc}<span>Открыть прикреплённый файл</span></a>`;
+        html += `<a href="${escapeHtml(fileUrl)}" target="_blank" class="btn btn-primary" style="width:100%; margin-bottom:12px; text-decoration:none;">${ICONS.doc}<span>Открыть файл решения</span></a>`;
       }
     }
     if (text) {
@@ -789,6 +901,109 @@
 
     body.innerHTML = html;
     modal.classList.add('open');
+  }
+
+  // Открыть модалку добавления / редактирования ответа (текст + фото/файл)
+  function openEditAnswerModal(taskId) {
+    const t = tasks.find(x => x.id === taskId);
+    if (!t) return;
+    editingAnswerTaskId = taskId;
+    editSolutionFileObj = null;
+    document.getElementById('editSolutionFileInput').value = '';
+
+    const { text, fileUrl } = parseSolutionData(t.note);
+    document.getElementById('editAnsModalTitle').textContent = (t.answer || text || fileUrl) ? 'Ответ и решение' : 'Добавить ответ';
+    document.getElementById('editAnswerInput').value = t.answer || '';
+    document.getElementById('editNoteInput').value = text || '';
+
+    const attachBtn = document.getElementById('btnEditAttachSolution');
+    const attachLabel = document.getElementById('editSolutionAttachLabel');
+    if (fileUrl) {
+      attachBtn.classList.add('attached');
+      attachLabel.textContent = 'Файл решения прикреплён (нажмите, чтобы заменить)';
+    } else {
+      attachBtn.classList.remove('attached');
+      attachLabel.textContent = 'Прикрепить фото или файл решения';
+    }
+
+    document.getElementById('editAnswerModal').classList.add('open');
+  }
+
+  function handleEditSolutionFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    editSolutionFileObj = file;
+    const btn = document.getElementById('btnEditAttachSolution');
+    btn.classList.add('attached');
+    document.getElementById('editSolutionAttachLabel').textContent = `Выбран: ${file.name}`;
+  }
+
+  async function saveEditedAnswer() {
+    if (!editingAnswerTaskId) return;
+    const t = tasks.find(x => x.id === editingAnswerTaskId);
+    if (!t) return;
+
+    const newAnswer = document.getElementById('editAnswerInput').value.trim();
+    const newNoteText = document.getElementById('editNoteInput').value.trim();
+    let { fileUrl } = parseSolutionData(t.note);
+
+    const btn = document.getElementById('btnSaveEditedAns');
+    btn.disabled = true;
+    btn.textContent = 'Сохранение...';
+
+    try {
+      const uid = sessionData.user.id;
+
+      // Если пользователь прикрепил новое фото или файл решения — загружаем в Supabase
+      if (editSolutionFileObj) {
+        const ext = (editSolutionFileObj.name.split('.').pop() || 'bin').toLowerCase();
+        const solName = `${uid}/sol_${Date.now()}.${ext}`;
+        let uploadBody = editSolutionFileObj;
+        let contentType = editSolutionFileObj.type || 'application/octet-stream';
+
+        if (editSolutionFileObj.type.startsWith('image/')) {
+          const compressed = await compressImageFile(editSolutionFileObj);
+          uploadBody = compressed.blob;
+          contentType = 'image/jpeg';
+        }
+
+        const solRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${solName}`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${sessionData.access_token}`,
+            'Content-Type': contentType
+          },
+          body: uploadBody
+        });
+        if (!solRes.ok) throw new Error('Ошибка загрузки файла решения');
+        fileUrl = `${SUPABASE_URL}/storage/v1/object/public/task-images/${solName}`;
+      }
+
+      let combinedNote = newNoteText;
+      if (fileUrl) {
+        combinedNote = combinedNote ? `${combinedNote}\n[Файл решения]: ${fileUrl}` : `[Файл решения]: ${fileUrl}`;
+      }
+
+      await sbFetch(`/rest/v1/tasks?id=eq.${editingAnswerTaskId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ answer: newAnswer, note: combinedNote })
+      });
+
+      t.answer = newAnswer;
+      t.note = combinedNote;
+      document.getElementById('editAnswerModal').classList.remove('open');
+      editingAnswerTaskId = null;
+      editSolutionFileObj = null;
+      rerenderCurrentView();
+      showToast('Ответ сохранён!');
+    } catch (e) {
+      showToast('Ошибка: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Сохранить';
+    }
   }
 
   function saveFoldersState() {
@@ -881,7 +1096,6 @@
     await loadUserTasks();
   }
 
-  // Переключение вкладок с обязательным возвратом на начальную страницу раздела
   function switchTab(tabId) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + tabId).classList.add('active');
@@ -1026,43 +1240,100 @@
     renderTaskCards(tasks.filter(t => (t.topic && t.topic.toLowerCase().includes(query)) || (t.note && t.note.toLowerCase().includes(query)) || (t.answer && t.answer.toLowerCase().includes(query))), resBox);
   }
 
+  function buildTaskCardElement(t) {
+    const inSheet = selectedIds.includes(t.id);
+    const folder = folders.find(f => f.id === t.category);
+    const badgeLabel = t.exam_number ? `№${t.exam_number}` : (folder ? folder.title : 'Задача');
+    const { text: solText, fileUrl: solFileUrl } = parseSolutionData(t.note);
+    const hasSolution = Boolean(solText || solFileUrl);
+
+    let mediaHtml = '';
+    if (t.image_url) {
+      if (isImageUrl(t.image_url)) {
+        mediaHtml = `<div class="card-img-wrap"><img src="${escapeHtml(t.image_url)}" loading="lazy" /></div>`;
+      } else {
+        const fName = getFileNameFromUrl(t.image_url);
+        mediaHtml = `
+          <a href="${escapeHtml(t.image_url)}" target="_blank" class="task-file-box">
+            <div class="task-file-left">
+              <div class="task-file-icon">${ICONS.doc}</div>
+              <div style="min-width:0;">
+                <div class="task-file-name">${escapeHtml(fName)}</div>
+                <div class="task-file-sub">Файл задания • Нажмите, чтобы открыть</div>
+              </div>
+            </div>
+            <span style="color:#5eead4; font-size:16px;">↗</span>
+          </a>`;
+      }
+    }
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="tag-num">${escapeHtml(badgeLabel)}</span>
+        <span class="tag-topic">${escapeHtml(t.topic)}</span>
+      </div>
+      ${mediaHtml}
+      ${hasSolution ? `<button type="button" class="open-sol-btn" onclick="openSolutionModal('${t.id}')">${ICONS.eye}<span>Открыть решение</span></button>` : ''}
+      ${t.answer
+        ? `<div class="card-answer">
+             <div><span>Ответ: </span><strong>${escapeHtml(t.answer)}</strong></div>
+             <button type="button" class="ans-edit-icon" onclick="openEditAnswerModal('${t.id}')" title="Изменить ответ или решение">${ICONS.edit}</button>
+           </div>`
+        : `<button type="button" class="add-ans-btn" onclick="openEditAnswerModal('${t.id}')">${ICONS.plus}<span>Добавить ответ</span></button>`
+      }
+      <div class="card-actions">
+        <button type="button" class="btn btn-sm ${inSheet ? 'btn-selected' : 'btn-secondary'}" onclick="toggleSelect('${t.id}')">
+          ${inSheet ? ICONS.check : ICONS.plus}
+          <span>${inSheet ? 'В уроке' : 'В урок'}</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="shareTask('${t.id}')">
+          ${ICONS.share}
+          <span>Отправить</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')" title="Удалить">
+          ${ICONS.trash}
+        </button>
+      </div>`;
+    return card;
+  }
+
   function renderTaskCards(list, container) {
     if (list.length === 0) {
       container.innerHTML = `<div class="empty-state">${ICONS.folder}<div>В этом разделе пока нет задач</div></div>`;
       return;
     }
     container.innerHTML = '';
-    list.forEach(t => {
-      const inSheet = selectedIds.includes(t.id);
-      const folder = folders.find(f => f.id === t.category);
-      const badgeLabel = t.exam_number ? `№${t.exam_number}` : (folder ? folder.title : 'Задача');
-      const { text: solText, fileUrl: solFileUrl } = parseSolutionData(t.note);
-      const hasSolution = Boolean(solText || solFileUrl);
 
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="card-header">
-          <span class="tag-num">${escapeHtml(badgeLabel)}</span>
-          <span class="tag-topic">${escapeHtml(t.topic)}</span>
-        </div>
-        ${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" loading="lazy" /></div>` : ''}
-        ${hasSolution ? `<button type="button" class="open-sol-btn" onclick="openSolutionModal('${t.id}')">${ICONS.eye}<span>Открыть решение</span></button>` : ''}
-        ${t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}
-        <div class="card-actions">
-          <button type="button" class="btn btn-sm ${inSheet ? 'btn-selected' : 'btn-secondary'}" onclick="toggleSelect('${t.id}')">
-            ${inSheet ? ICONS.check : ICONS.plus}
-            <span>${inSheet ? 'В уроке' : 'В урок'}</span>
-          </button>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="shareTask('${t.id}')">
-            ${ICONS.share}
-            <span>Отправить</span>
-          </button>
-          <button type="button" class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')" title="Удалить">
-            ${ICONS.trash}
-          </button>
-        </div>`;
-      container.appendChild(card);
+    const groupsMap = new Map();
+    list.forEach(t => {
+      const topicKey = (t.topic && t.topic.trim()) ? t.topic.trim() : 'Без подтемы';
+      if (!groupsMap.has(topicKey)) groupsMap.set(topicKey, []);
+      groupsMap.get(topicKey).push(t);
+    });
+
+    const groupEntries = Array.from(groupsMap.entries());
+    groupEntries.forEach(([topicName, groupTasks], groupIndex) => {
+      if (groupEntries.length > 1) {
+        const header = document.createElement('div');
+        header.className = 'topic-group-header';
+        header.innerHTML = `
+          <span class="topic-group-title">${escapeHtml(topicName)}</span>
+          <span class="topic-group-count">${groupTasks.length}</span>
+        `;
+        container.appendChild(header);
+      }
+
+      groupTasks.forEach(t => {
+        container.appendChild(buildTaskCardElement(t));
+      });
+
+      if (groupIndex < groupEntries.length - 1) {
+        const divider = document.createElement('hr');
+        divider.className = 'topic-divider';
+        container.appendChild(divider);
+      }
     });
   }
 
@@ -1108,7 +1379,6 @@
     });
   }
 
-  // Сжатие одного изображения в Blob и DataURL
   function compressImageFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -1124,8 +1394,18 @@
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           const previewUrl = canvas.toDataURL('image/jpeg', 0.85);
           canvas.toBlob(blob => {
-            if (blob) resolve({ blob, previewUrl, name: file.name });
-            else reject(new Error('Не удалось сжать изображение'));
+            if (blob) {
+              resolve({
+                isImage: true,
+                blob,
+                previewUrl,
+                name: file.name,
+                ext: 'jpg',
+                contentType: 'image/jpeg'
+              });
+            } else {
+              reject(new Error('Не удалось сжать изображение'));
+            }
           }, 'image/jpeg', 0.85);
         };
         img.onerror = () => reject(new Error('Ошибка чтения изображения'));
@@ -1136,22 +1416,35 @@
     });
   }
 
-  async function handleImageSelect(event) {
+  // Поддержка выбора как скриншотов, так и любых документов (PDF, DOCX и др.)
+  async function handleFileSelect(event) {
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
 
     for (const file of files) {
-      try {
-        const item = await compressImageFile(file);
-        selectedTaskImages.push(item);
-      } catch (e) {}
+      if (file.type && file.type.startsWith('image/')) {
+        try {
+          const item = await compressImageFile(file);
+          selectedTaskItems.push(item);
+        } catch (e) {}
+      } else {
+        const ext = (file.name.split('.').pop() || 'file').toLowerCase();
+        selectedTaskItems.push({
+          isImage: false,
+          blob: file,
+          previewUrl: null,
+          name: file.name,
+          ext,
+          contentType: file.type || 'application/octet-stream'
+        });
+      }
     }
     event.target.value = '';
     renderMultiPreview();
   }
 
-  function removeSelectedImage(index) {
-    selectedTaskImages.splice(index, 1);
+  function removeSelectedItem(index) {
+    selectedTaskItems.splice(index, 1);
     renderMultiPreview();
   }
 
@@ -1162,29 +1455,35 @@
     const subEl = document.getElementById('uploadSubText');
     const saveBtn = document.getElementById('saveBtn');
 
-    if (selectedTaskImages.length === 0) {
+    if (selectedTaskItems.length === 0) {
       grid.style.display = 'none';
       grid.innerHTML = '';
       area.classList.remove('has-img');
-      titleEl.textContent = 'Выбрать скриншоты заданий';
-      subEl.textContent = 'Можно выбрать сразу несколько фото — каждое станет отдельной задачей';
+      titleEl.textContent = 'Выбрать скриншоты или файлы заданий';
+      subEl.textContent = 'Фото, PDF или документы — каждый файл станет отдельной задачей';
       saveBtn.textContent = 'Сохранить в базу';
       return;
     }
 
     area.classList.add('has-img');
-    titleEl.textContent = `Выбрано файлов: ${selectedTaskImages.length}`;
-    subEl.textContent = 'Нажмите сюда, чтобы добавить ещё скриншоты';
-    saveBtn.textContent = selectedTaskImages.length > 1
-      ? `Сохранить как ${selectedTaskImages.length} отдельных задач`
+    titleEl.textContent = `Выбрано файлов: ${selectedTaskItems.length}`;
+    subEl.textContent = 'Нажмите сюда, чтобы добавить ещё фото или документы';
+    saveBtn.textContent = selectedTaskItems.length > 1
+      ? `Сохранить как ${selectedTaskItems.length} отдельных задач`
       : 'Сохранить в базу';
 
     grid.style.display = 'grid';
-    grid.innerHTML = selectedTaskImages.map((item, idx) => `
+    grid.innerHTML = selectedTaskItems.map((item, idx) => `
       <div class="preview-thumb">
-        <img src="${item.previewUrl}" alt="Задача ${idx + 1}" />
-        <span class="preview-thumb-num">Задача ${idx + 1}</span>
-        <button type="button" class="preview-remove-btn" onclick="removeSelectedImage(${idx})" title="Убрать">×</button>
+        ${item.isImage
+          ? `<img src="${item.previewUrl}" alt="Задача ${idx + 1}" />`
+          : `<div class="preview-file-tile">
+               <span class="preview-file-ext">${escapeHtml(item.ext)}</span>
+               <span class="preview-file-name">${escapeHtml(item.name)}</span>
+             </div>`
+        }
+        <span class="preview-thumb-num">№${idx + 1}</span>
+        <button type="button" class="preview-remove-btn" onclick="removeSelectedItem(${idx})" title="Убрать">×</button>
       </div>
     `).join('');
   }
@@ -1206,8 +1505,8 @@
     const answer = document.getElementById('taskAnswer').value.trim();
     let baseNote = document.getElementById('taskNote').value.trim();
 
-    if (selectedTaskImages.length === 0 && !baseNote && !solutionFileObj) {
-      showToast('Добавьте хотя бы один скриншот или текст задачи');
+    if (selectedTaskItems.length === 0 && !baseNote && !solutionFileObj) {
+      showToast('Добавьте хотя бы один скриншот, файл или текст задачи');
       return;
     }
 
@@ -1217,27 +1516,34 @@
     try {
       const uid = sessionData.user.id;
 
-      // Если прикреплён файл решения, загружаем его один раз
       if (solutionFileObj) {
         btn.textContent = 'Загрузка файла решения...';
-        const ext = solutionFileObj.name.split('.').pop() || 'bin';
+        const ext = (solutionFileObj.name.split('.').pop() || 'bin').toLowerCase();
         const solName = `${uid}/sol_${Date.now()}.${ext}`;
+        let solBody = solutionFileObj;
+        let solType = solutionFileObj.type || 'application/octet-stream';
+
+        if (solutionFileObj.type && solutionFileObj.type.startsWith('image/')) {
+          const compressed = await compressImageFile(solutionFileObj);
+          solBody = compressed.blob;
+          solType = 'image/jpeg';
+        }
+
         const solRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${solName}`, {
           method: 'POST',
           headers: {
             'apikey': SUPABASE_KEY,
             'Authorization': `Bearer ${sessionData.access_token}`,
-            'Content-Type': solutionFileObj.type || 'application/octet-stream'
+            'Content-Type': solType
           },
-          body: solutionFileObj
+          body: solBody
         });
         if (!solRes.ok) throw new Error('Ошибка загрузки файла решения');
         const solUrl = `${SUPABASE_URL}/storage/v1/object/public/task-images/${solName}`;
         baseNote = baseNote ? `${baseNote}\n[Файл решения]: ${solUrl}` : `[Файл решения]: ${solUrl}`;
       }
 
-      // Если скриншотов нет (только текстовая задача)
-      if (selectedTaskImages.length === 0) {
+      if (selectedTaskItems.length === 0) {
         btn.textContent = 'Сохранение...';
         await sbFetch('/rest/v1/tasks', {
           method: 'POST',
@@ -1248,24 +1554,24 @@
           })
         });
       } else {
-        // Сохраняем каждый выбранный скриншот как отдельную задачу
-        const total = selectedTaskImages.length;
+        const total = selectedTaskItems.length;
         for (let i = 0; i < total; i++) {
           btn.textContent = total > 1 ? `Сохранение ${i + 1} из ${total}...` : 'Загрузка...';
-          const item = selectedTaskImages[i];
-          const fileName = `${uid}/${Date.now()}_${i}.jpg`;
+          const item = selectedTaskItems[i];
+          const safeOriginal = item.isImage ? '' : '_' + item.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const fileName = `${uid}/task_${Date.now()}_${i}${safeOriginal}.${item.ext}`;
 
           const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/task-images/${fileName}`, {
             method: 'POST',
             headers: {
               'apikey': SUPABASE_KEY,
               'Authorization': `Bearer ${sessionData.access_token}`,
-              'Content-Type': 'image/jpeg'
+              'Content-Type': item.contentType
             },
             body: item.blob
           });
-          if (!upRes.ok) throw new Error(`Ошибка загрузки фото №${i + 1}`);
-          const image_url = `${SUPABASE_URL}/storage/v1/object/public/task-images/${fileName}`;
+          if (!upRes.ok) throw new Error(`Ошибка загрузки файла №${i + 1}`);
+          const file_url = `${SUPABASE_URL}/storage/v1/object/public/task-images/${fileName}`;
 
           await sbFetch('/rest/v1/tasks', {
             method: 'POST',
@@ -1279,14 +1585,14 @@
               difficulty: 'Стандарт',
               answer: total === 1 ? answer : (answer ? `${answer} (${i + 1})` : ''),
               note: baseNote,
-              image_url
+              image_url: file_url
             })
           });
         }
       }
 
-      const addedCount = selectedTaskImages.length || 1;
-      selectedTaskImages = [];
+      const addedCount = selectedTaskItems.length || 1;
+      selectedTaskItems = [];
       solutionFileObj = null;
       renderMultiPreview();
       document.getElementById('taskTopic').value = '';
@@ -1307,8 +1613,8 @@
       showToast('Ошибка: ' + e.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = selectedTaskImages.length > 1
-        ? `Сохранить как ${selectedTaskImages.length} отдельных задач`
+      btn.textContent = selectedTaskItems.length > 1
+        ? `Сохранить как ${selectedTaskItems.length} отдельных задач`
         : 'Сохранить в базу';
     }
   }
@@ -1408,7 +1714,13 @@
     }
     c.innerHTML = list.map((t, i) => {
       const { text: cleanNote } = parseSolutionData(t.note);
-      return `<div class="card sheet-item"><div style="font-weight:700;margin-bottom:8px;">Задача ${i+1}</div>${t.image_url ? `<div class="card-img-wrap"><img src="${t.image_url}" /></div>` : ''}${cleanNote ? `<div style="font-size:13.5px;margin-bottom:10px;line-height:1.45;">${escapeHtml(cleanNote)}</div>` : ''}${showAnswersInSheet && t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}</div>`;
+      let media = '';
+      if (t.image_url) {
+        media = isImageUrl(t.image_url)
+          ? `<div class="card-img-wrap"><img src="${escapeHtml(t.image_url)}" /></div>`
+          : `<a href="${escapeHtml(t.image_url)}" target="_blank" class="task-file-box"><div class="task-file-left"><div class="task-file-icon">${ICONS.doc}</div><div class="task-file-name">${escapeHtml(getFileNameFromUrl(t.image_url))}</div></div><span>↗</span></a>`;
+      }
+      return `<div class="card sheet-item"><div style="font-weight:700;margin-bottom:8px;">Задача ${i+1}</div>${media}${cleanNote ? `<div style="font-size:13.5px;margin-bottom:10px;line-height:1.45;">${escapeHtml(cleanNote)}</div>` : ''}${showAnswersInSheet && t.answer ? `<div class="card-answer"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>` : ''}</div>`;
     }).join('');
   }
 
@@ -1445,6 +1757,14 @@
     document.getElementById('btnCloseSolModal').onclick = () => solModal.classList.remove('open');
     solModal.onclick = (e) => { if (e.target === solModal) solModal.classList.remove('open'); };
 
+    const editAnsModal = document.getElementById('editAnswerModal');
+    document.getElementById('btnCloseEditAnsModal').onclick = () => editAnsModal.classList.remove('open');
+    document.getElementById('btnCancelEditAns').onclick = () => editAnsModal.classList.remove('open');
+    document.getElementById('btnEditAttachSolution').onclick = () => document.getElementById('editSolutionFileInput').click();
+    document.getElementById('editSolutionFileInput').onchange = handleEditSolutionFileSelect;
+    document.getElementById('btnSaveEditedAns').onclick = saveEditedAnswer;
+    editAnsModal.onclick = (e) => { if (e.target === editAnsModal) editAnsModal.classList.remove('open'); };
+
     const modal = document.getElementById('newFolderModal');
     document.getElementById('btnOpenNewFolder').onclick = () => {
       document.getElementById('newFolderTitle').value = '';
@@ -1471,7 +1791,7 @@
 
     document.getElementById('searchInput').oninput = handleGlobalSearch;
     document.getElementById('uploadArea').onclick = () => document.getElementById('fileInput').click();
-    document.getElementById('fileInput').onchange = handleImageSelect;
+    document.getElementById('fileInput').onchange = handleFileSelect;
     document.getElementById('btnAttachSolution').onclick = () => document.getElementById('solutionFileInput').click();
     document.getElementById('solutionFileInput').onchange = handleSolutionFileSelect;
     document.getElementById('taskCategory').onchange = updateExamNumSelect;
