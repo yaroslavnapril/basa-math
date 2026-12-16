@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
 <div id="toast" class="toast">Готово</div>
 
 <!-- ЭКРАН ВХОДА / РЕГИСТРАЦИИ -->
-<div id="authScreen" class="auth-wrapper">
+<div id="authScreen" class="auth-wrapper" style="display:none;">
   <svg class="papercut-bg" viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice">
     <defs>
       <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -41,7 +41,7 @@
     <path d="M0,0 L85,0 C40,140 135,240 80,380 C25,520 130,640 75,790 C45,860 85,900 55,932 L0,932 Z" fill="#F2F6F5" filter="url(#paperShadow)" />
   </svg>
 
-  <form class="paper-card" id="authForm">
+  <form class="paper-card" id="authForm" method="post" action="#">
     <h1 class="paper-title" id="authHeading">Вход</h1>
 
     <div class="field-block" id="nameFieldWrap" style="display:none;">
@@ -60,7 +60,7 @@
         <span class="input-left-icon">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </span>
-        <input type="email" id="authEmail" name="email" autocomplete="email" class="paper-input" placeholder="tutor@mail.ru" />
+        <input type="email" id="authEmail" name="username" autocomplete="username" class="paper-input" placeholder="tutor@mail.ru" />
       </div>
     </div>
 
@@ -76,7 +76,7 @@
 
     <div class="remember-row" id="rememberRow">
       <div class="custom-check" id="rememberBox">✓</div>
-      <span>Запомнить меня на этом устройстве</span>
+      <span>Не блокировать 10 минут после входа</span>
     </div>
 
     <button type="submit" class="paper-btn" id="authSubmitBtn">Войти в кабинет</button>
@@ -110,34 +110,48 @@
         <div id="foldersContainer"></div>
       </div>
 
-      <div id="level-exam-numbers" style="display:none;">
-        <div class="sub-header">
-          <div class="sub-header-left">
+      <div id="level-exam-numbers" class="swipe-page" style="display:none;">
+        <div class="designer-header">
+          <div class="designer-nav-row">
             <button type="button" class="back-btn" id="btnBackHome">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              <span>Назад</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Папки</span>
             </button>
-            <div class="sub-title" id="examNumbersTitle">Задания</div>
           </div>
+          <h2 class="designer-page-title" id="examNumbersTitle">Задания</h2>
         </div>
         <div id="examNumbersList"></div>
       </div>
 
-      <div id="level-tasks" style="display:none;">
-        <div class="sub-header">
-          <div class="sub-header-left">
+      <div id="level-tasks" class="swipe-page" style="display:none;">
+        <div class="designer-header">
+          <div class="designer-nav-row">
             <button type="button" class="back-btn" id="btnBackTasks">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
               <span>Назад</span>
             </button>
-            <div class="sub-title" id="tasksLevelTitle">Задачи</div>
+            <button type="button" class="reorder-toggle-btn" id="btnToggleReorder" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+              <span id="reorderBtnLabel">Изменить порядок</span>
+            </button>
           </div>
-          <button type="button" class="reorder-toggle-btn" id="btnToggleReorder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
-            <span id="reorderBtnLabel">Изменить</span>
-          </button>
+          <h2 class="designer-page-title" id="tasksLevelTitle">Задачи</h2>
         </div>
         <div id="tasksContainer"></div>
+      </div>
+
+      <!-- Отдельная страница одного задания -->
+      <div id="level-single-task" class="swipe-page" style="display:none;">
+        <div class="designer-header">
+          <div class="designer-nav-row">
+            <button type="button" class="back-btn" id="btnBackSingleTask">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>К списку</span>
+            </button>
+          </div>
+          <h2 class="designer-page-title" id="singleTaskTitle">Задание</h2>
+        </div>
+        <div id="singleTaskContainer"></div>
       </div>
     </div>
 
@@ -215,9 +229,11 @@
       <div id="marketList"></div>
 
       <div id="createPackModal" style="display:none;">
-        <div class="sub-header">
-          <button type="button" class="back-btn" id="btnCloseCreatePack">← Отмена</button>
-          <div class="sub-title">Новый пак</div>
+        <div class="designer-header">
+          <div class="designer-nav-row">
+            <button type="button" class="back-btn" id="btnCloseCreatePack">← Отмена</button>
+          </div>
+          <h2 class="designer-page-title">Новый пак</h2>
         </div>
         <div class="form-group"><label>Название</label><input type="text" id="packTitle" class="app-input" /></div>
         <div class="form-group"><label>Описание</label><textarea id="packDesc"></textarea></div>
@@ -297,19 +313,6 @@
         <button type="button" class="btn btn-secondary" id="btnCancelRenameFile">Отмена</button>
         <button type="button" class="btn btn-primary" id="btnSaveRenameFile">Сохранить</button>
       </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ЗАДАНИЯ (в режиме сортировки) -->
-  <div class="modal-overlay" id="taskPreviewModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="previewModalTitle">Просмотр задания</h3>
-        <button type="button" class="modal-close-btn" id="btnClosePreviewModal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div id="previewModalBody"></div>
     </div>
   </div>
 
@@ -406,6 +409,6 @@
   </div>
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
