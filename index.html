@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
@@ -93,7 +93,6 @@
 <div id="appShell" class="app-shell" style="display:none;">
   <header>
     <h1>База репетитора</h1>
-    <span class="sync-dot" id="syncBadge" title="Данные синхронизированы в облаке">Облако</span>
   </header>
 
   <div class="container">
@@ -301,6 +300,19 @@
     </div>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ЗАДАНИЯ (в режиме сортировки) -->
+  <div class="modal-overlay" id="taskPreviewModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="previewModalTitle">Просмотр задания</h3>
+        <button type="button" class="modal-close-btn" id="btnClosePreviewModal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="previewModalBody"></div>
+    </div>
+  </div>
+
   <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА РЕШЕНИЯ -->
   <div class="modal-overlay" id="solutionViewModal">
     <div class="modal-box">
@@ -394,6 +406,6 @@
   </div>
 </div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
