@@ -1,21 +1,17 @@
 const SUPABASE_URL = 'https://clvqgpnuurdlnrxgnhca.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_YA163G3KP_IrqxkET1pj8Q_bXGiSgon';
 
-// Единый набор контурных SVG-иконок для всех типов материалов:
-// 1) photo — скриншоты/фото
-// 2) doc — файлы (PDF, DOCX, таблицы и т.д.)
-// 3) text — текстовые задания (без файла и картинки)
 const ICONS = {
   photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
   doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
   text: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>`,
   share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`,
-  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
   eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
   edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
-  grip: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>`,
+  grip: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>`,
   folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
   bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`
 };
@@ -69,7 +65,14 @@ let rememberMe = localStorage.getItem('sb_remember') !== 'false';
 let sessionData = null;
 try { sessionData = JSON.parse(localStorage.getItem('sb_session') || 'null'); } catch(e) {}
 let tasks = [];
+
+// Сохранение текущего экрана и открытой папки в памяти, чтобы не слетало при выходе/возврате
+let activeTab = localStorage.getItem('tutor_active_tab') || 'list';
 let currentViewContext = { type: 'home', folderId: null, num: null };
+try {
+  const savedCtx = JSON.parse(localStorage.getItem('tutor_view_ctx') || 'null');
+  if (savedCtx && savedCtx.type) currentViewContext = savedCtx;
+} catch (e) {}
 
 let isReorderMode = false;
 let reorderDraftList = [];
@@ -82,6 +85,11 @@ let editingAnswerTaskId = null;
 
 let activeActionFolderId = null;
 let renameTarget = null;
+
+function saveNavState() {
+  localStorage.setItem('tutor_active_tab', activeTab);
+  localStorage.setItem('tutor_view_ctx', JSON.stringify(currentViewContext));
+}
 
 function isImageUrl(url) {
   return /\.(jpg|jpeg|png|webp|gif|bmp|heic)(\?|$)/i.test(url || '');
@@ -265,6 +273,37 @@ function parseSolutionData(rawNote) {
   return { text, fileUrl };
 }
 
+// Просмотр самого задания (при клике на плашку в режиме сортировки)
+function openTaskPreviewModal(taskId) {
+  const t = tasks.find(x => x.id === taskId);
+  if (!t) return;
+  const { text: solText } = parseSolutionData(t.note);
+  const modal = document.getElementById('taskPreviewModal');
+  const body = document.getElementById('previewModalBody');
+  document.getElementById('previewModalTitle').textContent = t.topic || (t.exam_number ? `Задание №${t.exam_number}` : 'Задание');
+
+  let html = '';
+  if (t.image_url) {
+    if (isImageUrl(t.image_url)) {
+      html += `<div class="card-img-wrap" style="margin-bottom:12px;"><img src="${escapeHtml(t.image_url)}" alt="Задание" /></div>`;
+    } else {
+      html += `<a href="${escapeHtml(t.image_url)}" target="_blank" class="btn btn-primary" style="width:100%; margin-bottom:12px; text-decoration:none;">${ICONS.doc}<span>Открыть файл: ${escapeHtml(getDisplayFileName(t))}</span></a>`;
+    }
+  } else if (solText) {
+    html += `<div style="background:rgba(255,255,255,0.06); padding:12px 14px; border-radius:12px; font-size:14px; line-height:1.5; margin-bottom:12px; white-space:pre-wrap; word-break:break-word;">${escapeHtml(solText)}</div>`;
+  }
+
+  if (t.answer) {
+    html += `<div class="card-answer" style="margin-bottom:0;"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>`;
+  }
+  if (!html) {
+    html = `<div style="color:var(--text-muted); font-size:14px; text-align:center; padding:16px 0;">Нет прикреплённого изображения</div>`;
+  }
+
+  body.innerHTML = html;
+  modal.classList.add('open');
+}
+
 function openSolutionModal(taskId) {
   const t = tasks.find(x => x.id === taskId);
   if (!t) return;
@@ -442,6 +481,7 @@ async function saveRenamedFile() {
 }
 
 function openFolderActionSheet(folder) {
+  window.getSelection()?.removeAllRanges();
   activeActionFolderId = folder.id;
   document.getElementById('actionSheetFolderName').textContent = folder.title;
   document.getElementById('folderActionSheet').classList.add('open');
@@ -562,12 +602,43 @@ async function onUserLoggedIn(session) {
   document.getElementById('profileEmail').textContent = sessionData.user.email;
   updateSheetBadge();
   populateFolderSelect();
-  renderFolders();
-  await loadUserTasks();
+
+  try {
+    const data = await sbFetch(`/rest/v1/tasks?owner_id=eq.${sessionData.user.id}&order=created_at.desc`);
+    tasks = data || [];
+  } catch (e) {}
+
+  // Восстанавливаем именно ту вкладку и тот раздел, где вы находились
+  restoreLastView();
+}
+
+function restoreLastView() {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const targetView = document.getElementById('view-' + activeTab) || document.getElementById('view-list');
+  targetView.classList.add('active');
+
+  document.querySelectorAll('.liquid-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === activeTab);
+  });
+
+  if (activeTab === 'list') {
+    const f = folders.find(x => x.id === currentViewContext.folderId);
+    if (currentViewContext.type === 'exam-list' && f) openExamNumbers(f);
+    else if (currentViewContext.type === 'exam-tasks' && f && currentViewContext.num) openExamNumberTasks(f, currentViewContext.num);
+    else if (currentViewContext.type === 'folder-tasks' && f) openFolderTasks(f);
+    else goHome();
+  } else if (activeTab === 'market') {
+    loadMarket();
+  } else if (activeTab === 'sheet') {
+    renderSheet();
+  } else if (activeTab === 'profile') {
+    document.getElementById('profileTaskCount').textContent = tasks.length;
+  }
 }
 
 function switchTab(tabId) {
   isReorderMode = false;
+  activeTab = tabId;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + tabId).classList.add('active');
   document.querySelectorAll('.liquid-btn').forEach(b => {
@@ -579,6 +650,8 @@ function switchTab(tabId) {
     document.getElementById('globalSearchResults').style.display = 'none';
     document.getElementById('foldersContainer').style.display = 'block';
     goHome();
+  } else {
+    saveNavState();
   }
   if (tabId === 'market') loadMarket();
   if (tabId === 'sheet') renderSheet();
@@ -589,11 +662,12 @@ async function loadUserTasks(showFeedback = false) {
   try {
     const data = await sbFetch(`/rest/v1/tasks?owner_id=eq.${sessionData.user.id}&order=created_at.desc`);
     tasks = data || [];
-    rerenderCurrentView();
+    if (!isReorderMode) rerenderCurrentView();
     if (showFeedback) showToast('Синхронизировано с облаком');
   } catch (e) {}
 }
 
+/* Отрисовка папок: защищённый свайп вправо (иконка корзины) + удержание без выделения текста iOS */
 function renderFolders() {
   const container = document.getElementById('foldersContainer');
   container.innerHTML = '';
@@ -623,6 +697,7 @@ function renderFolders() {
     const trashBtn = wrapper.querySelector('.swipe-trash-btn');
 
     let startX = 0, startY = 0, currentX = 0, isSwiped = false;
+    let isHorizontalSwipe = null;
     let holdTimer = null;
     let longPressTriggered = false;
 
@@ -634,6 +709,7 @@ function renderFolders() {
     card.addEventListener('touchstart', (e) => {
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
+      isHorizontalSwipe = null;
       longPressTriggered = false;
       card.style.transition = 'none';
       card.classList.add('holding');
@@ -641,36 +717,53 @@ function renderFolders() {
       holdTimer = setTimeout(() => {
         longPressTriggered = true;
         card.classList.remove('holding');
+        window.getSelection()?.removeAllRanges();
         if (navigator.vibrate) navigator.vibrate(25);
         openFolderActionSheet(folder);
-      }, 480);
+      }, 520);
     }, { passive: true });
 
     card.addEventListener('touchmove', (e) => {
       const diffX = e.touches[0].clientX - startX;
       const diffY = e.touches[0].clientY - startY;
-      if (Math.abs(diffX) > 8 || Math.abs(diffY) > 8) {
+
+      if (Math.abs(diffX) > 10 || Math.abs(diffY) > 10) {
         cancelHold();
       }
-      if (diffX > 0) {
-        currentX = Math.min(diffX, 90);
-        card.style.transform = `translateX(${currentX}px)`;
-      } else if (isSwiped) {
-        currentX = Math.max(0, 76 + diffX);
-        card.style.transform = `translateX(${currentX}px)`;
+
+      if (isHorizontalSwipe === null && (Math.abs(diffX) > 14 || Math.abs(diffY) > 14)) {
+        isHorizontalSwipe = Math.abs(diffX) > Math.abs(diffY) * 1.3;
+      }
+
+      // Не сдвигаем папку, пока не пройден порог 28px строго вправо (защита от случайных открытий)
+      if (isHorizontalSwipe) {
+        if (diffX > 28) {
+          currentX = Math.min(diffX - 20, 82);
+          card.style.transform = `translateX(${currentX}px)`;
+        } else if (isSwiped && diffX < 0) {
+          currentX = Math.max(0, 76 + diffX);
+          card.style.transform = `translateX(${currentX}px)`;
+        }
       }
     }, { passive: true });
 
     card.addEventListener('touchend', () => {
       cancelHold();
       card.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
-      if (currentX > 45) { card.style.transform = 'translateX(76px)'; isSwiped = true; }
-      else { card.style.transform = 'translateX(0px)'; isSwiped = false; }
+      if (currentX > 56) {
+        card.style.transform = 'translateX(76px)';
+        isSwiped = true;
+      } else {
+        card.style.transform = 'translateX(0px)';
+        isSwiped = false;
+      }
       currentX = 0;
+      isHorizontalSwipe = null;
     });
 
     card.addEventListener('contextmenu', (e) => {
       e.preventDefault();
+      window.getSelection()?.removeAllRanges();
       openFolderActionSheet(folder);
     });
 
@@ -709,6 +802,7 @@ function showLevel(levelId) {
 function goHome() {
   isReorderMode = false;
   currentViewContext = { type: 'home', folderId: null, num: null };
+  saveNavState();
   showLevel('level-home');
   renderFolders();
 }
@@ -716,6 +810,7 @@ function goHome() {
 function openExamNumbers(folder) {
   isReorderMode = false;
   currentViewContext = { type: 'exam-list', folderId: folder.id, num: null };
+  saveNavState();
   showLevel('level-exam-numbers');
   document.getElementById('examNumbersTitle').textContent = folder.title;
 
@@ -768,6 +863,7 @@ function updateReorderHeaderButton(taskCount) {
 function openExamNumberTasks(folder, num) {
   isReorderMode = false;
   currentViewContext = { type: 'exam-tasks', folderId: folder.id, num };
+  saveNavState();
   showLevel('level-tasks');
   document.getElementById('tasksLevelTitle').textContent = `№${num} — ${EXAM_TOPICS[folder.id][num]}`;
   const list = getCurrentContextTasks();
@@ -778,6 +874,7 @@ function openExamNumberTasks(folder, num) {
 function openFolderTasks(folder) {
   isReorderMode = false;
   currentViewContext = { type: 'folder-tasks', folderId: folder.id, num: null };
+  saveNavState();
   showLevel('level-tasks');
   document.getElementById('tasksLevelTitle').textContent = folder.title;
   const list = getCurrentContextTasks();
@@ -830,93 +927,110 @@ async function toggleReorderMode() {
   }
 }
 
-function moveDraftItem(fromIndex, toIndex) {
-  if (toIndex < 0 || toIndex >= reorderDraftList.length) return;
-  const [moved] = reorderDraftList.splice(fromIndex, 1);
-  reorderDraftList.splice(toIndex, 0, moved);
-  renderReorderList(document.getElementById('tasksContainer'));
-}
-
+// Плавное перетаскивание плашек целиком без сброса при движении пальца
 function renderReorderList(container) {
-  container.innerHTML = `<div class="reorder-hint">Потяните за полоски слева или нажмите стрелки, чтобы поменять задания местами</div>`;
+  container.innerHTML = `<div class="reorder-hint">Нажмите на плашку, чтобы посмотреть задание. Потяните за полоски справа, чтобы переставить</div>`;
+  const listWrap = document.createElement('div');
+  listWrap.className = 'reorder-list-wrap';
+  container.appendChild(listWrap);
 
   reorderDraftList.forEach((t, idx) => {
-    const item = document.createElement('div');
-    item.className = 'reorder-item';
-    item.dataset.index = idx;
+    const card = document.createElement('div');
+    card.className = 'reorder-card';
+    card.dataset.taskId = t.id;
 
-    let thumbHtml = ICONS.text;
+    let typeTagHtml = `${ICONS.text}<span>Текст</span>`;
+    let subtitleText = '';
+    const { text: solText } = parseSolutionData(t.note);
+
     if (t.image_url) {
-      thumbHtml = isImageUrl(t.image_url)
-        ? `<img src="${escapeHtml(t.image_url)}" alt="" />`
-        : ICONS.doc;
+      if (isImageUrl(t.image_url)) {
+        typeTagHtml = `${ICONS.photo}<span>Скриншот</span>`;
+      } else {
+        typeTagHtml = `${ICONS.doc}<span>${escapeHtml(getDisplayFileName(t))}</span>`;
+      }
+    } else if (solText) {
+      subtitleText = solText.split('\n')[0];
     }
 
-    item.innerHTML = `
-      <div class="drag-handle" title="Перетащить">${ICONS.grip}</div>
-      <div class="reorder-thumb">${thumbHtml}</div>
-      <div class="reorder-info">
-        <div class="reorder-pos">Позиция #${idx + 1}</div>
-        <div class="reorder-topic">${escapeHtml(t.topic || 'Без подтемы')}</div>
-        ${t.answer ? `<div class="reorder-ans">Ответ: ${escapeHtml(t.answer)}</div>` : ''}
+    if (t.answer) {
+      subtitleText = `Ответ: ${t.answer}` + (subtitleText ? ` • ${subtitleText}` : '');
+    }
+
+    card.innerHTML = `
+      <div class="reorder-card-body">
+        <div class="reorder-card-top">
+          <span class="reorder-pos-pill">#${idx + 1}</span>
+          <span class="reorder-type-tag">${typeTagHtml}</span>
+        </div>
+        <div class="reorder-card-title">${escapeHtml(t.topic || 'Без подтемы')}</div>
+        ${subtitleText ? `<div class="reorder-card-sub">${escapeHtml(subtitleText)}</div>` : ''}
       </div>
-      <div class="reorder-arrows">
-        <button type="button" class="arrow-step-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveDraftItem(${idx}, ${idx - 1})">▲</button>
-        <button type="button" class="arrow-step-btn" ${idx === reorderDraftList.length - 1 ? 'disabled' : ''} onclick="moveDraftItem(${idx}, ${idx + 1})">▼</button>
-      </div>
+      <div class="drag-handle" title="Потяните, чтобы переместить">${ICONS.grip}</div>
     `;
 
-    const handle = item.querySelector('.drag-handle');
+    // Нажатие на плашку открывает предпросмотр задания
+    card.querySelector('.reorder-card-body').addEventListener('click', () => {
+      openTaskPreviewModal(t.id);
+    });
+
+    // Сенсорное перетаскивание плашки целиком (Touch Drag без перерисовки DOM во время жеста)
+    const handle = card.querySelector('.drag-handle');
     let startY = 0;
+    let cardHeight = 0;
+    let startIndex = 0;
+    let targetIndex = 0;
 
     handle.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      const cards = Array.from(listWrap.querySelectorAll('.reorder-card'));
+      startIndex = cards.indexOf(card);
+      targetIndex = startIndex;
       startY = e.touches[0].clientY;
-      item.classList.add('dragging');
+      cardHeight = card.offsetHeight + 10;
+      card.classList.add('is-dragging');
     }, { passive: true });
 
     handle.addEventListener('touchmove', (e) => {
-      if (!item.classList.contains('dragging')) return;
+      if (!card.classList.contains('is-dragging')) return;
       e.preventDefault();
-      const currentY = e.touches[0].clientY;
-      const deltaY = currentY - startY;
-      item.style.transform = `translateY(${deltaY}px) scale(1.02)`;
+      e.stopPropagation();
 
-      const allItems = Array.from(container.querySelectorAll('.reorder-item'));
-      for (let i = 0; i < allItems.length; i++) {
-        if (i === idx) continue;
-        const rect = allItems[i].getBoundingClientRect();
-        const midY = rect.top + rect.height / 2;
-        if ((idx < i && currentY > midY) || (idx > i && currentY < midY)) {
-          item.classList.remove('dragging');
-          item.style.transform = '';
-          moveDraftItem(idx, i);
-          return;
+      const deltaY = e.touches[0].clientY - startY;
+      card.style.transform = `translateY(${deltaY}px) scale(1.02)`;
+
+      const cards = Array.from(listWrap.querySelectorAll('.reorder-card'));
+      const shift = Math.round(deltaY / cardHeight);
+      targetIndex = Math.max(0, Math.min(cards.length - 1, startIndex + shift));
+
+      // Плавно сдвигаем соседние карточки, освобождая промежуток
+      cards.forEach((otherCard, i) => {
+        if (otherCard === card) return;
+        if (startIndex < targetIndex && i > startIndex && i <= targetIndex) {
+          otherCard.style.transform = `translateY(-${cardHeight}px)`;
+        } else if (startIndex > targetIndex && i >= targetIndex && i < startIndex) {
+          otherCard.style.transform = `translateY(${cardHeight}px)`;
+        } else {
+          otherCard.style.transform = '';
         }
-      }
+      });
     }, { passive: false });
 
     handle.addEventListener('touchend', () => {
-      item.classList.remove('dragging');
-      item.style.transform = '';
-    });
+      if (!card.classList.contains('is-dragging')) return;
+      card.classList.remove('is-dragging');
 
-    item.draggable = true;
-    item.addEventListener('dragstart', (e) => {
-      item.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', String(idx));
-    });
-    item.addEventListener('dragend', () => item.classList.remove('dragging'));
-    item.addEventListener('dragover', (e) => e.preventDefault());
-    item.addEventListener('drop', (e) => {
-      e.preventDefault();
-      const fromIdx = Number(e.dataTransfer.getData('text/plain'));
-      if (!Number.isNaN(fromIdx) && fromIdx !== idx) {
-        moveDraftItem(fromIdx, idx);
+      const cards = Array.from(listWrap.querySelectorAll('.reorder-card'));
+      cards.forEach(c => { c.style.transform = ''; });
+
+      if (startIndex !== targetIndex) {
+        const [moved] = reorderDraftList.splice(startIndex, 1);
+        reorderDraftList.splice(targetIndex, 0, moved);
+        renderReorderList(container);
       }
     });
 
-    container.appendChild(item);
+    listWrap.appendChild(card);
   });
 }
 
@@ -1004,9 +1118,10 @@ function buildTaskCardElement(t) {
       fHeld = false;
       fTimer = setTimeout(() => {
         fHeld = true;
+        window.getSelection()?.removeAllRanges();
         if (navigator.vibrate) navigator.vibrate(25);
         openRenameSavedFileModal(t.id);
-      }, 480);
+      }, 520);
     }, { passive: true });
     fileLink.addEventListener('touchmove', () => { if (fTimer) clearTimeout(fTimer); }, { passive: true });
     fileLink.addEventListener('touchend', () => { if (fTimer) clearTimeout(fTimer); });
@@ -1464,7 +1579,46 @@ function renderSheet() {
 
 function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+// Нативный жест iPhone: свайп от левого края экрана вправо для возврата назад
+function setupEdgeSwipeBack() {
+  let edgeStartX = 0;
+  let edgeStartY = 0;
+  let isEdgeSwipe = false;
+
+  document.addEventListener('touchstart', (e) => {
+    const x = e.touches[0].clientX;
+    if (x <= 36 && activeTab === 'list' && currentViewContext.type !== 'home') {
+      edgeStartX = x;
+      edgeStartY = e.touches[0].clientY;
+      isEdgeSwipe = true;
+    } else {
+      isEdgeSwipe = false;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (!isEdgeSwipe) return;
+    isEdgeSwipe = false;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const dx = endX - edgeStartX;
+    const dy = Math.abs(endY - edgeStartY);
+
+    if (dx > 65 && dx > dy * 1.4) {
+      if (currentViewContext.type === 'exam-tasks') {
+        const f = folders.find(x => x.id === currentViewContext.folderId);
+        if (f) openExamNumbers(f);
+        else goHome();
+      } else if (currentViewContext.type === 'exam-list' || currentViewContext.type === 'folder-tasks') {
+        goHome();
+      }
+    }
+  }, { passive: true });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  setupEdgeSwipeBack();
+
   const box = document.getElementById('rememberBox');
   box.textContent = rememberMe ? '✓' : '';
   box.classList.toggle('unchecked', !rememberMe);
@@ -1519,6 +1673,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnSaveRenameFile').onclick = saveRenamedFile;
   renameFileModal.onclick = (e) => { if (e.target === renameFileModal) renameFileModal.classList.remove('open'); };
 
+  const previewModal = document.getElementById('taskPreviewModal');
+  document.getElementById('btnClosePreviewModal').onclick = () => previewModal.classList.remove('open');
+  previewModal.onclick = (e) => { if (e.target === previewModal) previewModal.classList.remove('open'); };
+
   const solModal = document.getElementById('solutionViewModal');
   document.getElementById('btnCloseSolModal').onclick = () => solModal.classList.remove('open');
   solModal.onclick = (e) => { if (e.target === solModal) solModal.classList.remove('open'); };
@@ -1545,7 +1703,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     folders.push({ id: 'custom_' + Date.now(), title, subtitle, primary: false, hasNumbers: false });
     await saveFoldersState();
     modal.classList.remove('open');
-    showToast('Папка создана и сохранена в облаке');
+    showToast('Папка создана');
   };
 
   document.getElementById('btnBackHome').onclick = goHome;
@@ -1593,13 +1751,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   document.querySelectorAll('.liquid-btn').forEach(btn => {
     btn.onclick = () => switchTab(btn.dataset.tab);
-  });
-
-  document.addEventListener('visibilitychange', async () => {
-    if (document.visibilityState === 'visible' && sessionData?.access_token) {
-      await pullLatestProfileFromCloud();
-      await loadUserTasks();
-    }
   });
 
   if (rememberMe && sessionData && sessionData.user && sessionData.refresh_token) {
