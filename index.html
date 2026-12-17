@@ -409,6 +409,11 @@
   </div>
 </div>
 
+<script>
+  window.onerror = function(msg, url, line) {
+    document.body.innerHTML = '<div style="color:#fff;padding:20px;font-family:sans-serif;font-size:16px;"><b>Ошибка:</b> ' + msg + '<br><b>Строка:</b> ' + line + '<br><b>Файл:</b> ' + url + '</div>';
+  };
+</script>
 <script src="app.js?v=4"></script>
 </body>
 </html>
