@@ -1,6 +1,8 @@
 const SUPABASE_URL = 'https://clvqgpnuurdlnrxgnhca.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_YA163G3KP_IrqxkET1pj8Q_bXGiSgon';
 
+const LOCK_TIMEOUT_MS = 10 * 60 * 1000;
+
 const ICONS = {
   photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
   doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
@@ -61,12 +63,11 @@ let selectedIds = [];
 let customFileNames = {};
 
 let authMode = 'login';
-let rememberMe = localStorage.getItem('sb_remember') !== 'false';
+let keepUnlocked10Min = localStorage.getItem('sb_keep_10m') !== 'false';
 let sessionData = null;
-try { sessionData = JSON.parse(localStorage.getItem('sb_session') || 'null'); } catch(e) {}
+try { sessionData = JSON.parse(localStorage.getItem('sb_session') || 'null'); } catch (e) {}
 let tasks = [];
 
-// Сохранение текущего экрана и открытой папки в памяти, чтобы не слетало при выходе/возврате
 let activeTab = localStorage.getItem('tutor_active_tab') || 'list';
 let currentViewContext = { type: 'home', folderId: null, num: null };
 try {
@@ -89,6 +90,26 @@ let renameTarget = null;
 function saveNavState() {
   localStorage.setItem('tutor_active_tab', activeTab);
   localStorage.setItem('tutor_view_ctx', JSON.stringify(currentViewContext));
+}
+
+function recordUserActivity() {
+  if (sessionData && sessionData.access_token) {
+    localStorage.setItem('tutor_last_active', String(Date.now()));
+  }
+}
+
+function isSessionExpiredByInactivity() {
+  if (!keepUnlocked10Min) return true;
+  const last = Number(localStorage.getItem('tutor_last_active') || '0');
+  if (!last) return true;
+  return (Date.now() - last) > LOCK_TIMEOUT_MS;
+}
+
+function showAuthScreenLocked() {
+  document.getElementById('appShell').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'flex';
+  document.getElementById('authEmail').value = '';
+  document.getElementById('authPassword').value = '';
 }
 
 function isImageUrl(url) {
@@ -125,7 +146,7 @@ async function refreshSessionToken() {
     const newSession = await res.json();
     if (newSession && newSession.access_token) {
       sessionData = newSession;
-      if (rememberMe) localStorage.setItem('sb_session', JSON.stringify(newSession));
+      localStorage.setItem('sb_session', JSON.stringify(newSession));
       return true;
     }
   } catch (e) {}
@@ -175,7 +196,7 @@ async function syncProfileStateToCloud() {
     });
     if (updatedUser && updatedUser.id) {
       sessionData.user = updatedUser;
-      if (rememberMe) localStorage.setItem('sb_session', JSON.stringify(sessionData));
+      localStorage.setItem('sb_session', JSON.stringify(sessionData));
     }
   } catch (e) {}
 }
@@ -186,7 +207,7 @@ async function pullLatestProfileFromCloud() {
     const freshUser = await sbFetch('/auth/v1/user');
     if (freshUser && freshUser.id) {
       sessionData.user = freshUser;
-      if (rememberMe) localStorage.setItem('sb_session', JSON.stringify(sessionData));
+      localStorage.setItem('sb_session', JSON.stringify(sessionData));
       applyCloudMetadata(freshUser.user_metadata);
     }
   } catch (e) {
@@ -273,35 +294,14 @@ function parseSolutionData(rawNote) {
   return { text, fileUrl };
 }
 
-// Просмотр самого задания (при клике на плашку в режиме сортировки)
-function openTaskPreviewModal(taskId) {
+function openSingleTaskPage(taskId) {
   const t = tasks.find(x => x.id === taskId);
   if (!t) return;
-  const { text: solText } = parseSolutionData(t.note);
-  const modal = document.getElementById('taskPreviewModal');
-  const body = document.getElementById('previewModalBody');
-  document.getElementById('previewModalTitle').textContent = t.topic || (t.exam_number ? `Задание №${t.exam_number}` : 'Задание');
-
-  let html = '';
-  if (t.image_url) {
-    if (isImageUrl(t.image_url)) {
-      html += `<div class="card-img-wrap" style="margin-bottom:12px;"><img src="${escapeHtml(t.image_url)}" alt="Задание" /></div>`;
-    } else {
-      html += `<a href="${escapeHtml(t.image_url)}" target="_blank" class="btn btn-primary" style="width:100%; margin-bottom:12px; text-decoration:none;">${ICONS.doc}<span>Открыть файл: ${escapeHtml(getDisplayFileName(t))}</span></a>`;
-    }
-  } else if (solText) {
-    html += `<div style="background:rgba(255,255,255,0.06); padding:12px 14px; border-radius:12px; font-size:14px; line-height:1.5; margin-bottom:12px; white-space:pre-wrap; word-break:break-word;">${escapeHtml(solText)}</div>`;
-  }
-
-  if (t.answer) {
-    html += `<div class="card-answer" style="margin-bottom:0;"><span>Ответ:</span><strong>${escapeHtml(t.answer)}</strong></div>`;
-  }
-  if (!html) {
-    html = `<div style="color:var(--text-muted); font-size:14px; text-align:center; padding:16px 0;">Нет прикреплённого изображения</div>`;
-  }
-
-  body.innerHTML = html;
-  modal.classList.add('open');
+  showLevel('level-single-task');
+  document.getElementById('singleTaskTitle').textContent = t.topic || (t.exam_number ? `Задание №${t.exam_number}` : 'Задание');
+  const container = document.getElementById('singleTaskContainer');
+  container.innerHTML = '';
+  container.appendChild(buildTaskCardElement(t));
 }
 
 function openSolutionModal(taskId) {
@@ -423,9 +423,15 @@ async function saveEditedAnswer() {
     t.answer = newAnswer;
     t.note = combinedNote;
     document.getElementById('editAnswerModal').classList.remove('open');
+    const savedTaskId = editingAnswerTaskId;
     editingAnswerTaskId = null;
     editSolutionFileObj = null;
-    rerenderCurrentView();
+
+    if (document.getElementById('level-single-task').style.display === 'block') {
+      openSingleTaskPage(savedTaskId);
+    } else {
+      rerenderCurrentView();
+    }
     showToast('Ответ сохранён!');
   } catch (e) {
     showToast('Ошибка: ' + e.message);
@@ -481,7 +487,9 @@ async function saveRenamedFile() {
 }
 
 function openFolderActionSheet(folder) {
-  window.getSelection()?.removeAllRanges();
+  if (window.getSelection) {
+    window.getSelection().removeAllRanges();
+  }
   activeActionFolderId = folder.id;
   document.getElementById('actionSheetFolderName').textContent = folder.title;
   document.getElementById('folderActionSheet').classList.add('open');
@@ -574,14 +582,9 @@ async function submitAuth(e) {
     }
 
     sessionData = data;
-    localStorage.setItem('sb_remember', rememberMe ? 'true' : 'false');
-    if (rememberMe) {
-      localStorage.setItem('sb_session', JSON.stringify(data));
-      localStorage.setItem('sb_saved_creds', JSON.stringify({ email, password }));
-    } else {
-      localStorage.removeItem('sb_session');
-      localStorage.removeItem('sb_saved_creds');
-    }
+    localStorage.setItem('sb_session', JSON.stringify(data));
+    localStorage.removeItem('sb_saved_creds');
+    recordUserActivity();
 
     await onUserLoggedIn(data);
   } catch (err) {
@@ -592,9 +595,10 @@ async function submitAuth(e) {
   }
 }
 
-async function onUserLoggedIn(session) {
+async function onUserLoggedIn() {
   document.getElementById('authScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
+  recordUserActivity();
 
   await pullLatestProfileFromCloud();
 
@@ -608,7 +612,6 @@ async function onUserLoggedIn(session) {
     tasks = data || [];
   } catch (e) {}
 
-  // Восстанавливаем именно ту вкладку и тот раздел, где вы находились
   restoreLastView();
 }
 
@@ -667,7 +670,6 @@ async function loadUserTasks(showFeedback = false) {
   } catch (e) {}
 }
 
-/* Отрисовка папок: защищённый свайп вправо (иконка корзины) + удержание без выделения текста iOS */
 function renderFolders() {
   const container = document.getElementById('foldersContainer');
   container.innerHTML = '';
@@ -717,7 +719,7 @@ function renderFolders() {
       holdTimer = setTimeout(() => {
         longPressTriggered = true;
         card.classList.remove('holding');
-        window.getSelection()?.removeAllRanges();
+        if (window.getSelection) window.getSelection().removeAllRanges();
         if (navigator.vibrate) navigator.vibrate(25);
         openFolderActionSheet(folder);
       }, 520);
@@ -735,9 +737,9 @@ function renderFolders() {
         isHorizontalSwipe = Math.abs(diffX) > Math.abs(diffY) * 1.3;
       }
 
-      // Не сдвигаем папку, пока не пройден порог 28px строго вправо (защита от случайных открытий)
       if (isHorizontalSwipe) {
         if (diffX > 28) {
+          wrapper.classList.add('is-swiping');
           currentX = Math.min(diffX - 20, 82);
           card.style.transform = `translateX(${currentX}px)`;
         } else if (isSwiped && diffX < 0) {
@@ -756,6 +758,7 @@ function renderFolders() {
       } else {
         card.style.transform = 'translateX(0px)';
         isSwiped = false;
+        wrapper.classList.remove('is-swiping');
       }
       currentX = 0;
       isHorizontalSwipe = null;
@@ -763,7 +766,7 @@ function renderFolders() {
 
     card.addEventListener('contextmenu', (e) => {
       e.preventDefault();
-      window.getSelection()?.removeAllRanges();
+      if (window.getSelection) window.getSelection().removeAllRanges();
       openFolderActionSheet(folder);
     });
 
@@ -773,7 +776,12 @@ function renderFolders() {
         e.preventDefault();
         return;
       }
-      if (isSwiped) { card.style.transform = 'translateX(0px)'; isSwiped = false; return; }
+      if (isSwiped) {
+        card.style.transform = 'translateX(0px)';
+        isSwiped = false;
+        wrapper.classList.remove('is-swiping');
+        return;
+      }
       if (folder.hasNumbers && EXAM_TOPICS[folder.id]) openExamNumbers(folder);
       else openFolderTasks(folder);
     });
@@ -785,7 +793,9 @@ function renderFolders() {
         await saveFoldersState();
         showToast('Папка удалена');
       } else {
-        card.style.transform = 'translateX(0px)'; isSwiped = false;
+        card.style.transform = 'translateX(0px)';
+        isSwiped = false;
+        wrapper.classList.remove('is-swiping');
       }
     });
 
@@ -794,8 +804,14 @@ function renderFolders() {
 }
 
 function showLevel(levelId) {
-  ['level-home', 'level-exam-numbers', 'level-tasks'].forEach(id => {
-    document.getElementById(id).style.display = (id === levelId) ? 'block' : 'none';
+  ['level-home', 'level-exam-numbers', 'level-tasks', 'level-single-task'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.display = (id === levelId) ? 'block' : 'none';
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.transition = '';
+    }
   });
 }
 
@@ -856,7 +872,7 @@ function updateReorderHeaderButton(taskCount) {
     label.textContent = 'Сохранить';
   } else {
     btn.classList.remove('saving-mode');
-    label.textContent = 'Изменить';
+    label.textContent = 'Изменить порядок';
   }
 }
 
@@ -927,9 +943,8 @@ async function toggleReorderMode() {
   }
 }
 
-// Плавное перетаскивание плашек целиком без сброса при движении пальца
 function renderReorderList(container) {
-  container.innerHTML = `<div class="reorder-hint">Нажмите на плашку, чтобы посмотреть задание. Потяните за полоски справа, чтобы переставить</div>`;
+  container.innerHTML = `<div class="reorder-hint">Нажмите на задание, чтобы открыть его полностью. Потяните за полоски справа, чтобы поменять местами</div>`;
   const listWrap = document.createElement('div');
   listWrap.className = 'reorder-list-wrap';
   container.appendChild(listWrap);
@@ -939,42 +954,41 @@ function renderReorderList(container) {
     card.className = 'reorder-card';
     card.dataset.taskId = t.id;
 
-    let typeTagHtml = `${ICONS.text}<span>Текст</span>`;
+    let previewHtml = '';
     let subtitleText = '';
     const { text: solText } = parseSolutionData(t.note);
 
     if (t.image_url) {
       if (isImageUrl(t.image_url)) {
-        typeTagHtml = `${ICONS.photo}<span>Скриншот</span>`;
+        previewHtml = `<div class="reorder-media-preview"><img src="${escapeHtml(t.image_url)}" alt="Скриншот" /></div>`;
       } else {
-        typeTagHtml = `${ICONS.doc}<span>${escapeHtml(getDisplayFileName(t))}</span>`;
+        previewHtml = `<div class="reorder-file-pill">${ICONS.doc}<span>${escapeHtml(getDisplayFileName(t))}</span></div>`;
       }
     } else if (solText) {
-      subtitleText = solText.split('\n')[0];
+      const firstLine = solText.split('\n')[0];
+      previewHtml = `<div class="reorder-file-pill">${ICONS.text}<span>${escapeHtml(firstLine)}</span></div>`;
     }
 
     if (t.answer) {
-      subtitleText = `Ответ: ${t.answer}` + (subtitleText ? ` • ${subtitleText}` : '');
+      subtitleText = `Ответ: ${t.answer}`;
     }
 
     card.innerHTML = `
       <div class="reorder-card-body">
         <div class="reorder-card-top">
           <span class="reorder-pos-pill">#${idx + 1}</span>
-          <span class="reorder-type-tag">${typeTagHtml}</span>
+          <div class="reorder-card-title">${escapeHtml(t.topic || 'Без подтемы')}</div>
         </div>
-        <div class="reorder-card-title">${escapeHtml(t.topic || 'Без подтемы')}</div>
+        ${previewHtml}
         ${subtitleText ? `<div class="reorder-card-sub">${escapeHtml(subtitleText)}</div>` : ''}
       </div>
       <div class="drag-handle" title="Потяните, чтобы переместить">${ICONS.grip}</div>
     `;
 
-    // Нажатие на плашку открывает предпросмотр задания
     card.querySelector('.reorder-card-body').addEventListener('click', () => {
-      openTaskPreviewModal(t.id);
+      openSingleTaskPage(t.id);
     });
 
-    // Сенсорное перетаскивание плашки целиком (Touch Drag без перерисовки DOM во время жеста)
     const handle = card.querySelector('.drag-handle');
     let startY = 0;
     let cardHeight = 0;
@@ -987,7 +1001,7 @@ function renderReorderList(container) {
       startIndex = cards.indexOf(card);
       targetIndex = startIndex;
       startY = e.touches[0].clientY;
-      cardHeight = card.offsetHeight + 10;
+      cardHeight = card.offsetHeight + 12;
       card.classList.add('is-dragging');
     }, { passive: true });
 
@@ -1003,7 +1017,6 @@ function renderReorderList(container) {
       const shift = Math.round(deltaY / cardHeight);
       targetIndex = Math.max(0, Math.min(cards.length - 1, startIndex + shift));
 
-      // Плавно сдвигаем соседние карточки, освобождая промежуток
       cards.forEach((otherCard, i) => {
         if (otherCard === card) return;
         if (startIndex < targetIndex && i > startIndex && i <= targetIndex) {
@@ -1118,7 +1131,7 @@ function buildTaskCardElement(t) {
       fHeld = false;
       fTimer = setTimeout(() => {
         fHeld = true;
-        window.getSelection()?.removeAllRanges();
+        if (window.getSelection) window.getSelection().removeAllRanges();
         if (navigator.vibrate) navigator.vibrate(25);
         openRenameSavedFileModal(t.id);
       }, 520);
@@ -1548,7 +1561,11 @@ function shareTask(id) {
 async function toggleSelect(id) {
   selectedIds = selectedIds.includes(id) ? selectedIds.filter(x => x !== id) : [...selectedIds, id];
   updateSheetBadge();
-  rerenderCurrentView();
+  if (document.getElementById('level-single-task').style.display === 'block') {
+    openSingleTaskPage(id);
+  } else {
+    rerenderCurrentView();
+  }
   await syncProfileStateToCloud();
 }
 
@@ -1577,68 +1594,139 @@ function renderSheet() {
   }).join('');
 }
 
-function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-// Нативный жест iPhone: свайп от левого края экрана вправо для возврата назад
-function setupEdgeSwipeBack() {
-  let edgeStartX = 0;
-  let edgeStartY = 0;
-  let isEdgeSwipe = false;
+function setupInteractiveSwipeBack() {
+  let startX = 0;
+  let startY = 0;
+  let activePageEl = null;
+  let isTracking = false;
+
+  const getCurrentSwipePage = () => {
+    if (activeTab !== 'list') return null;
+    const singleEl = document.getElementById('level-single-task');
+    if (singleEl && singleEl.style.display === 'block') return singleEl;
+    const tasksEl = document.getElementById('level-tasks');
+    if (tasksEl && tasksEl.style.display === 'block') return tasksEl;
+    const examEl = document.getElementById('level-exam-numbers');
+    if (examEl && examEl.style.display === 'block') return examEl;
+    return null;
+  };
+
+  const navigateBackOneStep = () => {
+    if (document.getElementById('level-single-task').style.display === 'block') {
+      showLevel('level-tasks');
+      if (isReorderMode) {
+        updateReorderHeaderButton(reorderDraftList.length);
+        renderReorderList(document.getElementById('tasksContainer'));
+      }
+      return;
+    }
+    if (currentViewContext.type === 'exam-tasks') {
+      const f = folders.find(x => x.id === currentViewContext.folderId);
+      if (f) openExamNumbers(f);
+      else goHome();
+    } else if (currentViewContext.type === 'exam-list' || currentViewContext.type === 'folder-tasks') {
+      goHome();
+    }
+  };
 
   document.addEventListener('touchstart', (e) => {
     const x = e.touches[0].clientX;
-    if (x <= 36 && activeTab === 'list' && currentViewContext.type !== 'home') {
-      edgeStartX = x;
-      edgeStartY = e.touches[0].clientY;
-      isEdgeSwipe = true;
-    } else {
-      isEdgeSwipe = false;
+    if (x <= 42) {
+      const pageEl = getCurrentSwipePage();
+      if (pageEl) {
+        startX = x;
+        startY = e.touches[0].clientY;
+        activePageEl = pageEl;
+        activePageEl.style.transition = 'none';
+        isTracking = true;
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!isTracking || !activePageEl) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = Math.abs(e.touches[0].clientY - startY);
+
+    if (dy > dx * 1.2 && dx < 20) {
+      activePageEl.style.transform = '';
+      activePageEl.style.opacity = '';
+      isTracking = false;
+      activePageEl = null;
+      return;
+    }
+
+    if (dx > 0) {
+      const progress = Math.min(dx / window.innerWidth, 1);
+      activePageEl.style.transform = `translateX(${dx}px)`;
+      activePageEl.style.opacity = String(1 - progress * 0.35);
     }
   }, { passive: true });
 
   document.addEventListener('touchend', (e) => {
-    if (!isEdgeSwipe) return;
-    isEdgeSwipe = false;
-    const endX = e.changedTouches[0].clientX;
-    const endY = e.changedTouches[0].clientY;
-    const dx = endX - edgeStartX;
-    const dy = Math.abs(endY - edgeStartY);
+    if (!isTracking || !activePageEl) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const el = activePageEl;
+    isTracking = false;
+    activePageEl = null;
 
-    if (dx > 65 && dx > dy * 1.4) {
-      if (currentViewContext.type === 'exam-tasks') {
-        const f = folders.find(x => x.id === currentViewContext.folderId);
-        if (f) openExamNumbers(f);
-        else goHome();
-      } else if (currentViewContext.type === 'exam-list' || currentViewContext.type === 'folder-tasks') {
-        goHome();
-      }
+    if (dx > window.innerWidth * 0.28) {
+      el.style.transition = 'transform 0.22s ease-out, opacity 0.22s ease-out';
+      el.style.transform = `translateX(${window.innerWidth}px)`;
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.style.transform = '';
+        el.style.opacity = '';
+        el.style.transition = '';
+        navigateBackOneStep();
+      }, 210);
+    } else {
+      el.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
+      el.style.transform = 'translateX(0px)';
+      el.style.opacity = '1';
+      setTimeout(() => {
+        el.style.transform = '';
+        el.style.opacity = '';
+        el.style.transition = '';
+      }, 240);
     }
   }, { passive: true });
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  setupEdgeSwipeBack();
+  setupInteractiveSwipeBack();
+
+  ['click', 'touchstart', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, recordUserActivity, { passive: true });
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      recordUserActivity();
+    } else if (document.visibilityState === 'visible') {
+      if (sessionData && sessionData.access_token && isSessionExpiredByInactivity()) {
+        showAuthScreenLocked();
+      } else {
+        recordUserActivity();
+      }
+    }
+  });
 
   const box = document.getElementById('rememberBox');
-  box.textContent = rememberMe ? '✓' : '';
-  box.classList.toggle('unchecked', !rememberMe);
-
-  try {
-    const savedCreds = JSON.parse(localStorage.getItem('sb_saved_creds') || 'null');
-    if (rememberMe && savedCreds) {
-      document.getElementById('authEmail').value = savedCreds.email || '';
-      document.getElementById('authPassword').value = savedCreds.password || '';
-    }
-  } catch (e) {}
+  box.textContent = keepUnlocked10Min ? '✓' : '';
+  box.classList.toggle('unchecked', !keepUnlocked10Min);
 
   document.getElementById('rememberRow').onclick = () => {
-    rememberMe = !rememberMe;
-    box.textContent = rememberMe ? '✓' : '';
-    box.classList.toggle('unchecked', !rememberMe);
-    localStorage.setItem('sb_remember', rememberMe ? 'true' : 'false');
-    if (!rememberMe) {
-      localStorage.removeItem('sb_session');
-      localStorage.removeItem('sb_saved_creds');
+    keepUnlocked10Min = !keepUnlocked10Min;
+    box.textContent = keepUnlocked10Min ? '✓' : '';
+    box.classList.toggle('unchecked', !keepUnlocked10Min);
+    localStorage.setItem('sb_keep_10m', keepUnlocked10Min ? 'true' : 'false');
+    if (!keepUnlocked10Min) {
+      localStorage.removeItem('tutor_last_active');
     }
   };
 
@@ -1672,10 +1760,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnCancelRenameFile').onclick = () => renameFileModal.classList.remove('open');
   document.getElementById('btnSaveRenameFile').onclick = saveRenamedFile;
   renameFileModal.onclick = (e) => { if (e.target === renameFileModal) renameFileModal.classList.remove('open'); };
-
-  const previewModal = document.getElementById('taskPreviewModal');
-  document.getElementById('btnClosePreviewModal').onclick = () => previewModal.classList.remove('open');
-  previewModal.onclick = (e) => { if (e.target === previewModal) previewModal.classList.remove('open'); };
 
   const solModal = document.getElementById('solutionViewModal');
   document.getElementById('btnCloseSolModal').onclick = () => solModal.classList.remove('open');
@@ -1713,6 +1797,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (currentViewContext.type === 'exam-tasks' && f) openExamNumbers(f);
     else goHome();
   };
+  document.getElementById('btnBackSingleTask').onclick = () => {
+    showLevel('level-tasks');
+    if (isReorderMode) {
+      updateReorderHeaderButton(reorderDraftList.length);
+      renderReorderList(document.getElementById('tasksContainer'));
+    }
+  };
   document.getElementById('btnToggleReorder').onclick = toggleReorderMode;
 
   document.getElementById('searchInput').oninput = handleGlobalSearch;
@@ -1747,14 +1838,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   document.getElementById('btnLogout').onclick = () => {
     localStorage.removeItem('sb_session');
-    location.reload();
+    localStorage.removeItem('tutor_last_active');
+    showAuthScreenLocked();
   };
   document.querySelectorAll('.liquid-btn').forEach(btn => {
     btn.onclick = () => switchTab(btn.dataset.tab);
   });
 
-  if (rememberMe && sessionData && sessionData.user && sessionData.refresh_token) {
+  if (sessionData && sessionData.user && sessionData.refresh_token && !isSessionExpiredByInactivity()) {
     await refreshSessionToken();
-    await onUserLoggedIn(sessionData);
+    await onUserLoggedIn();
+  } else {
+    showAuthScreenLocked();
   }
 });
