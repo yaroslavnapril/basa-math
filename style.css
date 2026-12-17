@@ -626,4 +626,4 @@ label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bott
   .view { display: none !important; }
   #view-sheet { display: block !important; }
   .sheet-item { break-inside: avoid; border-bottom: 1px solid #ddd; padding: 14px 0; }
-} 
+}
